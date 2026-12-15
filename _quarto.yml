@@ -1,6 +1,8 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - styles.css
 
 website:
   title: "6015LBSBW"
