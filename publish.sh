@@ -16,6 +16,7 @@ fi
 quarto render
 rsync -a --exclude ".DS_Store" $SRC/docs/students/ docs/
 touch docs/.nojekyll
+python3 noindex.py docs
 
 if [[ " $* " != *" --no-push "* ]]; then
   git add -A
