@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Bank Communication and Long-Run Interest Rates</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .formula-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .formula {
+            font-size: 1.4em;
+            text-align: center;
+            margin: 20px 0;
+            font-family: 'Times New Roman', serif;
+            color: #2c3e50;
+        }
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .control-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .control-panel h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            font-size: 1.1em;
+        }
+        
+        .control-group {
+            margin-bottom: 15px;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .slider-container {
+            position: relative;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .value-display {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .communication-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .comm-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .comm-btn.hawkish {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .comm-btn.neutral {
+            background: #95a5a6;
+            color: white;
+        }
+        
+        .comm-btn.dovish {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .comm-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 280px;
+            background-color: #2c3e50;
+            color: white;
+            text-align: left;
+            border-radius: 8px;
+            padding: 12px;
+            position: absolute;
+            z-index: 1000;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -140px;
+            opacity: 0;
+            transition: opacity 0.3s, visibility 0.3s;
+            font-size: 0.9em;
+            line-height: 1.4;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .tooltip .tooltiptext::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -8px;
+            border-width: 8px;
+            border-style: solid;
+            border-color: #2c3e50 transparent transparent transparent;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .tooltip-title {
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #ecf0f1;
+        }
+        
+        .tooltip-content {
+            color: #bdc3c7;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .results-panel {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .results-panel h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .metric {
+            display: inline-block;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 5px 10px 5px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .metric-label {
+            font-size: 0.8em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .metric-value {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .math-details {
+            margin-top: 30px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .math-summary {
+            background: #3498db;
+            color: white;
+            padding: 15px 25px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .math-summary:hover {
+            background: #2980b9;
+        }
+        
+        .math-summary h4 {
+            margin: 0;
+            font-size: 1.2em;
+        }
+        
+        .math-toggle {
+            font-size: 1.5em;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .math-content {
+            background: #f8f9fa;
+            padding: 25px;
+            display: none;
+            border-top: 1px solid #e9ecef;
+        }
+        
+        .math-section {
+            margin-bottom: 20px;
+        }
+        
+        .math-section h5 {
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+        
+        .math-formula {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Times New Roman', serif;
+            font-size: 1.1em;
+            margin: 10px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .math-list {
+            margin: 10px 0;
+        }
+        
+        .math-list li {
+            margin-bottom: 8px;
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+            
+            .content {
+                padding: 20px 15px;
+            }
+            
+            .controls-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                margin-bottom: 20px;
+            }
+            
+            .control-panel {
+                padding: 20px 15px;
+            }
+            
+            .control-panel h3 {
+                font-size: 1.2em;
+            }
+            
+            .communication-buttons {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .comm-btn {
+                width: 100%;
+                padding: 12px;
+                font-size: 0.9em;
+            }
+            
+            .tooltip .tooltiptext {
+                width: 250px;
+                margin-left: -125px;
+                font-size: 0.8em;
+            }
+            
+            .chart-container {
+                padding: 15px 10px;
+            }
+            
+            .results-panel {
+                padding: 15px;
+            }
+            
+            .metric {
+                margin: 8px 5px;
+                padding: 10px 15px;
+            }
+            
+            .metric-label {
+                font-size: 0.75em;
+            }
+            
+            .metric-value {
+                font-size: 1.1em;
+            }
+            
+            .math-details {
+                margin-top: 20px;
+            }
+            
+            .math-summary {
+                padding: 12px 15px;
+            }
+            
+            .math-summary h4 {
+                font-size: 1.1em;
+            }
+            
+            .math-content {
+                padding: 15px;
+            }
+            
+            .math-formula {
+                font-size: 1em;
+                padding: 12px;
+            }
+        }
+        
+        /* Small mobile devices */
+        @media (max-width: 480px) {
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.6em;
+            }
+            
+            .content {
+                padding: 15px 10px;
+            }
+            
+            .formula-section {
+                padding: 15px;
+            }
+            
+            .formula {
+                font-size: 1.1em;
+            }
+            
+            .control-panel {
+                padding: 15px 12px;
+            }
+            
+            .value-display {
+                font-size: 0.8em;
+                padding: 3px 8px;
+            }
+            
+            .chart-container {
+                padding: 10px 5px;
+                margin-top: 20px;
+            }
+            
+            .tooltip .tooltiptext {
+                width: 200px;
+                margin-left: -100px;
+                font-size: 0.75em;
+                padding: 8px;
+            }
+            
+            .metric {
+                margin: 5px 2px;
+                padding: 8px 12px;
+            }
+            
+            .math-content {
+                padding: 12px;
+            }
+            
+            .math-section {
+                margin-bottom: 15px;
+            }
+        }
+        
+        /* Touch-friendly interactions */
+        @media (hover: none) {
+            .tooltip:active .tooltiptext {
+                visibility: visible;
+                opacity: 1;
+            }
+            
+            .comm-btn:active {
+                transform: translateY(-1px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>The Yield Curve</h1>
+            <p>Interactive exploration of how central bank communication and market sentiment influences longer run interest rates</p>
+        </div>
+        
+        <div class="content">
+            
+            
+            <div class="controls-grid">
+                <div class="control-panel">
+                    <h3>Market Parameters</h3>
+                    <div class="control-group">
+                        <div class="tooltip">
+                            <label>Current Short-term Rate (i<sub>t</sub>): <span class="value-display" id="currentRateValue">4.00%</span></label>
+                            <span class="tooltiptext">
+                                <div class="tooltip-title">Bank of England Base Rate</div>
+                                <div class="tooltip-content">The Bank of England's official base rate, currently 4.00%. This is the rate the BoE charges commercial banks for borrowing, set by the Monetary Policy Committee (MPC) to target 2% inflation. It directly influences mortgage rates, savings rates, and other interest rates across the UK economy.</div>
+                            </span>
+                        </div>
+                        <input type="range" class="slider" id="currentRate" min="0.25" max="8" step="0.25" value="4.0">
+                    </div>
+                    <div class="control-group">
+                        <div class="tooltip">
+                            <label>Risk Premium (ρ<sub>t</sub>): <span class="value-display" id="riskPremiumValue">0.50%</span></label>
+                            <span class="tooltiptext">
+                                <div class="tooltip-title">Term Premium</div>
+                                <div class="tooltip-content">The additional yield investors demand for holding longer-term bonds instead of rolling over short-term bonds. Compensates for interest rate risk, inflation uncertainty, and other factors that increase with maturity.</div>
+                            </span>
+                        </div>
+                        <input type="range" class="slider" id="riskPremium" min="0" max="3" step="0.1" value="0.5">
+                    </div>
+                    <div class="control-group">
+                        <div class="tooltip">
+                            <label>Recession Risk: <span class="value-display" id="recessionRiskValue">Low</span></label>
+                            <span class="tooltiptext">
+                                <div class="tooltip-title">Flight to Safety Effect</div>
+                                <div class="tooltip-content">When recession risk increases, investors seek "safe haven" assets like long-term government bonds. This increased demand pushes bond prices up and yields down, potentially flattening or inverting the yield curve despite central bank hawkishness.</div>
+                            </span>
+                        </div>
+                        <input type="range" class="slider" id="recessionRisk" min="1" max="3" step="1" value="1">
+                    </div>
+                </div>
+                
+                <div class="control-panel">
+                    <h3>Central Bank Communication</h3>
+                    <div class="control-group">
+                        <label>Central Bank Communication Stance:</label>
+                        <div class="communication-buttons">
+                            <div class="tooltip">
+                                <button class="comm-btn hawkish" onclick="setCommunication('hawkish')">Hawkish Signal</button>
+                                <span class="tooltiptext">
+                                    <div class="tooltip-title">Hawkish Communication</div>
+                                    <div class="tooltip-content">Central bank signals concern about inflation and hints at future interest rate increases. Hawkish language suggests tighter monetary policy ahead, which raises expectations of higher future rates.</div>
+                                </span>
+                            </div>
+                            <button class="comm-btn neutral" onclick="setCommunication('neutral')">Neutral</button>
+                            <div class="tooltip">
+                                <button class="comm-btn dovish" onclick="setCommunication('dovish')">Dovish Signal</button>
+                                <span class="tooltiptext">
+                                    <div class="tooltip-title">Dovish Communication</div>
+                                    <div class="tooltip-content">Central bank signals concern about economic growth and employment, hinting at potential rate cuts or extended low rates. Dovish language suggests accommodative policy, lowering expectations of future rates.</div>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label>Communication Strength: <span class="value-display" id="commStrengthValue">Medium</span></label>
+                        <input type="range" class="slider" id="commStrength" min="1" max="3" step="1" value="2">
+                    </div>
+                </div>
+            </div>
+            
+            
+            
+            <div class="chart-container">
+                <canvas id="yieldCurveChart"></canvas>
+            </div>
+            
+            <div class="results-panel">
+                <h4>Impact Analysis</h4>
+                <div class="metric">
+                    <div class="metric-label">10Y Treasury Yield</div>
+                    <div class="metric-value" id="longYield">3.25%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Expected Rate (10Y)</div>
+                    <div class="metric-value" id="expectedRate">2.75%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Annual Drift Rate</div>
+                    <div class="metric-value" id="driftRate">0.00%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Yield Change from Communication</div>
+                    <div class="metric-value" id="yieldChange">+0.00%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">Term Premium</div>
+                    <div class="metric-value" id="termPremium">0.50%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+  <div class="math-details">
+                <div class="math-summary" onclick="toggleMathDetails()">
+                  <h3>Details</h3>
+                   <span class="math-toggle" id="mathToggle">+</span>
+                  </div>
+                <div class="math-content" id="mathContent">  
+                  <div class="formula">
+                      (1 + i<sub>t</sub><sup>N</sup>)<sup>N</sup> = (1 + i<sub>t</sub>)(1 + E<sub>t</sub>i<sub>t+1</sub>) ... (1 + E<sub>t</sub>i<sub>t+N-1</sub>)(1 + ρ<sub>t</sub><sup>N</sup>)<sup>N</sup>
+                  </div>
+                  <p><strong>Building the Yield Curve:</strong> This equation shows how long-term bond yields (i<sub>t</sub><sup>N</sup>) are determined by three key components:</p>
+                  <ul>
+                      <li><strong>Current short-term rate (i<sub>t</sub>)</strong> - Today's Bank of England base rate</li>
+                      <li><strong>Expected future rates (E<sub>t</sub>i<sub>t+j</sub>)</strong> - What markets think BoE rates will be in future years</li>
+                      <li><strong>Risk premium (ρ<sub>t</sub><sup>N</sup>)</strong> - Extra yield investors demand for longer-term uncertainty</li>
+                  </ul>
+                  <p><strong>How Central Bank Communication Works:</strong> When the BoE signals future policy changes, it influences market expectations (E<sub>t</sub>i<sub>t+j</sub>) about the path of future short-term rates. We model expectations using mean reversion with communication effects: rates gradually return to a long-run neutral rate (2.5% for the UK) while communication creates temporary deviations from this path. Hawkish communication can push expected rates above the natural path, while dovish communication can keep them below it, but the influence diminishes over time as mean reversion dominates. <strong>Note:</strong> The model incorporates a zero lower bound constraint - policy rates cannot fall below approximately 0.1%, reflecting the practical limits of conventional monetary policy.</p>
+                  <p><strong>Beyond the Traditional Model:</strong> Real-world yield curves are also affected by market sentiment factors <em>not captured in the equation above</em>. During recession fears, investors seek "safe haven" long-term government bonds, creating additional downward pressure on long-term yields that can overpower central bank communication - potentially creating yield curve inversions.</p>
+              </div>
+            </div>
+              
+            
+            
+  <div class="math-details">
+                  <div class="math-summary" onclick="toggleMathDetails()">
+                      <h4>Mathematical Model Details</h4>
+                      <span class="math-toggle" id="mathToggle">+</span>
+                  </div>
+                  <div class="math-content" id="mathContent">
+                      <div class="math-section">
+                          <h5>Core Term Structure Framework</h5>
+                          <p>The model is built on the expectations theory of the term structure:</p>
+                          <div class="math-formula">
+                              (1 + i<sub>t</sub><sup>N</sup>)<sup>N</sup> = (1 + i<sub>t</sub>)(1 + E<sub>t</sub>i<sub>t+1</sub>) ... (1 + E<sub>t</sub>i<sub>t+N-1</sub>)(1 + ρ<sub>t</sub><sup>N</sup>)<sup>N</sup>
+                          </div>
+                          <p>Where:</p>
+                          <ul class="math-list">
+                              <li><strong>i<sub>t</sub><sup>N</sup></strong> = N-period bond yield at time t</li>
+                              <li><strong>i<sub>t</sub></strong> = Current short-term rate (BoE base rate)</li>
+                              <li><strong>E<sub>t</sub>i<sub>t+j</sub></strong> = Expected short-term rate j periods ahead</li>
+                              <li><strong>ρ<sub>t</sub><sup>N</sup></strong> = Risk premium for N-period bonds</li>
+                          </ul>
+                      </div>
+                      
+                      <div class="math-section">
+                          <h5>Expectations Modeling</h5>
+                          <p><strong>Mean-Reverting Model with Communication Effects:</strong></p>
+                          <div class="math-formula">
+                              E[i<sub>t+j</sub>] = r* + (i<sub>t</sub> - r*) × e<sup>-λj</sup> + drift_effect<sub>j</sub>
+                          </div>
+                          <p>Where:</p>
+                          <ul class="math-list">
+                              <li><strong>r*</strong> = Long-run neutral rate (2.5% for UK)</li>
+                              <li><strong>λ</strong> = Mean reversion speed (0.15 per year)</li>
+                              <li><strong>drift_effect</strong> = Communication impact that diminishes over time</li>
+                          </ul>
+                          <p><strong>Communication Effects:</strong></p>
+                          <ul class="math-list">
+                              <li><strong>Hawkish communication</strong> → temporary upward deviation from natural path</li>
+                              <li><strong>Dovish communication</strong> → temporary downward deviation from natural path</li>
+                              <li><strong>Effect decay</strong> → Communication influence diminishes as mean reversion dominates</li>
+                          </ul>
+                      </div>
+                      
+                      <div class="math-section">
+                          <h5>Yield Calculation</h5>
+                          <p>For each maturity N, the yield is computed as:</p>
+                          <div class="math-formula">
+                              Long-term yield = Average expected rate + Term premium + Sentiment adjustment
+                          </div>
+                          <p><strong>Components:</strong></p>
+                          <ul class="math-list">
+                              <li><strong>Average expected rate</strong>: Mean of current and expected future rates over the maturity period</li>
+                              <li><strong>Term premium</strong>: risk_premium × √(maturity) / 3</li>
+                              <li><strong>Sentiment adjustment</strong>: recession_adjustment × min(maturity/5, 1.2)</li>
+                          </ul>
+                      </div>
+                      
+                      <div class="math-section">
+                          <h5>Market Sentiment Effects</h5>
+                          <p><strong>Recession Risk Adjustments</strong> (not in traditional term structure theory):</p>
+                          <ul class="math-list">
+                              <li><strong>Low risk</strong>: -0.1% yield adjustment</li>
+                              <li><strong>Medium risk</strong>: -0.8% yield adjustment</li>
+                              <li><strong>High risk</strong>: -1.8% yield adjustment</li>
+                          </ul>
+                          <p>These create "flight to safety" effects, with larger impacts on longer maturities.</p>
+                      </div>
+                      
+                      <div class="math-section">
+                          <h5>Constraints and Features</h5>
+                          <p><strong>Zero Lower Bound</strong>: All rates constrained to ≥ 0.1%</p>
+                          <p><strong>Maturity-Specific Logic</strong>:</p>
+                          <ul class="math-list">
+                              <li><strong>Sub-1-year</strong>: Linear interpolation between current and 1-year expected rates</li>
+                              <li><strong>1+ years</strong>: Averaging across discrete yearly expectations</li>
+                          </ul>
+                          <p><strong>Key Model Features</strong>:</p>
+                          <ul class="math-list">
+                              <li>Realistic calibration: Market sentiment effects dominate communication effects</li>
+                              <li>Term structure consistency: Maintains no-arbitrage relationships</li>
+                              <li>Policy constraints: Incorporates ZLB limitations</li>
+                              <li>UK context: Uses actual BoE base rate (4%)</li>
+                          </ul>
+                      </div>
+                  </div>
+              </div>    
+
+    <script>
+        let chart;
+        let currentCommunication = 'neutral';
+        
+        // Standard yield curve maturities (in years)
+        const standardMaturities = [
+            { label: '1M', years: 1/12 },
+            { label: '3M', years: 3/12 },
+            { label: '6M', years: 6/12 },
+            { label: '1Y', years: 1 },
+            { label: '2Y', years: 2 },
+            { label: '3Y', years: 3 },
+            { label: '5Y', years: 5 },
+            { label: '7Y', years: 7 },
+            { label: '10Y', years: 10 },
+            { label: '20Y', years: 20 },
+            { label: '30Y', years: 30 }
+        ];
+        
+        // Initialize chart
+        function initChart() {
+            const ctx = document.getElementById('yieldCurveChart').getContext('2d');
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Current Yield Curve',
+                        data: [],
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true
+                    }, {
+                        label: 'Baseline (Neutral Communication, Low Recession Risk)',
+                        data: [],
+                        borderColor: '#95a5a6',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        tension: 0.3,
+                        fill: false
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Yield Curve Response to Communication',
+                            font: { size: 18, weight: 'bold' },
+                            color: '#2c3e50'
+                        },
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Maturity',
+                                font: { size: 14, weight: 'bold' }
+                            },
+                            ticks: {
+                                maxRotation: 45,
+                                minRotation: 45
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Yield (%)',
+                                font: { size: 14, weight: 'bold' }
+                            },
+                            min: 0,
+                            max: 8
+                        }
+                    },
+                    animation: {
+                        duration: 800,
+                        easing: 'easeInOutQuart'
+                    }
+                }
+            });
+        }
+        
+        // Calculate drift parameter based on communication
+        function getDriftRate(communication, strength) {
+            const strengthMultipliers = [0.03, 0.06, 0.12];
+            const multiplier = strengthMultipliers[strength - 1];
+            
+            switch(communication) {
+                case 'hawkish':
+                    return multiplier;
+                case 'dovish':
+                    return -multiplier;
+                case 'neutral':
+                default:
+                    return 0;
+            }
+        }
+        
+        // Calculate recession risk adjustment to long-term yields
+        function getSentimentAdjustment(sentiment, strength) {
+            const strengthMultipliers = [0.1, 0.8, 1.8];
+            const multiplier = strengthMultipliers[strength - 1];
+            return -multiplier; // Always negative (flight to safety)
+        }
+        
+        // Generate expected future rate path using mean-reverting model with communication drift
+        function generateExpectedRatePath(currentRate, driftRate, maxYears) {
+            const ZLB_FLOOR = 0.1; // Zero Lower Bound floor
+            const LONG_RUN_MEAN = 2.5; // UK neutral rate assumption
+            const REVERSION_SPEED = 0.15; // Speed of mean reversion per year
+            
+            const path = [currentRate];
+            
+            for (let year = 1; year <= maxYears; year++) {
+                // Mean-reverting component: rates gradually return to long-run mean
+                const meanRevertingRate = LONG_RUN_MEAN + (currentRate - LONG_RUN_MEAN) * Math.exp(-REVERSION_SPEED * year);
+                
+                // Communication drift effect (diminishes over time as mean reversion dominates)
+                const driftEffect = driftRate * year * Math.exp(-REVERSION_SPEED * year / 2);
+                
+                // Combined expectation with ZLB constraint
+                let expectedRate = meanRevertingRate + driftEffect;
+                expectedRate = Math.max(ZLB_FLOOR, expectedRate);
+                
+                path.push(expectedRate);
+            }
+            
+            return path;
+        }
+        
+        // Calculate long-term yield with recession risk adjustment
+        function calculateLongTermYield(currentRate, expectedRatePath, riskPremium, maturity, sentimentAdjustment = 0) {
+            const ZLB_FLOOR = 0.1; // Zero Lower Bound floor
+            
+            // For maturities less than 1 year, use simple interpolation
+            if (maturity < 1) {
+                const interpolatedRate = currentRate + (expectedRatePath[1] - currentRate) * maturity;
+                const termPremium = riskPremium * Math.sqrt(maturity) / 3;
+                const maturityWeight = Math.min(maturity / 5, 1.2);
+                const sentimentEffect = sentimentAdjustment * maturityWeight;
+                const finalYield = interpolatedRate + termPremium + sentimentEffect;
+                return Math.max(ZLB_FLOOR, finalYield);
+            }
+            
+            // For maturities 1 year and above, use the original averaging method
+            let rateSum = currentRate;
+            const yearsToAverage = Math.floor(maturity) + 1;
+            for (let i = 1; i < yearsToAverage && i < expectedRatePath.length; i++) {
+                rateSum += expectedRatePath[i];
+            }
+            const avgExpectedRate = rateSum / yearsToAverage;
+            
+            const termPremium = riskPremium * Math.sqrt(maturity) / 3;
+            
+            const maturityWeight = Math.min(maturity / 5, 1.2);
+            const sentimentEffect = sentimentAdjustment * maturityWeight;
+            
+            // Calculate final yield
+            const finalYield = avgExpectedRate + termPremium + sentimentEffect;
+            
+            // Apply ZLB constraint to final yield - bond yields cannot go below the ZLB
+            return Math.max(ZLB_FLOOR, finalYield);
+        }
+        
+        // Generate yield curve data using standard maturities with sentiment
+        function generateYieldCurve(currentRate, driftRate, riskPremium, sentimentAdjustment) {
+            const labels = [];
+            const yields = [];
+            
+            const expectedRatePath = generateExpectedRatePath(currentRate, driftRate, 30);
+            
+            standardMaturities.forEach(maturity => {
+                labels.push(maturity.label);
+                const yield = calculateLongTermYield(currentRate, expectedRatePath, riskPremium, maturity.years, sentimentAdjustment);
+                yields.push(yield.toFixed(2));
+            });
+            
+            return { labels, yields, expectedRatePath };
+        }
+        
+        // Update all calculations and display
+        function updateCalculations() {
+            const ZLB_FLOOR = 0.1; // Zero Lower Bound floor
+            
+            // Apply ZLB constraint to current rate input as well
+            const currentRate = Math.max(ZLB_FLOOR, parseFloat(document.getElementById('currentRate').value));
+            const riskPremium = parseFloat(document.getElementById('riskPremium').value);
+            const commStrength = parseInt(document.getElementById('commStrength').value);
+            const sentimentStrength = parseInt(document.getElementById('recessionRisk').value);
+            
+            document.getElementById('currentRateValue').textContent = currentRate.toFixed(2) + '%';
+            document.getElementById('riskPremiumValue').textContent = riskPremium.toFixed(2) + '%';
+            
+            const strengthLabels = ['Low', 'Medium', 'High'];
+            document.getElementById('commStrengthValue').textContent = strengthLabels[commStrength - 1];
+            document.getElementById('recessionRiskValue').textContent = strengthLabels[sentimentStrength - 1];
+            
+            const driftRate = getDriftRate(currentCommunication, commStrength);
+            const baselineDriftRate = getDriftRate('neutral', commStrength);
+            
+            const sentimentAdjustment = getSentimentAdjustment('recession', sentimentStrength);
+            const baselineSentimentAdjustment = getSentimentAdjustment('recession', 1);
+            
+            const expectedRatePath = generateExpectedRatePath(currentRate, driftRate, 30);
+            const baselineRatePath = generateExpectedRatePath(currentRate, baselineDriftRate, 30);
+            
+            const longTermYield = calculateLongTermYield(currentRate, expectedRatePath, riskPremium, 10, sentimentAdjustment);
+            const baselineYieldValue = calculateLongTermYield(currentRate, baselineRatePath, riskPremium, 10, baselineSentimentAdjustment);
+            
+            const yieldChange = longTermYield - baselineYieldValue;
+            
+            const expectedRateAt10Y = expectedRatePath[Math.min(10, expectedRatePath.length - 1)];
+            
+            document.getElementById('longYield').textContent = longTermYield.toFixed(2) + '%';
+            document.getElementById('expectedRate').textContent = expectedRateAt10Y.toFixed(2) + '%';
+            document.getElementById('driftRate').textContent = (driftRate >= 0 ? '+' : '') + driftRate.toFixed(2) + '%';
+            document.getElementById('yieldChange').textContent = (yieldChange >= 0 ? '+' : '') + yieldChange.toFixed(2) + '%';
+            document.getElementById('termPremium').textContent = riskPremium.toFixed(2) + '%';
+            
+            const currentCurve = generateYieldCurve(currentRate, driftRate, riskPremium, sentimentAdjustment);
+            const baselineCurve = generateYieldCurve(currentRate, baselineDriftRate, riskPremium, baselineSentimentAdjustment);
+            
+            chart.data.labels = currentCurve.labels;
+            chart.data.datasets[0].data = currentCurve.yields;
+            chart.data.datasets[1].data = baselineCurve.yields;
+            chart.update();
+        }
+        
+        // Set communication stance
+        function setCommunication(stance) {
+            currentCommunication = stance;
+            
+            document.querySelectorAll('.comm-btn').forEach(btn => {
+                btn.style.opacity = '0.6';
+                btn.style.transform = 'none';
+            });
+            
+            const activeBtn = document.querySelector(`.comm-btn.${stance}`);
+            if (activeBtn) {
+                activeBtn.style.opacity = '1';
+                activeBtn.style.transform = 'translateY(-2px)';
+            }
+            
+            updateCalculations();
+        }
+        
+        
+        // Toggle mathematical details section
+        function toggleMathDetails() {
+            const content = document.getElementById('mathContent');
+            const toggle = document.getElementById('mathToggle');
+            
+            if (content.style.display === 'none' || content.style.display === '') {
+                content.style.display = 'block';
+                toggle.textContent = '−';
+                toggle.style.transform = 'rotate(180deg)';
+            } else {
+                content.style.display = 'none';
+                toggle.textContent = '+';
+                toggle.style.transform = 'rotate(0deg)';
+            }
+        }
+        
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            initChart();
+            
+            ['currentRate', 'riskPremium', 'commStrength', 'recessionRisk'].forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.addEventListener('input', updateCalculations);
+                }
+            });
+            
+            setCommunication('neutral');
+        });
+    </script>
+
+<!-- Plot-only mode for the lecturer's slides: add ?present to the URL (added for 2026/27) -->
+<style>
+  body.present { background:#fff !important; padding:0 !important; min-height:0 !important; }
+  body.present .container { max-width:none !important; box-shadow:none !important; border-radius:0 !important; margin:0 !important; background:#fff !important; }
+  body.present .header, body.present .math-details, body.present .results-panel { display:none !important; }
+  body.present .content { padding:6px 14px !important; }
+  body.present .chart-container { height:calc(100vh - 120px) !important; margin:0 !important; padding:4px !important; box-shadow:none !important; }
+  body.present .controls-grid { display:block !important; margin:0 0 6px !important; }
+  body.present .controls-grid > :first-child { display:none !important; }
+  body.present .control-group:has(#commStrength), body.present .control-panel h3 { display:none !important; }
+  body.present .control-panel { padding:6px 10px !important; box-shadow:none !important; }
+  body.present .content > *:not(.controls-grid):not(.chart-container) { display:none !important; }
+</style>
+<script>if (/[?&]present/.test(location.search)) document.body.classList.add('present');</script>
+</body>
+</html>

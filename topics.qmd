@@ -1,0 +1,83 @@
+---
+title: "Topics"
+subtitle: "6015LBSBW — week by week"
+toc: false
+---
+
+```{=html}
+<div class="site-hero">
+  <div class="hero-inner">
+    <p class="kicker">6015LBSBW</p>
+    <h1>Topics</h1>
+    <p>What each week covers, and the question running through it</p>
+  </div>
+</div>
+```
+
+::: {.page-intro}
+Every week asks the same four questions of a policy: why intervene, what is the aim, how, and what are the trade-offs, including **who gains and who loses**. Weeks 2 to 5 support the poster (macro); Weeks 7 to 11 support the policy briefing (micro). For the schedule, readings and assessment details, your Canvas module is the hub.
+:::
+
+```{python}
+#| echo: false
+#| output: asis
+
+weeks = [
+    {"n": 1, "title": "Introduction: what is economic policy for?",
+     "question": "Should politicians meddle with living costs?",
+     "points": ["Allocation, stabilisation and redistribution", "Market failures: public goods and externalities",
+                "Pareto, Bentham and Rawls", "Same data, four judges", "Objectives, instruments and institutions"]},
+    {"n": 2, "title": "Monetary policy",
+     "question": "Who sets the price of money, and who gains?",
+     "points": ["From gold to inflation targeting", "Bank Rate, the yield curve and expectations",
+                "Inflation bias and central bank independence", "Hitting 2% in practice", "Savers, borrowers and QE"]},
+    {"n": 3, "title": "Fiscal policy",
+     "question": "Tax, spend, borrow: and who pays?",
+     "points": ["The size of the state since 1830", "Automatic stabilisers and the multiplier",
+                "Debt since 1800, and r − g", "Fiscal rules, headroom and the OBR", "Poster: are the fiscal rules fit for purpose?"]},
+    {"n": 4, "title": "Financial stability",
+     "question": "Why does finance break, and who pays to fix it?",
+     "points": ["What finance is for; too much finance?", "Minsky's credit cycle", "2008: putting out the fire",
+                "Micro- and macroprudential policy", "Non-banks, the 2022 gilt crisis and AI"]},
+    {"n": 5, "title": "International trade",
+     "question": "Who gains from trade, and who loses?",
+     "points": ["Smith, Ricardo and List", "Stolper–Samuelson: a bigger pie, sliced differently",
+                "The China shock, or the robots?", "The return of the tariff", "The UK in a more protectionist world"]},
+    {"n": 6, "note": "Directed study: work on your poster"},
+    {"n": 7, "title": "Tax",
+     "question": "Who pays, and what does tax change?",
+     "points": ["Average and marginal rates; tax and work", "Fiscal drag and the £100,000 trap",
+                "The Laffer curve and the optimal top rate", "The Mirrlees Review", "Can tax steer which technologies firms choose?"]},
+    {"n": 8, "title": "Inequality",
+     "question": "How unequal is the UK, does it matter, and what can policy do?",
+     "points": ["Opportunity and outcome", "Bentham, Rawls, Sen, Lucas and Atkinson", "Measuring inequality and poverty",
+                "What drives it?", "Redistribution, targeting and its costs"]},
+    {"n": 9, "note": "Presentation week: poster discussions in your own seminar group"},
+    {"n": 10, "title": "Immigration",
+     "question": "What does the evidence say, and who gains?",
+     "points": ["The napkin model and the lump of labour fallacy", "Natural experiments: 2004, Mariel, Bracero",
+                "Skills, shortages and the points system", "The public finances", "Perception and reality"]},
+    {"n": 11, "title": "Environmental policy",
+     "question": "Who pays to protect the future?",
+     "points": ["Tipping points and a global externality", "Whose emissions?", "Can technology save us?",
+                "The discount rate: Stern against Nordhaus", "Carbon prices, caps, border taxes and green deals"]},
+    {"n": 12, "note": "Assessment review: see Canvas"},
+]
+
+def topic_block(w):
+    if "note" in w:
+        return (f'<div class="topic-block is-note">'
+                f'<div class="topic-head"><span class="week-num">Week {w["n"]:02d}</span></div>'
+                f'<p class="note-text">{w["note"]}</p></div>')
+    points = "".join(f'<li>{p}</li>' for p in w["points"])
+    return (f'<div class="topic-block">'
+            f'<div class="topic-head"><span class="week-num">Week {w["n"]:02d}</span>'
+            f'<span class="topic-title">{w["title"]}</span></div>'
+            f'<p class="topic-question">{w["question"]}</p>'
+            f'<ul class="topic-points">{points}</ul></div>')
+
+print('<div class="topics-list">')
+for w in weeks:
+    print(topic_block(w))
+print('</div>')
+```

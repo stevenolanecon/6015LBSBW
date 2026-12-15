@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monetary Policy in the AD-AS Framework</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 15px;
+        }
+        
+        @media (min-width: 768px) {
+            .content {
+                padding: 30px;
+            }
+        }
+        
+        .formula-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .controls-panel {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 2px solid #e9ecef;
+        }
+        
+        .controls-panel h3 {
+            margin-top: 0;
+            color: #2c3e50;
+            font-size: 1.3em;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .slider::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #3498db;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .value-display {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .policy-indicator {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .expansionary { 
+            background: linear-gradient(135deg, #e8f5e8, #d4edda);
+            color: #27ae60; 
+            border: 2px solid #27ae60;
+        }
+        
+        .contractionary { 
+            background: linear-gradient(135deg, #fdf2e8, #f8d7da);
+            color: #e67e22; 
+            border: 2px solid #e67e22;
+        }
+        
+        .neutral { 
+            background: linear-gradient(135deg, #f4f4f4, #e9ecef);
+            color: #7f8c8d; 
+            border: 2px solid #7f8c8d;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .metric-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .metric-label {
+            color: #666;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+        
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .metric-change {
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 400px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 600px;
+                padding: 20px;
+            }
+        }
+        
+        .info-section {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .info-section h4 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        
+        .policy-explanation {
+            position: absolute;
+            background: white;
+            border: 2px solid;
+            border-radius: 10px;
+            padding: 15px;
+            width: 250px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            font-size: 13px;
+        }
+        
+        @media (min-width: 768px) {
+            .policy-explanation {
+                padding: 20px;
+                width: 280px;
+                font-size: 14px;
+            }
+        }
+        
+        /* Mobile positioning adjustments */
+        @media (max-width: 767px) {
+            .policy-explanation {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 90%;
+                max-width: 300px;
+                z-index: 1001;
+            }
+            
+            .policy-explanation.show {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+        
+        .policy-explanation.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .policy-explanation.expansionary {
+            border-color: #27ae60;
+            background: linear-gradient(135deg, #e8f5e8, #ffffff);
+        }
+        
+        .policy-explanation.contractionary {
+            border-color: #e67e22;
+            background: linear-gradient(135deg, #fdf2e8, #ffffff);
+        }
+        
+        .policy-explanation h5 {
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .policy-explanation.expansionary h5 {
+            color: #27ae60;
+        }
+        
+        .policy-explanation.contractionary h5 {
+            color: #e67e22;
+        }
+        
+        .policy-explanation ul {
+            margin: 0;
+            padding-left: 0;
+            list-style: none;
+        }
+        
+        .policy-explanation li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .policy-explanation li:before {
+            content: "•";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .explanation-highlight {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Monetary Policy in the AD-AS Framework</h1>
+            <p>Explore how central bank policy rates affect aggregate demand, price levels, and real GDP</p>
+        </div>
+        
+        <div class="content">
+            <div class="chart-controls">
+                <div class="control-group">
+                    <label>Central Bank Policy Rate: <span class="value-display" id="policyRateValue">4.00%</span></label>
+                    <input type="range" class="slider" id="policyRate" min="0.5" max="8" step="0.25" value="4.0">
+                </div>
+                <button class="reset-btn" id="resetBtn" onclick="resetToNeutral()">Reset to Neutral (4.0%)</button>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="adasChart"></canvas>
+                <div class="policy-explanation" id="policyExplanation"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let chart;
+        let explanationTimeout;
+        
+        const neutralRate = 4.0;
+        const colors = {
+            ad: '#9b59b6',
+            as: '#e74c3c', 
+            equilibrium: '#2E86AB',
+            grid: '#ecf0f1',
+            neutral: '#7f8c8d'
+        };
+        
+        // Initialize the chart
+        function initChart() {
+            const ctx = document.getElementById('adasChart').getContext('2d');
+            
+            // Custom plugin for curve labels
+            const labelPlugin = {
+                id: 'curveLabels',
+                afterDraw: function(chart) {
+                    const ctx = chart.ctx;
+                    const policyRate = parseFloat(document.getElementById('policyRate').value);
+                    const adShift = (neutralRate - policyRate) * 15;
+                    const hasShift = Math.abs(adShift) > 2;
+                    
+                    ctx.save();
+                    ctx.font = 'bold 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    
+                    // AS label (top right)
+                    ctx.fillStyle = colors.as;
+                    const asX = chart.scales.x.getPixelForValue(125);
+                    const asY = chart.scales.y.getPixelForValue(125);
+                    ctx.fillText('AS', asX, asY);
+                    
+                    // AD labels - positioned away from curves
+                    ctx.fillStyle = colors.ad;
+                    
+                    if (hasShift) {
+                        // Original AD₁ label (faded) - lower left position
+                        ctx.globalAlpha = 0.5;
+                        const origADX = chart.scales.x.getPixelForValue(120);
+                        const origADY = chart.scales.y.getPixelForValue(84);
+                        ctx.fillText('AD₁', origADX, origADY);
+                        
+                        // New AD label - positioned based on shift direction
+                        ctx.globalAlpha = 1.0;
+                        const newLabel = adShift > 5 ? 'AD₂' : 'AD₀';
+                        const newADX = chart.scales.x.getPixelForValue(120 + (adShift > 0 ? adShift * 0.6 : adShift * 0.8));
+                        const newADY = chart.scales.y.getPixelForValue(84 - (adShift > 0 ? 4 : -4));
+                        ctx.fillText(newLabel, newADX, newADY);
+                    } else {
+                        const adX = chart.scales.x.getPixelForValue(120);
+                        const adY = chart.scales.y.getPixelForValue(84);
+                        ctx.fillText('AD₁', adX, adY);
+                    }
+                    
+                    // Equilibrium labels - larger font and better positioning
+                    ctx.font = 'bold 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+                    ctx.fillStyle = colors.equilibrium;
+                    
+                    if (hasShift) {
+                        // Original E₁ (faded) - positioned away from point
+                        ctx.globalAlpha = 0.6;
+                        const origEX = chart.scales.x.getPixelForValue(100) + 18;
+                        const origEY = chart.scales.y.getPixelForValue(100) - 18;
+                        ctx.fillText('E₁', origEX, origEY);
+                        
+                        // New E₂ - positioned dynamically based on equilibrium location
+                        ctx.globalAlpha = 1.0;
+                        const equilibrium = calculateEquilibrium(adShift);
+                        const newEX = chart.scales.x.getPixelForValue(equilibrium.gdp) + (adShift > 0 ? 18 : -18);
+                        const newEY = chart.scales.y.getPixelForValue(equilibrium.price) - 18;
+                        ctx.fillText('E₂', newEX, newEY);
+                    } else {
+                        const eX = chart.scales.x.getPixelForValue(100) + 18;
+                        const eY = chart.scales.y.getPixelForValue(100) - 18;
+                        ctx.fillText('E₁', eX, eY);
+                    }
+                    
+                    ctx.restore();
+                }
+            };
+            
+            chart = new Chart(ctx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'AS Curve',
+                        data: [],
+                        borderColor: colors.as,
+                        backgroundColor: 'transparent',
+                        showLine: true,
+                        borderWidth: 4,
+                        pointRadius: 0,
+                        tension: 0.2
+                    }, {
+                        label: 'AD₁ (Original)',
+                        data: [],
+                        borderColor: colors.ad,
+                        backgroundColor: 'transparent',
+                        showLine: true,
+                        borderWidth: 4,
+                        pointRadius: 0,
+                        tension: 0.2,
+                        borderDash: []
+                    }, {
+                        label: 'AD₂ (Shifted)',
+                        data: [],
+                        borderColor: colors.ad,
+                        backgroundColor: 'transparent',
+                        showLine: true,
+                        borderWidth: 4,
+                        pointRadius: 0,
+                        tension: 0.2,
+                        hidden: true
+                    }, {
+                        label: 'Original Equilibrium',
+                        data: [{x: 100, y: 100}],
+                        borderColor: colors.equilibrium,
+                        backgroundColor: colors.equilibrium,
+                        pointRadius: 8,
+                        pointBorderWidth: 3,
+                        pointBorderColor: 'white'
+                    }, {
+                        label: 'New Equilibrium',
+                        data: [],
+                        borderColor: colors.equilibrium,
+                        backgroundColor: colors.equilibrium,
+                        pointRadius: 10,
+                        pointBorderWidth: 3,
+                        pointBorderColor: 'white'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'AD-AS Model: Monetary Policy Effects',
+                            font: { size: 18, weight: 'bold' },
+                            color: '#2c3e50'
+                        },
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Real GDP (Y)',
+                                font: { size: 16, weight: 'bold' }
+                            },
+                            min: 60,
+                            max: 140,
+                            grid: {
+                                color: colors.grid
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Price Level (P)',
+                                font: { size: 16, weight: 'bold' }
+                            },
+                            min: 60,
+                            max: 140,
+                            grid: {
+                                color: colors.grid
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 600,
+                        easing: 'easeInOutQuart'
+                    }
+                },
+                plugins: [labelPlugin]
+            });
+        }
+        
+        // Generate curve data
+        function generateASData() {
+            const data = [];
+            for (let gdp = 70; gdp <= 130; gdp += 2) {
+                const price = 64 + (gdp - 70) * 1.2;
+                data.push({x: gdp, y: price});
+            }
+            return data;
+        }
+        
+        function generateADData(shift = 0) {
+            const data = [];
+            for (let gdp = 70; gdp <= 130; gdp += 2) {
+                const price = 180 - gdp * 0.8;
+                const shiftedGDP = gdp + shift; // Shift the GDP coordinate, not the calculation
+                if (shiftedGDP >= 60 && shiftedGDP <= 140) {
+                    data.push({x: shiftedGDP, y: price});
+                }
+            }
+            return data;
+        }
+        
+        // Calculate equilibrium
+        function calculateEquilibrium(adShift) {
+            const newRealGDP = (200 + adShift * 0.8) / 2;
+            const newPriceLevel = newRealGDP * 1.2 - 20;
+            return {gdp: newRealGDP, price: newPriceLevel};
+        }
+        
+        // Reset to neutral policy
+        function resetToNeutral() {
+            document.getElementById('policyRate').value = neutralRate;
+            updateVisualization();
+            
+            // Clear any existing explanation with a smooth fade out
+            const explanation = document.getElementById('policyExplanation');
+            explanation.classList.remove('show');
+            clearTimeout(explanationTimeout);
+        }
+        
+        // Update all calculations and visuals
+        function updateVisualization() {
+            const policyRate = parseFloat(document.getElementById('policyRate').value);
+            const adShift = (neutralRate - policyRate) * 15;
+            const equilibrium = calculateEquilibrium(adShift);
+            
+            // Update slider display
+            document.getElementById('policyRateValue').textContent = policyRate.toFixed(2) + '%';
+            
+            // Update chart data
+            const asData = generateASData();
+            const originalADData = generateADData(0);
+            const shiftedADData = generateADData(adShift); // Use positive adShift for rightward shift
+            
+            chart.data.datasets[0].data = asData;
+            chart.data.datasets[1].data = originalADData;
+            chart.data.datasets[2].data = shiftedADData;
+            
+            // Handle curve visibility and styling
+            const hasShift = Math.abs(adShift) > 2;
+            
+            // Original AD curve styling - show as dashed when shifted
+            chart.data.datasets[1].borderWidth = hasShift ? 2 : 4;
+            chart.data.datasets[1].borderDash = hasShift ? [5, 5] : [];
+            
+            // Update dataset labels
+            chart.data.datasets[1].label = hasShift ? 'AD₁ (Original)' : 'AD₁';
+            chart.data.datasets[2].label = adShift > 5 ? 'AD₂ (Expansionary)' : adShift < -5 ? 'AD₀ (Contractionary)' : 'AD₁';
+            
+            // Shifted AD curve - show when there's significant shift
+            chart.data.datasets[2].hidden = !hasShift;
+            
+            // Equilibrium points
+            chart.data.datasets[3].data = [{x: 100, y: 100}]; // Always show original equilibrium
+            chart.data.datasets[3].pointRadius = hasShift ? 6 : 10;
+            chart.data.datasets[3].backgroundColor = hasShift ? 'rgba(46, 134, 171, 0.7)' : colors.equilibrium;
+            chart.data.datasets[3].borderColor = colors.equilibrium;
+            chart.data.datasets[3].borderWidth = 3;
+            chart.data.datasets[3].label = hasShift ? 'E₁ (Original)' : 'E₁';
+            
+            // New equilibrium point - show when shifted
+            chart.data.datasets[4].data = hasShift ? [{x: equilibrium.gdp, y: equilibrium.price}] : [];
+            chart.data.datasets[4].label = hasShift ? 'E₂ (New)' : '';
+            chart.data.datasets[4].hidden = !hasShift;
+            
+            chart.update('none');
+            
+            // Schedule explanation box with delay
+            clearTimeout(explanationTimeout);
+            explanationTimeout = setTimeout(() => {
+                showPolicyExplanation(policyRate, adShift);
+            }, 800);
+        }
+        
+        // Show policy explanation
+        function showPolicyExplanation(policyRate, adShift) {
+            const explanation = document.getElementById('policyExplanation');
+            
+            if (Math.abs(policyRate - neutralRate) < 0.3) {
+                explanation.classList.remove('show');
+                return;
+            }
+            
+            const isExpansionary = policyRate < neutralRate;
+            
+            explanation.className = `policy-explanation ${isExpansionary ? 'expansionary' : 'contractionary'}`;
+            
+            // Position the explanation box (only for desktop)
+            if (window.innerWidth >= 768) {
+                explanation.style.top = '60px';
+                explanation.style.left = isExpansionary ? '60px' : 'calc(100% - 340px)';
+            }
+            
+            const title = isExpansionary ? 'Expansionary Monetary Policy' : 'Contractionary Monetary Policy';
+            const points = isExpansionary ? [
+                'Lower interest rates reduce borrowing costs',
+                'Businesses increase investment in capital',
+                'Consumers increase spending on goods/services', 
+                '<span class="explanation-highlight">AD curve shifts RIGHT</span>',
+                '↗ GDP growth, ↗ Inflation risk'
+            ] : [
+                'Higher interest rates increase borrowing costs',
+                'Businesses reduce investment spending',
+                'Consumers reduce spending and save more',
+                '<span class="explanation-highlight">AD curve shifts LEFT</span>',
+                '↘ Inflation pressure, ↘ GDP growth'
+            ];
+            
+            explanation.innerHTML = `
+                <h5>${title}</h5>
+                <ul>
+                    ${points.map(point => `<li>${point}</li>`).join('')}
+                </ul>
+            `;
+            
+            explanation.classList.add('show');
+        }
+        
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            initChart();
+            
+            document.getElementById('policyRate').addEventListener('input', updateVisualization);
+            
+            // Initial update
+            updateVisualization();
+        });
+    </script>
+
+<!-- Plot-only mode for the lecturer's slides: add ?present to the URL (added for 2026/27) -->
+<style>
+  body.present { background:#fff !important; padding:0 !important; min-height:0 !important; }
+  body.present .container { max-width:none !important; box-shadow:none !important; border-radius:0 !important; margin:0 !important; background:#fff !important; }
+  body.present .header, body.present .math-details, body.present .results-panel { display:none !important; }
+  body.present .content { padding:6px 14px !important; }
+  body.present .chart-container { height:calc(100vh - 120px) !important; margin:0 !important; padding:4px !important; box-shadow:none !important; }
+  body.present .chart-controls { margin-bottom:6px !important; padding:6px 10px !important; }
+  body.present .content > *:not(.chart-controls):not(.chart-container) { display:none !important; }
+</style>
+<script>if (/[?&]present/.test(location.search)) document.body.classList.add('present');</script>
+</body>
+</html>

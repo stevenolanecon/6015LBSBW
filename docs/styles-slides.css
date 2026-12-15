@@ -1,0 +1,222 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+/* 6015LBSBW slide styles. Adapted from the 7002LBSAI deck so the two modules look related.
+   The LBS title-slide banner images are NOT copied over: add them here if you want the
+   official template chrome (see 7002LBSAI/styles-slides.css). */
+
+.reveal {
+  --r-main-font-size: 30px;
+  --r-block-margin: 9px;
+  --r-heading-margin: 0 0 10px 0;
+  --r-heading-line-height: 1.15;
+  --r-heading1-size: 2.2em;
+  --r-heading2-size: 1.35em;
+}
+.reveal, .reveal .slides {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.reveal h1 { font-weight: 700; }
+.reveal h2 { font-weight: 600; color: #1a1a2e; }
+/* One title size everywhere: Quarto's .smaller class otherwise enlarges h2 */
+.reveal .slides section > h2, .reveal .slides section.smaller > h2 { font-size: 40px !important; }
+.reveal p, .reveal ul, .reveal ol { line-height: 1.35; margin-bottom: 0.5em; }
+.reveal li { margin-bottom: 0.15em; }
+.reveal .title-slide h1 { font-size: 1.9em; color: #0e2841; }
+.reveal .title-slide .subtitle { color: #156082; font-weight: 500; }
+
+/* Section dividers (# headings render as h1) */
+.reveal .slides section.divider { text-align: left; border-left: 16px solid #156082; padding-left: 1em !important; }
+.reveal section.divider h1 { font-size: 1.8em; color: #0e2841; text-align: left; margin-bottom: 0.3em; }
+.reveal section.divider h2 { font-size: 1.8em; color: #0e2841; }
+.reveal section.divider p { color: #156082; font-size: 0.9em; text-align: left; }
+.reveal section.divider .kicker { color: #5b6475; font-size: 0.6em; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 0.4em 0; }
+
+/* Boxes */
+.instructions-box, .key-box, .warn-box, .extension {
+  padding: 0.6em 1.2em; border-radius: 6px; line-height: 1.45; margin: 0.5em 0; font-size: 0.92em;
+}
+.instructions-box { background: #f0f4f8; border-left: 5px solid #457b9d; }
+.key-box          { background: #eaf2f7; border-left: 5px solid #156082; }
+.warn-box         { background: #fdf3e6; border-left: 5px solid #d9822b; }
+.extension        { background: #eef6f0; border-left: 5px solid #2d6a4f; }
+.extension::before { content: "Extension"; display: block; font-weight: 700; font-size: 0.75em;
+  text-transform: uppercase; letter-spacing: 0.06em; color: #2d6a4f; margin-bottom: 0.3em; }
+
+/* Two columns */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6em; margin-top: 0.4em; }
+.col { padding: 0.2em; }
+
+/* Tables */
+.reveal table { font-size: 0.8em; line-height: 1.3; border-collapse: collapse; margin: 0.3em auto; }
+.reveal table th { background: #156082; color: #fff; padding: 0.35em 0.7em; font-weight: 600; text-align: left; }
+.reveal table td { padding: 0.35em 0.7em; border-bottom: 1px solid #dfe4ec; vertical-align: top; }
+.reveal table tr.hl td { background: #e7f3ec; font-weight: 600; }
+
+/* Tool iframes */
+.tool-frame { width: 100%; height: 530px; border: 1px solid #d9dee7; border-radius: 8px; background: #fff; }
+.tool-caption { font-size: 0.75em; color: #5b6475; margin-top: 0.3em; }
+
+/* Source line */
+.source { font-size: 0.6em; color: #6b7280; margin-top: 0.6em; }
+.verify { display: inline-block; font-size: 0.5em; font-weight: 700; color: #c0392b; background: #fdecea;
+  padding: 0 0.5em; border-radius: 10px; vertical-align: middle; letter-spacing: 0.03em; }
+
+/* Big formula/line */
+.eqn { font-size: 1.05em; text-align: center; margin: 0.6em 0; }
+.small { font-size: 0.75em; }
+.smaller { font-size: 0.62em; }
+
+/* Horizontal bar rows (receipts / spending slide) */
+.bars { margin-top: 0.2em; }
+.brow { display: grid; grid-template-columns: 11em 1fr 3.8em; align-items: center; gap: 0.5em; font-size: 0.68em; line-height: 1.35; margin: 0.2em 0; }
+.brow .bl { text-align: right; color: #1a1a2e; }
+.brow .bt { display: block; background: #eef0f4; height: 0.95em; border-radius: 3px; overflow: hidden; }
+.brow .bt i { display: block; height: 100%; }
+.brow .bv { color: #5b6475; }
+
+/* Images restored from the 2025/26 deck */
+.reveal img.pic { display: block; margin: 0.2em auto; max-width: 100%; max-height: 480px; width: auto; height: auto; }
+.reveal img.pic-sm { display: block; margin: 0.2em auto; max-width: 100%; max-height: 340px; width: auto; height: auto; }
+.reveal img.pic-xs { display: block; margin: 0.2em 0; max-width: 100%; max-height: 190px; width: auto; height: auto; }
+.reveal img.pic-wide { display: block; margin: 0 auto; max-width: 100%; max-height: 500px; width: auto; height: auto; }
+.reveal section.no-title > h2 { display: none; }
+.reveal .credit { position: absolute; left: 0.8em; bottom: 0.6em; font-size: 0.5em; color: #fff; background: rgba(0,0,0,0.55); padding: 0.1em 0.6em; border-radius: 4px; }
+.reveal .credit-dark { font-size: 0.45em; color: #6b7280; text-align: right; }
+
+.reveal img.pic-md { display: block; margin: 0.2em auto; max-width: 100%; max-height: 360px; width: auto; height: auto; }
+.reveal img.pic-md2 { display: block; margin: 0 auto; max-width: 100%; max-height: 400px; width: auto; height: auto; }
+.reveal img.pic-xs2 { display: block; margin: 0.2em 0; max-width: 100%; max-height: 230px; width: auto; height: auto; }
+
+.reveal img.pic-ifs { display: block; margin: 0 auto; max-width: 100%; max-height: 400px; width: auto; height: auto; }
+.reveal img.pic-xs3 { display: block; margin: 0.2em 0; max-width: 100%; max-height: 140px; width: auto; height: auto; }
+
+/* Generated pie charts (budget_pies.html) */
+.pies { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; margin-top: 0.2em; }
+.pie-title { font-weight: 600; font-size: 0.75em; margin-bottom: 0.3em; color: #1a1a2e; }
+.pie-body { display: flex; gap: 0.8em; align-items: center; }
+.pie-body svg { flex: 0 0 auto; width: 190px; height: 190px; }
+.legend { font-size: 0.5em; line-height: 1.25; flex: 1 1 auto; }
+.lrow { display: grid; grid-template-columns: 0.9em 1fr 3.4em 2.4em; gap: 0.4em; align-items: center; margin: 0.18em 0; }
+.lrow i { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; }
+.lrow .lv { text-align: right; color: #1a1a2e; font-weight: 600; }
+.lrow .lp { text-align: right; color: #6b7280; }
+.bars-title { font-weight: 600; font-size: 0.75em; margin-bottom: 0.2em; }
+
+.pies { gap: 0.6em; }
+.pie-title { font-size: 0.8em; }
+.pie-body { flex-direction: column; align-items: stretch; gap: 0.4em; }
+.pie-body svg { width: 230px; height: 230px; align-self: center; }
+.legend { font-size: 0.56em; }
+
+.reveal img.pic-s2 { display: block; margin: 0.2em auto; max-width: 100%; max-height: 270px; width: auto; height: auto; }
+.reveal section.tight table td { padding: 0.12em 0.6em; font-size: 0.92em; }
+
+/* Fixed-size thumbnails for multi-column slides: same height, centred, cropped to fill */
+.reveal img.thumb { display: block; margin: 0.2em auto 0.4em; width: 100%; height: 200px; object-fit: cover; border-radius: 4px; }
+.reveal img.portrait { display: block; margin: 0.2em auto; height: 300px; width: auto; max-width: 100%; border-radius: 4px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2em; margin-top: 0.4em; }
+.tool-frame.tall { height: 590px; }
+/* Dense slides: slightly smaller body and tables, title unchanged */
+.reveal .slides section.compact { font-size: 0.88em; }
+.reveal section.compact table { font-size: 0.72em; }
+.reveal section.compact .source { font-size: 0.55em; }
+
+/* Week 2: "From gold to inflation targeting" timeline */
+.eras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.55em; margin-top: 0.5em; position: relative; }
+.era { border-radius: 8px; padding: 0.55em 0.65em 0.6em; background: #f4f6f9; border-top: 7px solid var(--era, #156082); font-size: 0.68em; line-height: 1.35; text-align: left; }
+.era .yrs { font-size: 0.85em; font-weight: 700; color: var(--era, #156082); letter-spacing: 0.04em; }
+.era h4 { margin: 0.15em 0 0.35em; font-size: 1.35em; font-weight: 700; color: #1a1a2e; text-transform: none; line-height: 1.15; }
+.era ul { margin: 0 0 0 1em; padding: 0; }
+.era li { margin-bottom: 0.25em; }
+.era .anchor { margin-top: 0.5em; padding-top: 0.4em; border-top: 1px solid #dfe4ec; font-weight: 600; color: #1a1a2e; }
+.era .anchor span { color: var(--era, #156082); }
+.era .ended { margin-top: 0.35em; color: #5b6475; font-style: italic; }
+
+/* Week 2: line-drawing for charts on slides */
+.reveal .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.reveal section.present .draw-now { animation: drawline 1.6s ease-out 0.3s forwards; }
+.reveal .fragment.visible .draw { animation: drawline 1.6s ease-out forwards; }
+.reveal .fade-late { opacity: 0; }
+.reveal section.present .fade-late { animation: fadein 0.6s ease-out 1.7s forwards; }
+@keyframes drawline { to { stroke-dashoffset: 0; } }
+@keyframes fadein { to { opacity: 1; } }
+
+/* Week 2: forward-guidance animation */
+.fg-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1.2em; align-items: start; }
+.fg-grid svg { width: 100%; height: auto; }
+.fg-grid .whisk { opacity: 0; transition: opacity 0.8s; }
+.fg-grid svg.uncertain .whisk { opacity: 1; }
+.fg-readout { font-size: 0.7em; background: #eaf2f7; border-radius: 6px; padding: 0.35em 0.7em; margin-top: 0.2em; text-align: center; }
+.fg-readout b { color: #c0392b; }
+.fg-steps { font-size: 0.72em; }
+.fg-steps p { margin-bottom: 0.55em; }
+.reveal .dots-late { opacity: 0; }
+.reveal .fragment.visible .dots-late { animation: fadein 0.5s ease-out 1.5s forwards; }
+
+/* Week 2: AD curve sliding on a "custom" fragment */
+.reveal .ad-shift .mover { transition: transform 1.4s cubic-bezier(.45,0,.2,1); }
+.reveal .ad-shift.visible .mover { transform: translateX(var(--dx)); }
+.reveal .ad-shift .adline { stroke: #9aa3b2; transition: stroke 0.8s; }
+.reveal .ad-shift.visible .adline { stroke: var(--col); }
+.reveal .ad-shift .lab2 { opacity: 0; transition: opacity 0.4s 1s; }
+.reveal .ad-shift.visible .lab2 { opacity: 1; }
+.reveal .ad-shift.visible .lab1 { opacity: 0; transition: opacity 0.3s; }
+
+/* Week 1: image-led slides in the style of the 2025/26 deck.
+   .split-l / .split-r: the photo is the slide background (background-size="auto 100%"), so it runs to the
+   screen edge on one side; the title and a few words sit on the other half.
+   .tags: short stacked labels, lightest first, as in the old deck. */
+.reveal .slides section.split-l > h2, .reveal .slides section.split-l > :not(aside) { margin-left: 53%; }
+.reveal .slides section.split-r > h2, .reveal .slides section.split-r > :not(aside) { margin-right: 53%; }
+.reveal .slides section.split-l > h2, .reveal .slides section.split-r > h2 { margin-top: 0.6em; }
+.tags { display: flex; flex-direction: column; gap: 0.4em; margin-top: 0.9em; }
+.tags > p { margin: 0 !important; padding: 0.5em 0.9em; border-radius: 4px; color: #fff; font-size: 0.86em; line-height: 1.3; background: #0e2841; }
+.tags > p:nth-child(1) { background: #93a9bd; }
+.tags > p:nth-child(2) { background: #5b7f9c; }
+.tags > p:nth-child(3) { background: #2d5577; }
+.tags > p:nth-child(4) { background: #0e2841; }
+.tags.big > p { font-size: 1em; padding: 0.6em 1em; }
+.tags.grid2 { display: grid; grid-template-columns: 1fr 1fr; }
+.tags > p:has(.eff) { background: #2d5577 !important; }
+.tags > p:has(.fair) { background: #b35c1e !important; }
+.quote { font-size: 0.95em; line-height: 1.45; color: #1a1a2e; border-left: 5px solid #93a9bd; padding-left: 0.8em; margin-top: 0.8em; }
+.quote.dark { border-left-color: #d9822b; }
+.quote cite { display: block; font-size: 0.7em; color: #5b6475; font-style: normal; margin-top: 0.3em; }
+
+/* Three large photos side by side, each with a label bar along its foot */
+.trip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5em; margin-top: 0.3em; }
+.trip figure { margin: 0; position: relative; }
+.reveal .trip img { display: block; width: 100%; height: 545px; object-fit: cover; margin: 0; max-width: none; max-height: none; }
+.trip figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(14,40,65,0.86); color: #fff; padding: 0.45em 0.7em; font-size: 0.8em; line-height: 1.3; text-align: left; }
+.trip figcaption b { display: block; font-size: 1.15em; }
+
+/* Tags can also be fragments: the boxes are then divs, not paragraphs */
+.tags > div { margin: 0; padding: 0.5em 0.9em; border-radius: 4px; color: #fff; font-size: 0.86em; line-height: 1.3; background: #0e2841; }
+.tags > div > p { margin: 0; }
+.tags.big > div { font-size: 1em; padding: 0.6em 1em; }
+.tags > div:nth-child(1) { background: #93a9bd; }
+.tags > div:nth-child(2) { background: #5b7f9c; }
+.tags > div:nth-child(3) { background: #2d5577; }
+.tags > div:nth-child(4) { background: #0e2841; }
+
+/* Week 1 opening: big numbers on price-tag panels */
+.bignums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6em; margin-top: 0.7em; }
+.bignums > div { border-radius: 6px; padding: 0.8em 0.9em; min-height: 380px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; }
+.bignums > div:nth-child(1) { background: #5b7f9c; }
+.bignums > div:nth-child(2) { background: #2d5577; }
+.bignums > div:nth-child(3) { background: #0e2841; }
+.bignums p { margin: 0 !important; }
+.bignums .n { display: block; font-size: 3.2em; font-weight: 700; line-height: 1; }
+.bignums .c { display: block; font-size: 0.82em; line-height: 1.3; margin-top: 0.5em; color: #dce6ef; }
+
+/* Weeks 3 to 5: two-photo strips, two big-number cards, and a smaller headline for word cards */
+.trip.two { grid-template-columns: 1fr 1fr; }
+.bignums.two { grid-template-columns: 1fr 1fr; }
+.bignums.two > div:nth-child(1) { background: #2d5577; }
+.bignums.two > div:nth-child(2) { background: #0e2841; }
+.bignums .n2 { display: block; font-size: 1.9em; font-weight: 700; line-height: 1.1; }
+.bignums.short > div { min-height: 260px; }
+.bignums > div.fragment.visible { }
+.reveal .tags.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; }

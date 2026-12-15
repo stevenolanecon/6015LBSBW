@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Labour–leisure tool</title>
+<style>
+  :root { --ink:#1a1a2e; --muted:#5b6475; --blue:#457b9d; --red:#c0392b; --green:#2d6a4f; --line:#d9dee7; --bg:#fff; --card:#f4f6fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:12px 16px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:var(--bg); font-size:15px; }
+  .wrap { display:grid; grid-template-columns: 250px 1fr; gap:18px; max-width:940px; margin:0 auto; }
+  @media (max-width:760px){ .wrap{grid-template-columns:1fr;} }
+  .ctrl { background:var(--card); border-radius:8px; padding:12px 14px; }
+  .ctrl label { display:block; font-weight:600; margin-top:10px; font-size:13px; }
+  .ctrl label:first-child { margin-top:0; }
+  .ctrl .val { float:right; font-weight:700; color:var(--blue); }
+  .ctrl input[type=range] { width:100%; }
+  .hint { font-size:12px; color:var(--muted); margin:2px 0 0; line-height:1.35; }
+  .seg { display:flex; gap:6px; margin-top:6px; }
+  .seg button { flex:1; padding:7px 4px; border:1px solid var(--line); background:#fff; border-radius:6px; font:inherit; font-size:12.5px; cursor:pointer; }
+  .seg button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  svg { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .axis text { font-size:11px; fill:var(--muted); }
+  .read { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin-top:8px; }
+  @media (max-width:760px){ .read{grid-template-columns:repeat(2,1fr);} }
+  .read div { background:var(--card); border-radius:8px; padding:7px 9px; }
+  .read b { display:block; font-size:19px; }
+  .read span { font-size:11.5px; color:var(--muted); }
+  .note { font-size:12px; color:var(--muted); margin-top:8px; line-height:1.4; }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:10px; background:#fdecea; color:var(--red); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctrl">
+    <label>Hourly wage <span class="val" id="vw"></span></label>
+    <input id="w" type="range" min="6" max="40" step="1" value="15">
+    <label>Tax rate on earnings <span class="val" id="vt"></span></label>
+    <input id="t" type="range" min="0" max="70" step="1" value="30">
+    <label>Other income per week <span class="val" id="vv"></span></label>
+    <input id="v" type="range" min="0" max="400" step="10" value="100">
+    <label>Substitutability of leisure and income (σ) <span class="val" id="vs"></span></label>
+    <input id="s" type="range" min="0.4" max="2.5" step="0.1" value="1.5">
+    <p class="hint">Low σ: income effect wins, so higher tax can mean <em>more</em> hours. High σ: substitution effect wins, so hours fall.</p>
+    <label>Show</label>
+    <div class="seg">
+      <button id="mProp" class="on">Proportional tax</button>
+      <button id="mLump">Lump-sum, same revenue</button>
+    </div>
+    <p class="hint">Lump-sum raises the same revenue but leaves the wage untouched, so there is no substitution effect.</p>
+  </div>
+
+  <div>
+    <svg id="plot" viewBox="0 0 640 300" role="img" aria-label="Budget line and indifference curve for leisure and consumption"></svg>
+    <div class="read">
+      <div><b id="rH"></b><span>hours worked per week</span></div>
+      <div><b id="rC"></b><span>weekly consumption (£)</span></div>
+      <div><b id="rR"></b><span>tax raised per week (£)</span></div>
+      <div><b id="rU"></b><span>utility, no-tax case = 100</span></div>
+    </div>
+    <p class="note" id="cmp"></p>
+    <p class="note"><span class="tag">Illustrative</span> CES preferences over consumption and leisure, 100 discretionary hours a week, calibrated to about 37 hours a week with no tax. Chosen to show the mechanism, not estimated from data.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const T = 100;                        // discretionary hours per week
+  // Consumption weight A is recalibrated for each sigma so that a worker on £15/hr with £100 other income
+  // chooses about 37 hours with no tax. This keeps the picture sensible as sigma moves.
+  const H0 = 37, W0 = 15, V00 = 100;
+  function weightA(sig){
+    const s = Math.abs(sig - 1) < 0.03 ? 1 : sig;
+    const c0 = W0 * H0 + V00, l0 = T - H0;
+    const x = Math.pow(c0 / l0, 1 / s) / W0;
+    return x / (1 + x);
+  }
+  let A = 0.4;
+  const $ = id => document.getElementById(id);
+  let mode = 'prop';
+
+  // CES utility and the closed-form optimum for budget c = om*(T-l) + V
+  function util(c, l, sig){
+    A = weightA(sig);
+    if (c <= 0 || l <= 0) return 0;
+    if (Math.abs(sig - 1) < 0.03) return Math.pow(c, A) * Math.pow(l, 1 - A);
+    const r = 1 - 1/sig;
+    return Math.pow(A*Math.pow(c, r) + (1-A)*Math.pow(l, r), 1/r);
+  }
+  function choose(om, V, sig){
+    A = weightA(sig);
+    const s = Math.abs(sig - 1) < 0.03 ? 1 : sig;
+    const k = Math.pow(om * A / (1 - A), s);
+    let l = (om*T + V) / (k + om);
+    if (l > T) l = T;
+    const c = om*(T - l) + V;
+    return { l, c, h: T - l, u: util(c, l, sig) };
+  }
+  function indiff(U, sig, l){            // consumption on the curve with utility U at leisure l
+    A = weightA(sig);
+    if (Math.abs(sig - 1) < 0.03) return Math.pow(U / Math.pow(l, 1 - A), 1/A);
+    const r = 1 - 1/sig;
+    const inside = (Math.pow(U, r) - (1-A)*Math.pow(l, r)) / A;
+    if (!(inside > 0)) return NaN;
+    return Math.pow(inside, 1/r);
+  }
+
+  function draw(){
+    const w = +$('w').value, t = +$('t').value/100, V = +$('v').value, sig = +$('s').value;
+    $('vw').textContent = '£' + w; $('vt').textContent = Math.round(t*100) + '%';
+    $('vv').textContent = '£' + V; $('vs').textContent = sig.toFixed(1);
+
+    const base = choose(w, V, sig);                       // no tax
+    const prop = choose(w*(1-t), V, sig);                 // proportional tax
+    const revProp = t * w * prop.h;
+    const lump = choose(w, V - revProp, sig);             // lump-sum raising same revenue
+    const shown = mode === 'prop' ? prop : lump;
+    const omShown = mode === 'prop' ? w*(1-t) : w;
+    const Vshown = mode === 'prop' ? V : V - revProp;
+
+    // scales
+    const L = 54, R = 20, Tp = 12, B = 40, W = 640, H = 300, LMIN = 30;
+    const cmax = Math.max(w*(T-LMIN) + V, 200) * 1.05;
+    const X = l => L + ((l - LMIN) / (T - LMIN)) * (W - L - R);
+    const Y = c => H - B - (c / cmax) * (H - B - Tp);
+
+    let s = '';
+    // grid + axes
+    s += '<g class="axis">';
+    for (let i = 0; i <= 7; i++){
+      const lv = LMIN + i*10, cv = cmax*i/7;
+      s += `<line x1="${X(lv)}" y1="${Y(0)}" x2="${X(lv)}" y2="${Y(cmax)}" stroke="#eef0f4"/>`;
+      s += `<line x1="${X(LMIN)}" y1="${Y(cv)}" x2="${X(T)}" y2="${Y(cv)}" stroke="#eef0f4"/>`;
+      s += `<text x="${X(lv)}" y="${H-B+16}" text-anchor="middle">${lv}</text>`;
+      s += `<text x="${L-6}" y="${Y(cv)+4}" text-anchor="end">${Math.round(cv)}</text>`;
+    }
+    s += `<text x="${(L+W-R)/2}" y="${H-8}" text-anchor="middle" font-size="12">Leisure (hours per week; work = 100 − leisure)</text>`;
+    s += `<text transform="translate(14 ${(Tp+H-B)/2}) rotate(-90)" text-anchor="middle" font-size="12">Weekly consumption (£)</text>`;
+    s += '</g>';
+    s += `<clipPath id="clip"><rect x="${L}" y="${Tp}" width="${W-L-R}" height="${H-B-Tp}"/></clipPath><g clip-path="url(#clip)">`;
+
+    // budget lines: no tax (grey dashed) and shown regime
+    const line = (om, v, col, dash, wd) => `<line x1="${X(LMIN)}" y1="${Y(om*(T-LMIN)+v)}" x2="${X(T)}" y2="${Y(v)}" stroke="${col}" stroke-width="${wd}" ${dash?'stroke-dasharray="6 5"':''}/>`;
+    s += line(w, V, '#9aa3b2', true, 2);
+    s += line(omShown, Vshown, '#c0392b', false, 2.5);
+
+    // indifference curves: no-tax (grey) and shown (blue)
+    const curve = (U, col, dash) => {
+      let d = '';
+      for (let l = LMIN; l <= T; l += 1){
+        const c = indiff(U, sig, l);
+        if (!isFinite(c) || c > cmax*1.05) continue;
+        d += (d ? 'L' : 'M') + X(l).toFixed(1) + ' ' + Y(c).toFixed(1);
+      }
+      return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2" ${dash?'stroke-dasharray="3 4"':''}/>`;
+    };
+    s += curve(base.u, '#b8bfcc', true);
+    s += curve(shown.u, '#457b9d', false);
+
+    // choice points
+    const dot = (p, col, lab, dy) => `<circle cx="${X(p.l)}" cy="${Y(p.c)}" r="5.5" fill="${col}" stroke="#fff" stroke-width="1.5"/><text x="${X(p.l)+9}" y="${Y(p.c)+dy}" font-size="11.5" fill="${col}" font-weight="600">${lab}</text>`;
+    s += dot(base, '#7b8497', 'no tax', -8);
+    s += dot(shown, '#457b9d', mode === 'prop' ? 'with tax' : 'lump-sum', 16);
+    s += '</g>';
+
+    // legend
+    s += `<g font-size="11.5"><line x1="${L+10}" y1="${Tp+8}" x2="${L+34}" y2="${Tp+8}" stroke="#9aa3b2" stroke-width="2" stroke-dasharray="6 5"/><text x="${L+40}" y="${Tp+12}" fill="#5b6475">budget line, no tax</text>
+      <line x1="${L+10}" y1="${Tp+26}" x2="${L+34}" y2="${Tp+26}" stroke="#c0392b" stroke-width="2.5"/><text x="${L+40}" y="${Tp+30}" fill="#5b6475">budget line, ${mode==='prop'?'proportional tax':'lump-sum tax'}</text></g>`;
+    $('plot').innerHTML = s;
+
+    const rev = mode === 'prop' ? revProp : revProp;      // same revenue by construction
+    $('rH').textContent = shown.h.toFixed(1);
+    $('rC').textContent = '£' + Math.round(shown.c);
+    $('rR').textContent = '£' + Math.round(rev);
+    $('rU').textContent = (100 * shown.u / base.u).toFixed(1);
+
+    const dh = prop.h - base.h;
+    const dir = Math.abs(dh) < 0.3 ? 'barely changes' : (dh > 0 ? 'rises' : 'falls');
+    $('cmp').innerHTML = `At these settings, hours worked <b>${dir}</b> under the proportional tax (${base.h.toFixed(1)} → ${prop.h.toFixed(1)}). ` +
+      `For the same £${Math.round(revProp)} of revenue, utility is <b>${(100*prop.u/base.u).toFixed(1)}</b> under the proportional tax and <b>${(100*lump.u/base.u).toFixed(1)}</b> under a lump-sum tax. ` +
+      `The gap is the efficiency cost of distorting the wage.`;
+  }
+
+  ['w','t','v','s'].forEach(id => $(id).addEventListener('input', draw));
+  $('mProp').onclick = () => { mode='prop'; $('mProp').classList.add('on'); $('mLump').classList.remove('on'); draw(); };
+  $('mLump').onclick = () => { mode='lump'; $('mLump').classList.add('on'); $('mProp').classList.remove('on'); draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>

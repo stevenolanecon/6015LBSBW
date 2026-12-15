@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="week04-lecture_files/libs/clipboard/clipboard.min.js"></script>
+<script src="week04-lecture_files/libs/quarto-html/tabby.min.js"></script>
+<script src="week04-lecture_files/libs/quarto-html/popper.min.js"></script>
+<script src="week04-lecture_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="week04-lecture_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="week04-lecture_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="week04-lecture_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.32">
+
+  <meta name="author" content="Dr Steve Nolan · 6015LBSBW · Liverpool Business School">
+  <title>Financial stability</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="week04-lecture_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="week04-lecture_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="week04-lecture_files/libs/revealjs/dist/theme/quarto-2c1b5f745a11cfad616ebade4a4a7d24.css">
+  <link href="week04-lecture_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="week04-lecture_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="week04-lecture_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="week04-lecture_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../../styles-slides.css?v=20261215c">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-image="images/wk4_towers.jpeg" data-background-opacity="0.2" data-background-size="cover" class="quarto-title-block center">
+  <h1 class="title">Financial stability</h1>
+  <p class="subtitle">Week 4: why finance breaks, and who pays to fix it</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Dr Steve Nolan · 6015LBSBW · Liverpool Business School 
+</div>
+</div>
+</div>
+
+  <p class="date">Monday 15 February 2027</p>
+</section>
+<section id="on-one-knee" class="slide level2 split-l" data-background-image="images/wk4_paulson_tall.jpg" data-background-size="auto 100%" data-background-position="left">
+<h2>On one knee</h2>
+<div class="tags big">
+<p>September 2008: the US Treasury Secretary kneels to the Speaker of the House</p>
+<p>He needs $700bn to stop the financial system seizing up</p>
+<p>How did the richest economy in the world get here?</p>
+</div>
+<aside class="notes">
+<p>Hank Paulson, US Treasury Secretary, and Nancy Pelosi, Speaker of the House, in the week after Lehman Brothers collapsed. Mid-election: Obama and McCain both suspended their campaigns. The bailout (TARP) failed its first vote in the House on 29 September and the stock market fell almost 9% that day; it passed on 3 October. Paulson is said to have gone down on one knee half as a joke, half in desperation.</p>
+<p>This is the event that got me into economics. Today: what finance is for, why it breaks, what we did in 2008, and what is built now to stop it happening again.</p>
+<p>TIMING: 2 min. Running total 2 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="today" class="slide level2">
+<h2>Today</h2>
+<div class="tags big">
+<p>Why do we need finance?</p>
+<p>Why does it break?</p>
+<p>2008: putting out the fire</p>
+<p>Prevention: macro- and microprudential policy</p>
+<p>New risks: non-banks, the bond market, AI</p>
+<p>Who gains, who loses?</p>
+</div>
+<aside class="notes">
+<p>TIMING: 0.5 min. Running total 2.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section>
+<section id="why-do-we-need-finance" class="title-slide slide level1 divider center">
+<h1>Why do we need finance?</h1>
+<div class="kicker">
+<p>Part 1 of 6</p>
+</div>
+<p>Its social value, and its size</p>
+</section>
+<section id="what-finance-is-for" class="slide level2">
+<h2>What finance is for</h2>
+<div class="quote" style="font-size:1.35em;border-left-width:8px">
+<p>“[Finance] facilitates the <strong>allocation</strong> and deployment of economic resources, both <strong>spatially</strong> and <strong>temporally</strong>, in an <strong>uncertain</strong> environment.” <cite>Merton (1995)</cite></p>
+</div>
+<div class="tags grid3 fragment">
+<p>Smooth spending over a lifetime</p>
+<p>Insure against shocks</p>
+<p>Turn savings into investment</p>
+</div>
+<aside class="notes">
+<p>Allocation is our first job from Week 1. Spatially: across places and firms. Temporally: bringing future income forward (a mortgage, a student loan) or pushing today’s income into the future (a pension). Uncertain: every loan is a bet on the future, which is where instability comes in.</p>
+<p>Click: the three services. Economists assume people prefer steady consumption over a lifetime; finance lets the young borrow and the old draw down. It insures against unemployment or a rate rise. And it pools savings that would sit under a mattress and lends them to people who will use them productively.</p>
+<p>TIMING: 1.5 min. Running total 4 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="banks-and-markets" class="slide level2">
+<h2>Banks and markets</h2>
+<div class="two-col">
+<div class="col">
+<div class="tags big">
+<p><strong>Banks:</strong> deposits in, loans out</p>
+<p><strong>Maturity transformation:</strong> short-term money funds long-term projects</p>
+<p>Supervised; deposits are stable, until they are not</p>
+</div>
+</div>
+<div class="col">
+<div class="tags big">
+<p><strong>Markets:</strong> borrowers sell bonds and shares to investors</p>
+<p><strong>“Shadow banks”</strong> do maturity transformation too, with lighter regulation</p>
+<p>Market liquidity can vanish in a crisis</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Intermediated (bank-based) finance: you convince the bank manager; the bank takes your deposits (which you can withdraw any day) and lends them for 25-year mortgages. That mismatch is the social service, and the fragility. Disintermediated (market-based) finance: borrowers issue IOUs (bills, bonds, shares) directly to investors; risks are spread across many holders. Richer economies become more market-based: in the UK and US roughly 80% of credit now comes through markets. Non-banks that transform maturity without a bank’s regulation are “shadow banks”: they come back in Part 5.</p>
+<p>TIMING: 1.5 min. Running total 5.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="too-much-finance" class="slide level2 split-r" data-background-image="images/wk4_turner_tall.jpg" data-background-size="auto 100%" data-background-position="right">
+<h2>Too much finance?</h2>
+<div class="quote">
+<p>“…some of the financial activities which proliferated over the last ten years were ‘socially useless’…” <cite>Adair Turner, chair of the Financial Services Authority, Mansion House speech (2009)</cite></p>
+</div>
+<div class="tags fragment">
+<p>Finance is about 9% of UK output, and pays enough to pull in rocket scientists</p>
+</div>
+<aside class="notes">
+<p>Turner chaired the UK regulator (the FSA) through the crisis; he first used “socially useless” in a Prospect round table in August 2009 and repeated it in his Mansion House speech that September. Clip from <em>Margin Call</em> (2011, about the night before a Lehman-like collapse) if there is time: the risk analyst who has a PhD in propulsion from MIT: “It’s all just numbers really… the money here is considerably more attractive.” Individually rational; for society, a misallocation of talent towards clever instruments that create little.</p>
+<p>Financial and insurance services were 8.8% of UK economic output in 2023 (House of Commons Library); TheCityUK puts financial and related professional services at about 11% (2025).</p>
+<p>TIMING: 1.5 min. Running total 7 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="more-finance-more-growth-up-to-a-point" class="slide level2">
+<h2>More finance, more growth, up to a point</h2>
+<!-- wk4-arcand:start -->
+<svg viewbox="0 0 1120 470" style="width:100%;height:auto;display:block" role="img" aria-label="Schematic: the effect of more credit on growth rises with credit up to about 100% of GDP, then turns negative.">
+<g font-family="Inter, Arial, sans-serif"> <g class=""><rect x="575.0" y="20" width="505.0" height="376" fill="#c0392b" fill-opacity="0.06"></rect></g> <text x="828" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#c0392b">Too much finance?</text> <line x1="70" x2="1080" y1="234.9" y2="234.9" stroke="#9aa3b2" stroke-width="2"></line> <path d="M70,20 V396" stroke="#1a1a2e" stroke-width="1.8"></path> <text x="70.0" y="426" text-anchor="middle" font-size="18" fill="#5b6475">0%</text> <text x="196.2" y="426" text-anchor="middle" font-size="18" fill="#5b6475">25%</text> <text x="322.5" y="426" text-anchor="middle" font-size="18" fill="#5b6475">50%</text> <text x="448.8" y="426" text-anchor="middle" font-size="18" fill="#5b6475">75%</text> <text x="575.0" y="426" text-anchor="middle" font-size="18" fill="#5b6475">100%</text> <text x="701.2" y="426" text-anchor="middle" font-size="18" fill="#5b6475">125%</text> <text x="827.5" y="426" text-anchor="middle" font-size="18" fill="#5b6475">150%</text> <text x="953.8" y="426" text-anchor="middle" font-size="18" fill="#5b6475">175%</text> <text x="1080.0" y="426" text-anchor="middle" font-size="18" fill="#5b6475">200%</text> <text x="1080" y="468" text-anchor="end" font-size="17" fill="#5b6475">Credit to the private sector, % of GDP</text> <text x="58" y="40" text-anchor="end" font-size="17" fill="#5b6475">More</text> <text x="58" y="67" text-anchor="end" font-size="17" fill="#5b6475">growth</text> <text x="58" y="356" text-anchor="end" font-size="17" fill="#5b6475">Less</text> <text x="58" y="383" text-anchor="end" font-size="17" fill="#5b6475">growth</text> <path class="draw draw-now" pathlength="1" d="M70.0,234.9 L90.2,220.3 L110.4,206.3 L130.6,193.1 L150.8,180.5 L171.0,168.5 L191.2,157.3 L211.4,146.7 L231.6,136.7 L251.8,127.4 L272.0,118.8 L292.2,110.9 L312.4,103.6 L332.6,96.9 L352.8,91.0 L373.0,85.7 L393.2,81.0 L413.4,77.0 L433.6,73.7 L453.8,71.1 L474.0,69.1 L494.2,67.7 L514.4,67.1 L534.6,67.1 L554.8,67.7 L575.0,69.1 L595.2,71.1 L615.4,73.7 L635.6,77.0 L655.8,81.0 L676.0,85.7 L696.2,91.0 L716.4,96.9 L736.6,103.6 L756.8,110.9 L777.0,118.8 L797.2,127.4 L817.4,136.7 L837.6,146.7 L857.8,157.3 L878.0,168.5 L898.2,180.5 L918.4,193.1 L938.6,206.3 L958.8,220.3 L979.0,234.9 L999.2,250.1 L1019.4,266.0 L1039.6,282.6 L1059.8,299.8 L1080.0,317.7" fill="none" stroke="#2c6e9b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path> <line class="fade-late" style="animation-delay:0.2s" x1="524.5" x2="524.5" y1="396.0" y2="67.0" stroke="#2c6e9b" stroke-width="1.5" stroke-dasharray="5 5"></line> <g class="fade-late" style="animation-delay:0.4s"><text x="524" y="55" text-anchor="middle" font-size="19" font-weight="700" fill="#2c6e9b">Peak: about 90–100% of GDP</text></g> <g class="fade-late" style="animation-delay:0.6s"><text x="222" y="228" text-anchor="middle" font-size="17" fill="#1a1a2e">Finance mobilises savings</text></g> <g class="fade-late" style="animation-delay:0.9s"><text x="828" y="336" text-anchor="end" font-size="17" fill="#c0392b">More crises, talent</text><text x="828" y="358" text-anchor="end" font-size="17" fill="#c0392b">pulled from elsewhere</text></g> </g>
+</svg>
+<!-- wk4-arcand:end -->
+<div class="source">
+<p>Schematic of the estimates in Arcand, Berkes and Panizza (2015), “Too much finance?”, <em>Journal of Economic Growth</em> (IMF working paper, 2012).</p>
+</div>
+<aside class="notes">
+<p>The line draws itself. Arcand and co-authors regress growth on credit to the private sector as a share of GDP, with a squared term. Up to a point, more credit means more growth: finance mobilises savings. Beyond about 100% of GDP the marginal effect turns negative (a 2026 update, “Too much finance redux”, puts the turning point between 70% and 120%): more finance comes with more crises and draws resources from elsewhere. The UK, US and much of Europe are past that point. This is a schematic of their estimated curve, not their data.</p>
+<p>TIMING: 1.5 min. Running total 8.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="why-does-it-break" class="title-slide slide level1 divider center">
+<h1>Why does it break?</h1>
+<div class="kicker">
+<p>Part 2 of 6</p>
+</div>
+<p>Crises keep coming</p>
+</section>
+<section id="a-crisis-every-few-years" class="slide level2">
+<h2>A crisis every few years</h2>
+<!-- wk4-timeline:start -->
+<svg viewbox="0 0 1120 440" style="width:100%;height:auto;display:block" role="img" aria-label="Timeline of financial crises from 1982 to 2023.">
+<g font-family="Inter, Arial, sans-serif"> <line class="draw draw-now" pathlength="1" x1="40" x2="1090" y1="220" y2="220" stroke="#0e2841" stroke-width="5" stroke-linecap="round"></line> <text x="50" y="226" text-anchor="middle" font-size="0">.</text> <text x="161" y="226" text-anchor="middle" font-size="0">.</text> <text x="272" y="226" text-anchor="middle" font-size="0">.</text> <text x="383" y="226" text-anchor="middle" font-size="0">.</text> <text x="493" y="226" text-anchor="middle" font-size="0">.</text> <text x="604" y="226" text-anchor="middle" font-size="0">.</text> <text x="715" y="226" text-anchor="middle" font-size="0">.</text> <text x="826" y="226" text-anchor="middle" font-size="0">.</text> <text x="937" y="226" text-anchor="middle" font-size="0">.</text> <text x="1048" y="226" text-anchor="middle" font-size="0">.</text> <g class="fade-late" style="animation-delay:0.60s"><line x1="94" x2="94" y1="220" y2="160" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="94" cy="220" r="9" fill="#0e2841"></circle><text x="94" y="142" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">1982</text><text x="94" y="166" text-anchor="middle" font-size="17" fill="#1a1a2e">Latin American debt</text></g> <g class="fade-late" style="animation-delay:0.85s"><line x1="205" x2="205" y1="220" y2="264" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="205" cy="220" r="9" fill="#0e2841"></circle><text x="205" y="296" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">1987</text><text x="205" y="320" text-anchor="middle" font-size="17" fill="#1a1a2e">Black Monday</text></g> <g class="fade-late" style="animation-delay:1.10s"><line x1="272" x2="272" y1="220" y2="80" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="272" cy="220" r="9" fill="#0e2841"></circle><text x="272" y="62" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">1990</text><text x="272" y="86" text-anchor="middle" font-size="17" fill="#1a1a2e">Japan’s bubble bursts</text></g> <g class="fade-late" style="animation-delay:1.35s"><line x1="316" x2="316" y1="220" y2="344" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="316" cy="220" r="9" fill="#0e2841"></circle><text x="316" y="376" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">1992</text><text x="316" y="400" text-anchor="middle" font-size="17" fill="#1a1a2e">Black Wednesday (ERM)</text></g> <g class="fade-late" style="animation-delay:1.60s"><line x1="427" x2="427" y1="220" y2="160" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="427" cy="220" r="9" fill="#0e2841"></circle><text x="427" y="142" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">1997</text><text x="427" y="166" text-anchor="middle" font-size="17" fill="#1a1a2e">Asian crisis</text></g> <g class="fade-late" style="animation-delay:1.85s"><line x1="449" x2="449" y1="220" y2="264" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="449" cy="220" r="9" fill="#0e2841"></circle><text x="449" y="296" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">1998</text><text x="449" y="320" text-anchor="middle" font-size="17" fill="#1a1a2e">Russia and LTCM</text></g> <g class="fade-late" style="animation-delay:2.10s"><line x1="516" x2="516" y1="220" y2="80" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="516" cy="220" r="9" fill="#0e2841"></circle><text x="516" y="62" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">2001</text><text x="516" y="86" text-anchor="middle" font-size="17" fill="#1a1a2e">Dot-com bust</text></g> <g class="fade-late" style="animation-delay:2.35s"><line x1="649" x2="649" y1="220" y2="344" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="649" cy="220" r="9" fill="#0e2841"></circle><text x="649" y="376" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">2007</text><text x="649" y="400" text-anchor="middle" font-size="17" fill="#1a1a2e">Northern Rock</text></g> <g class="fade-late" style="animation-delay:2.60s"><line x1="671" x2="671" y1="220" y2="160" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="671" cy="220" r="9" fill="#c0392b"></circle><text x="671" y="142" text-anchor="middle" font-size="21" font-weight="700" fill="#c0392b">2008</text><text x="671" y="166" text-anchor="middle" font-size="17" fill="#1a1a2e">Lehman: global crisis</text></g> <g class="fade-late" style="animation-delay:2.85s"><line x1="737" x2="737" y1="220" y2="264" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="737" cy="220" r="9" fill="#0e2841"></circle><text x="737" y="296" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">2011</text><text x="737" y="320" text-anchor="middle" font-size="17" fill="#1a1a2e">Euro-area debt crisis</text></g> <g class="fade-late" style="animation-delay:3.10s"><line x1="937" x2="937" y1="220" y2="80" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="937" cy="220" r="9" fill="#0e2841"></circle><text x="937" y="62" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">2020</text><text x="937" y="86" text-anchor="middle" font-size="17" fill="#1a1a2e">Dash for cash</text></g> <g class="fade-late" style="animation-delay:3.35s"><line x1="981" x2="981" y1="220" y2="344" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="981" cy="220" r="9" fill="#c0392b"></circle><text x="981" y="376" text-anchor="middle" font-size="21" font-weight="700" fill="#c0392b">2022</text><text x="981" y="400" text-anchor="middle" font-size="17" fill="#1a1a2e">LDI and the mini-budget</text></g> <g class="fade-late" style="animation-delay:3.60s"><line x1="1003" x2="1003" y1="220" y2="160" stroke="#9aa3b2" stroke-width="1.5"></line><circle cx="1003" cy="220" r="9" fill="#0e2841"></circle><text x="1003" y="142" text-anchor="middle" font-size="21" font-weight="700" fill="#0e2841">2023</text><text x="1003" y="166" text-anchor="middle" font-size="17" fill="#1a1a2e">SVB and Credit Suisse</text></g> </g>
+</svg>
+<!-- wk4-timeline:end -->
+<aside class="notes">
+<p>The events appear one by one. Crises are not rare: in the 40 years since I was a child watching Black Monday on the news there has been a serious one every few years. Some were political as well as financial: Black Wednesday (September 1992, the UK forced out of the European Exchange Rate Mechanism) destroyed the Conservatives’ reputation for economic competence for a decade. The UK has had two of its own since 2008: the “dash for cash” in March 2020 and the LDI crisis after the mini-budget in 2022.</p>
+<p>TIMING: 1.5 min. Running total 10 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="minsky-stability-breeds-instability" class="slide level2 split-l" data-background-image="images/wk4_minsky_tall.jpg" data-background-size="auto 100%" data-background-position="left">
+<h2>Minsky: stability breeds instability</h2>
+<div class="tags big">
+<p>Debt-fuelled booms and busts are built into capitalism</p>
+<p>Calm years encourage risk-taking, more borrowing, and a crash</p>
+<p>Ignored for 30 years; after 2008, a “Minsky moment”</p>
+</div>
+<aside class="notes">
+<p>Hyman Minsky (1919–1996), a US economist outside the mainstream, which for decades held that markets are efficient and allocate resources well. His financial instability hypothesis: in good times borrowers and lenders become bolder, moving from loans they can repay from income (“hedge”), to loans they can only service (“speculative”), to loans that depend on prices rising (“Ponzi”). When prices stop rising, the whole structure falls. Paul McCulley coined “Minsky moment” in 1998; in 2008 everyone used it.</p>
+<p>TIMING: 1.5 min. Running total 11.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-five-stages-of-a-credit-cycle" class="slide level2">
+<h2>The five stages of a credit cycle</h2>
+<!-- wk4-minsky:start -->
+<svg viewbox="0 0 1120 450" style="width:100%;height:auto;display:block" role="img" aria-label="Stylised asset price path through Minsky's five stages: displacement, boom, euphoria, profit-taking and panic.">
+<g font-family="Inter, Arial, sans-serif"> <path d="M40,20 V404 H1080" fill="none" stroke="#1a1a2e" stroke-width="1.8"></path> <text x="48" y="36" text-anchor="start" font-size="17" fill="#5b6475">Asset prices and credit</text> <text x="1080" y="434" text-anchor="end" font-size="17" fill="#5b6475">Time</text> <path class="" d="M40.0,350.2 L50.4,349.9 L60.8,349.6 L71.2,349.3 L81.6,349.0 L92.0,348.7 L102.4,348.4 L112.8,348.1 L123.2,347.8 L133.6,347.5 L144.0,347.2 L154.4,346.9 L164.8,346.6 L175.2,346.2 L185.6,345.9 L196.0,345.6 L206.4,345.5 L216.8,345.2 L227.2,344.6 L237.6,343.8 L248.0,342.8 L258.4,341.5 L268.8,340.1 L279.2,338.4 L289.6,336.4 L300.0,334.3 L310.4,331.9 L320.8,329.3 L331.2,326.4 L341.6,323.4 L352.0,320.1 L362.4,316.5 L372.8,312.8 L383.2,308.8 L393.6,304.6 L404.0,300.2 L414.4,295.5 L424.8,290.6 L435.2,285.5 L445.6,280.2 L456.0,274.6 L466.4,268.8 L476.8,262.8 L487.2,256.5 L497.6,250.0 L508.0,243.5 L518.4,232.4 L528.8,221.2 L539.2,210.1 L549.6,198.9 L560.0,187.8 L570.4,176.7 L580.8,165.5 L591.2,154.4 L601.6,143.3 L612.0,132.1 L622.4,121.0 L632.8,109.9 L643.2,98.7 L653.6,87.6 L664.0,76.4 L674.4,72.3 L684.8,68.9 L695.2,66.4 L705.6,64.8 L716.0,64.0 L726.4,64.0 L736.8,64.9 L747.2,66.6 L757.6,69.2 L768.0,72.6 L778.4,74.0 L788.8,77.0 L799.2,81.3 L809.6,86.8 L820.0,93.3 L830.4,100.9 L840.8,109.3 L851.2,118.7 L861.6,128.9 L872.0,140.0 L882.4,151.8 L892.8,164.4 L903.2,177.8 L913.6,192.0 L924.0,206.8 L934.4,222.4 L944.8,230.8 L955.2,239.3 L965.6,247.7 L976.0,256.2 L986.4,264.6 L996.8,273.1 L1007.2,281.5 L1017.6,290.0 L1028.0,298.4 L1038.4,306.9 L1048.8,315.3 L1059.2,323.7 L1069.6,332.2 L1080.0,334.9" fill="none" stroke="#9aa3b2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"></path> <g class="fragment" data-fragment-index="1"><path d="M40.0,350.2 L50.4,349.9 L60.8,349.6 L71.2,349.3 L81.6,349.0 L92.0,348.7 L102.4,348.4 L112.8,348.1 L123.2,347.8 L133.6,347.5 L144.0,347.2 L154.4,346.9 L164.8,346.6 L175.2,346.2 L185.6,345.9 L196.0,345.6 L206.4,345.5" fill="none" stroke="#2d6a4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><text x="134" y="284" text-anchor="middle" font-size="22" font-weight="700" fill="#2d6a4f">1. Displacement</text><text x="134" y="306" text-anchor="middle" font-size="16" fill="#1a1a2e">Something new changes expectations</text></g> <g class="fragment" data-fragment-index="2"><path d="M206.4,345.5 L216.8,345.2 L227.2,344.6 L237.6,343.8 L248.0,342.8 L258.4,341.5 L268.8,340.1 L279.2,338.4 L289.6,336.4 L300.0,334.3 L310.4,331.9 L320.8,329.3 L331.2,326.4 L341.6,323.4 L352.0,320.1 L362.4,316.5 L372.8,312.8 L383.2,308.8 L393.6,304.6 L404.0,300.2 L414.4,295.5 L424.8,290.6 L435.2,285.5 L445.6,280.2 L456.0,274.6 L466.4,268.8 L476.8,262.8 L487.2,256.5 L497.6,250.0 L508.0,243.5" fill="none" stroke="#2c6e9b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><text x="357" y="182" text-anchor="middle" font-size="22" font-weight="700" fill="#2c6e9b">2. Boom</text><text x="357" y="204" text-anchor="middle" font-size="16" fill="#1a1a2e">Prices and borrowing rise</text></g> <g class="fragment" data-fragment-index="3"><path d="M508.0,243.5 L518.4,232.4 L528.8,221.2 L539.2,210.1 L549.6,198.9 L560.0,187.8 L570.4,176.7 L580.8,165.5 L591.2,154.4 L601.6,143.3 L612.0,132.1 L622.4,121.0 L632.8,109.9 L643.2,98.7 L653.6,87.6 L664.0,76.4 L674.4,72.3 L684.8,68.9 L695.2,66.4 L705.6,64.8 L716.0,64.0 L726.4,64.0" fill="none" stroke="#d9822b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><text x="617" y="35" text-anchor="middle" font-size="22" font-weight="700" fill="#d9822b">3. Euphoria</text><text x="617" y="57" text-anchor="middle" font-size="16" fill="#1a1a2e">“This time is different”</text></g> <g class="fragment" data-fragment-index="4"><path d="M726.4,64.0 L736.8,64.9 L747.2,66.6 L757.6,69.2 L768.0,72.6 L778.4,74.0 L788.8,77.0 L799.2,81.3 L809.6,86.8 L820.0,93.3 L830.4,100.9" fill="none" stroke="#7a4b9a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><text x="778" y="18" text-anchor="middle" font-size="22" font-weight="700" fill="#7a4b9a">4. Profit-taking</text><text x="778" y="40" text-anchor="middle" font-size="16" fill="#1a1a2e">The smart money sells</text></g> <g class="fragment" data-fragment-index="5"><path d="M830.4,100.9 L840.8,109.3 L851.2,118.7 L861.6,128.9 L872.0,140.0 L882.4,151.8 L892.8,164.4 L903.2,177.8 L913.6,192.0 L924.0,206.8 L934.4,222.4 L944.8,230.8 L955.2,239.3 L965.6,247.7 L976.0,256.2 L986.4,264.6 L996.8,273.1 L1007.2,281.5 L1017.6,290.0 L1028.0,298.4 L1038.4,306.9 L1048.8,315.3 L1059.2,323.7 L1069.6,332.2 L1080.0,334.9" fill="none" stroke="#c0392b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><text x="1007" y="166" text-anchor="middle" font-size="22" font-weight="700" fill="#c0392b">5. Panic</text><text x="1007" y="188" text-anchor="middle" font-size="16" fill="#1a1a2e">Everyone runs for the exit</text></g> </g>
+</svg>
+<!-- wk4-minsky:end -->
+<div class="source">
+<p>Stages after Minsky, as set out by Kindleberger and Aliber, <em>Manias, Panics and Crashes</em>. A stylised price path, not data.</p>
+</div>
+<aside class="notes">
+<p>Five clicks, one stage each. <strong>Displacement:</strong> something new changes expectations: a technology, financial innovation, a cut in interest rates. <strong>Boom:</strong> prices rise and credit grows. <strong>Euphoria:</strong> “this time is different”; lenders relax standards. <strong>Profit-taking:</strong> the smart money sells. <strong>Panic:</strong> everyone heads for the exit at once and prices collapse.</p>
+<p>US housing before 2008: displacement was low Fed rates after 2001 plus a political push for home ownership and new mortgage securities; the boom and euphoria were subprime lending on the assumption that house prices only go up. Ask the room: is there a displacement under way now? (AI: we come back to it in Part 5.) The seminar works through the stages with a case.</p>
+<p>TIMING: 2.5 min. Running total 14 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="september-2008" class="slide level2 no-title" data-background-image="images/wk4_lehman.jpeg" data-background-size="cover">
+<h2>15 September 2008</h2>
+<aside class="notes">
+<p>Lehman Brothers, a 158-year-old investment bank, filed for bankruptcy on Monday 15 September 2008; the US authorities chose not to rescue it. Within days money-market funds “broke the buck”, banks stopped lending to each other, and AIG had to be rescued. The photo: the sign being carried out of the London office (sold at Christie’s in 2010).</p>
+<p>TIMING: 0.5 min. Running total 14.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="putting-out-the-fire" class="title-slide slide level1 divider center">
+<h1>2008: putting out the fire</h1>
+<div class="kicker">
+<p>Part 3 of 6</p>
+</div>
+<p>Fiscal, monetary and the lender of last resort</p>
+</section>
+<section id="so-youre-having-a-global-financial-crisis" class="slide level2 split-r" data-background-image="images/wk4_thisisfine_tall.jpg" data-background-size="auto 100%" data-background-position="right">
+<h2>So, you’re having a global financial crisis?</h2>
+<div class="tags big">
+<p>Will the cash machines work on Monday?</p>
+<p>Banks stop trusting each other: lending freezes</p>
+<p>Policy has to move in days, not years</p>
+</div>
+<aside class="notes">
+<p>In the UK, the worry in October 2008 was literal: if RBS (briefly the largest bank in the world by assets) had failed, cash machines and card payments might have stopped. Banks did not know where the toxic US mortgage securities were, so they stopped lending to each other. Theory is all very well; when your house is on fire you need to act fast.</p>
+<p>TIMING: 1 min. Running total 15.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-uk-response" class="slide level2 split-l" data-background-image="images/wk4_brown_darling_tall.jpg" data-background-size="auto 100%" data-background-position="left">
+<h2>The UK response</h2>
+<div class="tags big">
+<p><strong>Fiscal:</strong> rules suspended; VAT cut from 17.5% to 15%</p>
+<p><strong>Banks:</strong> £137bn of loans and capital for RBS, Lloyds and others</p>
+<p><strong>Monetary:</strong> Bank Rate to 0.5%; QE from March 2009</p>
+<p><strong>Lender of last resort:</strong> the Bank lends to keep the system liquid</p>
+</div>
+<aside class="notes">
+<p>Gordon Brown (Prime Minister) and Alistair Darling (Chancellor). Brown’s fiscal rules were set aside (Week 3); VAT was cut for 13 months to support spending. The government took large stakes in RBS and Lloyds; the peak cash outlay was £137bn. Much was later recovered: the House of Commons Library put the net cash cost at about £24bn ten years on, against a crisis that could have cost far more.</p>
+<p>Monetary policy: Bank Rate from 5% to 0.5% in six months, then QE (Week 2): the Bank created money to buy gilts and push down long-term rates. QE worked on long rates; whether it raised growth is harder to show, and by raising asset prices it helped those who already owned assets.</p>
+<p>TIMING: 2 min. Running total 17.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-bank-run-2007" class="slide level2">
+<h2>A bank run, 2007</h2>
+<div class="bignums two">
+<div>
+<p><span class="n">1866</span></p>
+<p><span class="c">the last run on a British bank before Northern Rock, September 2007</span></p>
+</div>
+<div class="fragment">
+<p><span class="n">$42bn</span></p>
+<p><span class="c">withdrawn from Silicon Valley Bank in one day, March 2023</span></p>
+</div>
+</div>
+<aside class="notes">
+<p>Northern Rock funded mortgages by borrowing in wholesale markets, not just from deposits. When those markets froze it went to the Bank of England for support. The BBC reported it on a Thursday evening; next morning queues formed; the pictures on the news made the queues longer. Each depositor was rational to get their money out; together, they made the bank fail. The last comparable run in Britain was Overend, Gurney in 1866.</p>
+<p>Click: Silicon Valley Bank, 9 March 2023. Over $40bn left on 9 March (the Federal Reserve’s review; the FDIC put it at $42bn by the end of the day), and management expected another $100bn the next morning. The run happened by phone and app, organised over social media and group chats, and was many times faster than Northern Rock’s. Runs are faster now, which changes what regulators need.</p>
+<p>TIMING: 1.5 min. Running total 19 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-lender-of-last-resort" class="slide level2">
+<h2>The lender of last resort</h2>
+<div class="trip two">
+<figure>
+<img style="object-position: center 20%" src="images/wk4_bagehot.jpeg" alt="Walter Bagehot">
+<figcaption>
+<b>Bagehot (1873)</b>Lend freely, to solvent banks, against good collateral, at a high rate
+</figcaption>
+</figure>
+<figure>
+<img style="object-position: center 20%" src="images/wk4_king.jpeg" alt="Mervyn King">
+<figcaption>
+<b>Mervyn King (2007)</b>Rescues create moral hazard. Then the house caught fire
+</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p>The central bank can create money, so it can always supply liquidity, which stops a run. Bagehot’s rule from <em>Lombard Street</em>: lend freely but only to solvent institutions, against good collateral, at a penalty rate that deters those who do not need it. In 2007 the Governor, Mervyn King, worried that rescuing banks would encourage them to take more risk next time (moral hazard), and held back. Within weeks the scale of the crisis overwhelmed that position. In 2008 central banks lent far more flexibly than Bagehot’s rule.</p>
+<p>TIMING: 1.5 min. Running total 20.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="clean-up-or-lean-against-the-wind" class="slide level2">
+<h2>Clean up, or lean against the wind?</h2>
+<div class="two-col">
+<div class="col">
+<div class="tags big">
+<p><strong>Clean (before 2008):</strong> target inflation; mop up after a crash with lower rates</p>
+</div>
+<ul>
+<li>Can’t spot bubbles in time</li>
+<li>Keeps the central bank out of politics</li>
+<li>But in a huge crash, rates hit zero: “pushing on a string”</li>
+</ul>
+</div>
+<div class="col">
+<div class="tags big">
+<p><strong>Lean (after 2008):</strong> restrain credit on the way up</p>
+</div>
+<ul>
+<li>Crashes are so costly that prevention pays</li>
+<li>Target the cause (credit), not asset prices</li>
+<li>With new tools: <strong>macroprudential policy</strong></li>
+</ul>
+</div>
+</div>
+<aside class="notes">
+<p>Before 2008 the consensus (the “Greenspan doctrine”): central banks cannot identify bubbles, and raising rates to prick one would damage the whole economy; better to clean up after. The crisis showed the cleanup can need extraordinary tools (QE) that are hard to reverse. The new consensus: lean against the credit cycle, but with targeted tools rather than Bank Rate, so monetary policy can stay focused on inflation (Tinbergen: one tool per target).</p>
+<p>TIMING: 1.5 min. Running total 22 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="prevention" class="title-slide slide level1 divider center">
+<h1>Prevention</h1>
+<div class="kicker">
+<p>Part 4 of 6</p>
+</div>
+<p>Making each bank safe, and the system safe</p>
+</section>
+<section id="micro-and-macro" class="slide level2">
+<h2>Micro and macro</h2>
+<div class="two-col">
+<div class="col">
+<div class="tags big">
+<p><strong>Microprudential:</strong> is each bank safe?</p>
+<p>Capital to absorb losses</p>
+<p>Liquidity to survive a run</p>
+<p>Deposit insurance</p>
+</div>
+</div>
+<div class="col">
+<div class="tags big">
+<p><strong>Macroprudential:</strong> is the system safe?</p>
+<p>Risks from connections between firms</p>
+<p>Leaning against the credit cycle</p>
+<p>Limits on risky lending, e.g.&nbsp;mortgages</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>The fallacy of composition: each bank can be individually prudent (selling assets in a downturn) while together they make the downturn worse. Microprudential regulation, run by the Prudential Regulation Authority, looks at firms one by one. Macroprudential policy, run by the Bank of England’s Financial Policy Committee, looks at the system. Liquidity: Basel III’s liquidity coverage ratio requires high-quality liquid assets at least equal to net outflows over 30 days of stress.</p>
+<p>TIMING: 1.5 min. Running total 23.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="deposit-insurance" class="slide level2 split-r" data-background-image="images/wk4_fscs_tall.jpg" data-background-size="auto 100%" data-background-position="right">
+<h2>Deposit insurance</h2>
+<div class="bignums short" style="grid-template-columns:1fr">
+<div>
+<p><span class="n">£120,000</span></p>
+<p><span class="c">guaranteed per person, per bank, since 1 December 2025 (was £85,000)</span></p>
+</div>
+</div>
+<aside class="notes">
+<p>The Financial Services Compensation Scheme, funded by a levy on the industry. If your deposits are guaranteed, there is no reason to queue outside the bank, so the run does not start. The limit rose from £85,000 to £120,000 in December 2025. The trade-off: insured depositors have no reason to check whether their bank is safe (moral hazard again), so insurance needs supervision alongside it.</p>
+<p>TIMING: 1 min. Running total 24.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-financial-policy-committee" class="slide level2 split-l" data-background-image="images/wk4_chart_tall.jpg" data-background-size="auto 100%" data-background-position="left">
+<h2>The Financial Policy Committee</h2>
+<div class="quote">
+<p>“To identify, monitor and take action to remove or reduce systemic risks…” <cite>The FPC’s remit (Bank of England Act 1998, as amended)</cite></p>
+</div>
+<div class="tags big">
+<p><strong>Countercyclical capital buffer:</strong> more capital in a boom, released in a bust</p>
+<p><strong>Mortgage limits:</strong> no more than 15% of new mortgages above 4.5 times income</p>
+</div>
+<aside class="notes">
+<p>Set up in 2013, less famous than the MPC but powerful. It directs or recommends action to the PRA and the FCA. Its tools: the countercyclical capital buffer (CCyB); sectoral capital requirements for property lending; limits on high loan-to-income mortgages (the flow limit). In 2025 the FPC changed how the flow limit is applied, letting individual lenders increase their share of high loan-to-income lending. Its remit is reissued by the Chancellor each year, most recently at Budget 2026, and includes a secondary objective to support the government’s economic policy, including growth. In 2022 it was the FPC that called for the Bank’s emergency gilt purchases during the LDI crisis.</p>
+<p>TIMING: 1.5 min. Running total 26 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="leaning-against-the-wind-the-buffer" class="slide level2">
+<h2>Leaning against the wind: the buffer</h2>
+<!-- wk4-ccyb:start -->
+<svg viewbox="0 0 1120 460" style="width:100%;height:auto;display:block" role="img" aria-label="UK credit-to-GDP gap since 1990, above 20 points before 2008 and around minus 16 now; the countercyclical capital buffer rate, raised in 2016-18, cut to zero in 2020, and 2% since 2023.">
+<g font-family="Inter, Arial, sans-serif"> <line x1="70" x2="970" y1="414.0" y2="414.0" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="420.0" text-anchor="end" font-size="18" fill="#5b6475">-40</text> <line x1="70" x2="970" y1="357.7" y2="357.7" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="363.7" text-anchor="end" font-size="18" fill="#5b6475">-30</text> <line x1="70" x2="970" y1="301.4" y2="301.4" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="307.4" text-anchor="end" font-size="18" fill="#5b6475">-20</text> <line x1="70" x2="970" y1="245.1" y2="245.1" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="251.1" text-anchor="end" font-size="18" fill="#5b6475">-10</text> <line x1="70" x2="970" y1="188.9" y2="188.9" stroke="#9aa3b2" stroke-width="2"></line> <text x="60" y="194.9" text-anchor="end" font-size="18" fill="#5b6475">0</text> <line x1="70" x2="970" y1="132.6" y2="132.6" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="138.6" text-anchor="end" font-size="18" fill="#5b6475">10</text> <line x1="70" x2="970" y1="76.3" y2="76.3" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="82.3" text-anchor="end" font-size="18" fill="#5b6475">20</text> <line x1="70" x2="970" y1="20.0" y2="20.0" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="26.0" text-anchor="end" font-size="18" fill="#5b6475">30</text> <text x="70.0" y="444" text-anchor="middle" font-size="18" fill="#5b6475">1990</text> <text x="191.6" y="444" text-anchor="middle" font-size="18" fill="#5b6475">1995</text> <text x="313.2" y="444" text-anchor="middle" font-size="18" fill="#5b6475">2000</text> <text x="434.9" y="444" text-anchor="middle" font-size="18" fill="#5b6475">2005</text> <text x="556.5" y="444" text-anchor="middle" font-size="18" fill="#5b6475">2010</text> <text x="678.1" y="444" text-anchor="middle" font-size="18" fill="#5b6475">2015</text> <text x="799.7" y="444" text-anchor="middle" font-size="18" fill="#5b6475">2020</text> <text x="921.4" y="444" text-anchor="middle" font-size="18" fill="#5b6475">2025</text> <text x="78" y="36" text-anchor="start" font-size="15" fill="#5b6475">Credit-to-GDP gap, percentage points</text> <path class="" d="M73.0,58.4 L79.1,60.9 L85.2,73.0 L91.3,78.4 L97.4,84.9 L103.4,85.2 L109.5,99.4 L115.6,116.9 L121.7,129.7 L127.8,142.4 L133.9,152.9 L139.9,141.3 L146.0,162.4 L152.1,172.2 L158.2,176.7 L164.3,174.2 L170.3,188.9 L176.4,188.9 L182.5,188.9 L188.6,188.9 L194.7,188.9 L200.7,188.9 L206.8,188.9 L212.9,188.9 L219.0,188.9 L225.1,188.9 L231.1,188.9 L237.2,188.9 L243.3,188.9 L249.4,188.9 L255.5,188.9 L261.6,188.9 L267.6,188.9 L273.7,188.9 L279.8,188.9 L285.9,188.9 L292.0,185.1 L298.0,174.3 L304.1,174.0 L310.2,167.6 L316.3,165.2 L322.4,153.3 L328.4,150.1 L334.5,151.8 L340.6,138.3 L346.7,140.6 L352.8,140.9 L358.9,134.4 L364.9,131.2 L371.0,125.1 L377.1,104.2 L383.2,112.8 L389.3,134.0 L395.3,129.6 L401.4,135.5 L407.5,145.7 L413.6,154.9 L419.7,160.3 L425.7,153.8 L431.8,155.8 L437.9,159.2 L444.0,146.3 L450.1,144.7 L456.1,145.8 L462.2,149.5 L468.3,145.5 L474.4,136.0 L480.5,144.7 L486.6,160.9 L492.6,165.3 L498.7,155.2 L504.8,156.5 L510.9,148.7 L517.0,159.7 L523.0,164.2 L529.1,140.3 L535.2,152.2 L541.3,179.1 L547.4,167.1 L553.4,175.0 L559.5,175.7 L565.6,188.9 L571.7,188.9 L577.8,188.9 L583.9,188.9 L589.9,188.9 L596.0,188.9 L602.1,188.9 L608.2,188.9 L614.3,188.9 L620.3,188.9 L626.4,188.9 L632.5,188.9 L638.6,188.9 L644.7,188.9 L650.7,188.9 L656.8,188.9 L662.9,188.9 L669.0,188.9 L675.1,188.9 L681.1,188.9 L687.2,188.9 L693.3,188.9 L699.4,188.9 L705.5,188.9 L711.6,188.9 L717.6,188.9 L723.7,188.9 L729.8,188.9 L735.9,188.9 L742.0,188.9 L748.0,188.9 L754.1,188.9 L760.2,188.9 L766.3,188.9 L772.4,188.9 L778.4,188.9 L784.5,188.9 L790.6,188.9 L796.7,188.9 L802.8,188.9 L808.9,188.9 L814.9,188.9 L821.0,170.3 L827.1,166.3 L833.2,188.9 L839.3,188.9 L845.3,188.9 L851.4,188.9 L857.5,188.9 L863.6,188.9 L869.7,188.9 L875.7,188.9 L881.8,188.9 L887.9,188.9 L894.0,188.9 L900.1,188.9 L906.1,188.9 L912.2,188.9 L918.3,188.9 L924.4,188.9 L930.5,188.9 L936.6,188.9 L942.6,188.9 L948.7,188.9 L954.8,188.9 L954.8,188.9 L73.0,188.9 Z" fill="#c0392b" fill-opacity="0.18"></path> <path class="" d="M73.0,188.9 L79.1,188.9 L85.2,188.9 L91.3,188.9 L97.4,188.9 L103.4,188.9 L109.5,188.9 L115.6,188.9 L121.7,188.9 L127.8,188.9 L133.9,188.9 L139.9,188.9 L146.0,188.9 L152.1,188.9 L158.2,188.9 L164.3,188.9 L170.3,191.5 L176.4,209.6 L182.5,213.9 L188.6,210.2 L194.7,219.0 L200.7,219.1 L206.8,225.2 L212.9,216.7 L219.0,234.7 L225.1,233.9 L231.1,237.6 L237.2,243.2 L243.3,247.1 L249.4,238.5 L255.5,229.2 L261.6,231.7 L267.6,225.1 L273.7,218.5 L279.8,200.2 L285.9,197.8 L292.0,188.9 L298.0,188.9 L304.1,188.9 L310.2,188.9 L316.3,188.9 L322.4,188.9 L328.4,188.9 L334.5,188.9 L340.6,188.9 L346.7,188.9 L352.8,188.9 L358.9,188.9 L364.9,188.9 L371.0,188.9 L377.1,188.9 L383.2,188.9 L389.3,188.9 L395.3,188.9 L401.4,188.9 L407.5,188.9 L413.6,188.9 L419.7,188.9 L425.7,188.9 L431.8,188.9 L437.9,188.9 L444.0,188.9 L450.1,188.9 L456.1,188.9 L462.2,188.9 L468.3,188.9 L474.4,188.9 L480.5,188.9 L486.6,188.9 L492.6,188.9 L498.7,188.9 L504.8,188.9 L510.9,188.9 L517.0,188.9 L523.0,188.9 L529.1,188.9 L535.2,188.9 L541.3,188.9 L547.4,188.9 L553.4,188.9 L559.5,188.9 L565.6,204.1 L571.7,212.5 L577.8,242.6 L583.9,253.5 L589.9,259.4 L596.0,267.3 L602.1,279.2 L608.2,269.5 L614.3,266.2 L620.3,267.5 L626.4,281.3 L632.5,293.7 L638.6,287.4 L644.7,300.2 L650.7,311.9 L656.8,325.2 L662.9,334.0 L669.0,338.2 L675.1,342.6 L681.1,335.5 L687.2,348.6 L693.3,340.8 L699.4,333.6 L705.5,324.7 L711.6,302.1 L717.6,287.3 L723.7,287.9 L729.8,282.4 L735.9,287.9 L742.0,281.3 L748.0,275.0 L754.1,285.0 L760.2,285.8 L766.3,290.4 L772.4,290.7 L778.4,299.2 L784.5,288.2 L790.6,276.1 L796.7,281.3 L802.8,258.2 L808.9,208.4 L814.9,189.6 L821.0,188.9 L827.1,188.9 L833.2,193.6 L839.3,208.7 L845.3,229.3 L851.4,257.8 L857.5,271.6 L863.6,276.6 L869.7,288.5 L875.7,301.3 L881.8,312.2 L887.9,307.9 L894.0,303.5 L900.1,301.2 L906.1,295.6 L912.2,291.1 L918.3,292.0 L924.4,310.7 L930.5,311.0 L936.6,298.3 L942.6,291.4 L948.7,284.5 L954.8,280.1 L954.8,188.9 L73.0,188.9 Z" fill="#2c6e9b" fill-opacity="0.14"></path> <path class="draw draw-now" pathlength="1" d="M73.0,58.4 L79.1,60.9 L85.2,73.0 L91.3,78.4 L97.4,84.9 L103.4,85.2 L109.5,99.4 L115.6,116.9 L121.7,129.7 L127.8,142.4 L133.9,152.9 L139.9,141.3 L146.0,162.4 L152.1,172.2 L158.2,176.7 L164.3,174.2 L170.3,191.5 L176.4,209.6 L182.5,213.9 L188.6,210.2 L194.7,219.0 L200.7,219.1 L206.8,225.2 L212.9,216.7 L219.0,234.7 L225.1,233.9 L231.1,237.6 L237.2,243.2 L243.3,247.1 L249.4,238.5 L255.5,229.2 L261.6,231.7 L267.6,225.1 L273.7,218.5 L279.8,200.2 L285.9,197.8 L292.0,185.1 L298.0,174.3 L304.1,174.0 L310.2,167.6 L316.3,165.2 L322.4,153.3 L328.4,150.1 L334.5,151.8 L340.6,138.3 L346.7,140.6 L352.8,140.9 L358.9,134.4 L364.9,131.2 L371.0,125.1 L377.1,104.2 L383.2,112.8 L389.3,134.0 L395.3,129.6 L401.4,135.5 L407.5,145.7 L413.6,154.9 L419.7,160.3 L425.7,153.8 L431.8,155.8 L437.9,159.2 L444.0,146.3 L450.1,144.7 L456.1,145.8 L462.2,149.5 L468.3,145.5 L474.4,136.0 L480.5,144.7 L486.6,160.9 L492.6,165.3 L498.7,155.2 L504.8,156.5 L510.9,148.7 L517.0,159.7 L523.0,164.2 L529.1,140.3 L535.2,152.2 L541.3,179.1 L547.4,167.1 L553.4,175.0 L559.5,175.7 L565.6,204.1 L571.7,212.5 L577.8,242.6 L583.9,253.5 L589.9,259.4 L596.0,267.3 L602.1,279.2 L608.2,269.5 L614.3,266.2 L620.3,267.5 L626.4,281.3 L632.5,293.7 L638.6,287.4 L644.7,300.2 L650.7,311.9 L656.8,325.2 L662.9,334.0 L669.0,338.2 L675.1,342.6 L681.1,335.5 L687.2,348.6 L693.3,340.8 L699.4,333.6 L705.5,324.7 L711.6,302.1 L717.6,287.3 L723.7,287.9 L729.8,282.4 L735.9,287.9 L742.0,281.3 L748.0,275.0 L754.1,285.0 L760.2,285.8 L766.3,290.4 L772.4,290.7 L778.4,299.2 L784.5,288.2 L790.6,276.1 L796.7,281.3 L802.8,258.2 L808.9,208.4 L814.9,189.6 L821.0,170.3 L827.1,166.3 L833.2,193.6 L839.3,208.7 L845.3,229.3 L851.4,257.8 L857.5,271.6 L863.6,276.6 L869.7,288.5 L875.7,301.3 L881.8,312.2 L887.9,307.9 L894.0,303.5 L900.1,301.2 L906.1,295.6 L912.2,291.1 L918.3,292.0 L924.4,310.7 L930.5,311.0 L936.6,298.3 L942.6,291.4 L948.7,284.5 L954.8,280.1" fill="none" stroke="#1a1a2e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path> <g class="fade-late" style="animation-delay:0.3s"><text x="500" y="59" text-anchor="end" font-size="19" font-weight="700" fill="#c0392b">Credit boom</text><text x="500" y="81" text-anchor="end" font-size="17" fill="#c0392b">before 2008</text></g> <g class="fade-late" style="animation-delay:0.6s"><text x="751" y="370" text-anchor="middle" font-size="19" font-weight="700" fill="#2c6e9b">Credit below trend</text><text x="751" y="392" text-anchor="middle" font-size="17" fill="#2c6e9b">since 2010</text></g> <g class="fragment"><path d="M708.5,188.9 H763.2 V160.7 H773.0 V132.6 H804.6 V188.9 H871.5 V132.6 H884.9 V76.3 H960.3 V76.3" fill="none" stroke="#2d6a4f" stroke-width="6" stroke-linejoin="round"></path><text x="980" y="195" font-size="15" fill="#2d6a4f">0%</text><text x="980" y="139" font-size="15" fill="#2d6a4f">1%</text><text x="980" y="82" font-size="15" fill="#2d6a4f">2%</text><text x="980" y="26" font-size="15" fill="#2d6a4f">3%</text><text x="707" y="43" font-size="19" font-weight="700" fill="#2d6a4f">Buffer rate (right scale)</text><text x="887" y="64" font-size="17" font-weight="700" fill="#2d6a4f">2%</text></g> </g>
+</svg>
+<!-- wk4-ccyb:end -->
+<div class="source">
+<p>Credit-to-GDP gap: Bank for International Settlements (to 2026 Q2). UK countercyclical capital buffer rate in force: Bank of England.</p>
+</div>
+<aside class="notes">
+<p>The shaded area is the credit-to-GDP gap: how far credit to the private sector is above (or below) its long-run trend. It was over 20 points above trend before 2008, a classic warning sign. Since then UK credit has grown more slowly than GDP, and the gap is now deeply negative. Click: the buffer, set by the FPC. Raised in 2016–18, cut to zero in March 2020 to let banks keep lending through the pandemic, then rebuilt to 2% by 2023, its “neutral” level, where it stays (November 2026). The UK now sets a positive buffer even when credit is not booming, so there is something to release in the next shock.</p>
+<p>TIMING: 2 min. Running total 28 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="are-banks-safer" class="slide level2">
+<h2>Are banks safer?</h2>
+<div class="bignums two">
+<div>
+<p><span class="n">≈3×</span></p>
+<p><span class="c">more core capital in the major UK banks than a decade before (Bank of England stress test, 2017)</span></p>
+</div>
+<div class="fragment">
+<p><span class="n">Easing</span></p>
+<p><span class="c">The FPC now judges it can lower capital requirements a little, to support lending and growth</span></p>
+</div>
+</div>
+<div class="source">
+<p>Bank of England, <em>Financial Stability Report</em>, December 2025 and November 2026.</p>
+</div>
+<aside class="notes">
+<p>The Bank’s 2017 stress test put the major banks’ aggregate CET1 ratio at 13.4%, “three times stronger than a decade ago”; the big four averaged about 14% in 2025. Banks are no longer the main worry.</p>
+<p>Click: the direction has turned. In December 2025 the FPC cut its benchmark for system-wide Tier 1 capital requirements from around 14% to around 13% of risk-weighted assets. In November 2026 it said the PRA “will consult on lower minimum requirements related to domestic lending”, and that “reducing capital requirements much further would risk financial instability”. The question for your poster: is the system now safe enough to ease, or is that how the next cycle starts (Minsky)?</p>
+<p>TIMING: 1.5 min. Running total 29.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="new-risks" class="title-slide slide level1 divider center">
+<h1>New risks</h1>
+<div class="kicker">
+<p>Part 5 of 6</p>
+</div>
+<p>Non-banks, the bond market and AI</p>
+</section>
+<section id="september-2022-the-mini-budget" class="slide level2">
+<h2>September 2022: the mini-budget</h2>
+<!-- wk4-ldi:start -->
+<svg viewbox="0 0 1120 460" style="width:100%;height:auto;display:block" role="img" aria-label="UK 20-year and 10-year gilt yields in September and October 2022: the 20-year yield rose from 3.7% on 21 September to 4.9% on 27 September, fell to 4.0% after the Bank of England intervened on 28 September, and rose again to 5.0% on 12 October.">
+<g font-family="Inter, Arial, sans-serif"> <line x1="70" x2="930" y1="357.7" y2="357.7" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="363.7" text-anchor="end" font-size="18" fill="#5b6475">3.0%</text> <line x1="70" x2="930" y1="287.4" y2="287.4" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="293.4" text-anchor="end" font-size="18" fill="#5b6475">3.5%</text> <line x1="70" x2="930" y1="217.0" y2="217.0" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="223.0" text-anchor="end" font-size="18" fill="#5b6475">4.0%</text> <line x1="70" x2="930" y1="146.6" y2="146.6" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="152.6" text-anchor="end" font-size="18" fill="#5b6475">4.5%</text> <line x1="70" x2="930" y1="76.3" y2="76.3" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="60" y="82.3" text-anchor="end" font-size="18" fill="#5b6475">5.0%</text> <text x="70" y="444" text-anchor="middle" font-size="17" fill="#5b6475">1 Sep</text> <text x="267" y="444" text-anchor="middle" font-size="17" fill="#5b6475">15 Sep</text> <text x="493" y="444" text-anchor="middle" font-size="17" fill="#5b6475">1 Oct</text> <text x="690" y="444" text-anchor="middle" font-size="17" fill="#5b6475">15 Oct</text> <text x="916" y="444" text-anchor="middle" font-size="17" fill="#5b6475">31 Oct</text> <line class="fade-late" style="animation-delay:1.6s" x1="380.2" x2="380.2" y1="414.0" y2="48.1" stroke="#c0392b" stroke-width="1.6" stroke-dasharray="4 4"></line> <g class="fade-late" style="animation-delay:1.6s"><text x="374" y="38" text-anchor="end" font-size="17" font-weight="700" fill="#c0392b">Mini-budget</text></g> <line class="fade-late" style="animation-delay:1.9s" x1="450.7" x2="450.7" y1="378.8" y2="217.0" stroke="#2d6a4f" stroke-width="1.6" stroke-dasharray="4 4"></line> <g class="fade-late" style="animation-delay:1.9s"><text x="457" y="397" text-anchor="start" font-size="17" font-weight="700" fill="#2d6a4f">Bank buys gilts</text></g> <line class="fade-late" style="animation-delay:2.2s" x1="676.2" x2="676.2" y1="378.8" y2="217.0" stroke="#1a1a2e" stroke-width="1.6" stroke-dasharray="4 4"></line> <g class="fade-late" style="animation-delay:2.2s"><text x="682" y="397" text-anchor="start" font-size="17" font-weight="700" fill="#1a1a2e">Purchases end</text></g> <line class="fade-late" style="animation-delay:2.5s" x1="718.5" x2="718.5" y1="414.0" y2="48.1" stroke="#2d6a4f" stroke-width="1.6" stroke-dasharray="4 4"></line> <g class="fade-late" style="animation-delay:2.5s"><text x="725" y="38" text-anchor="start" font-size="17" font-weight="700" fill="#2d6a4f">Tax cuts reversed</text></g> <path class="draw draw-now" pathlength="1" d="M70.0,362.1 L84.1,363.6 L126.4,361.9 L140.5,345.0 L154.6,347.4 L168.7,328.8 L182.8,333.5 L225.1,342.7 L239.2,330.6 L253.3,333.2 L267.4,330.7 L281.5,328.8 L337.9,310.4 L352.0,305.7 L366.1,280.1 L380.2,239.1 L422.5,191.4 L436.6,155.9 L450.7,209.7 L464.8,200.0 L478.9,202.6 L521.1,220.3 L535.2,230.6 L549.3,209.6 L563.4,187.0 L577.5,177.2 L619.8,140.4 L633.9,148.9 L648.0,141.2 L662.1,174.3 L676.2,162.6 L718.5,207.7 L732.6,217.5 L746.7,225.7 L760.8,228.1 L774.9,201.5 L817.2,242.2 L831.3,255.5 L845.4,262.4 L859.5,275.4 L873.6,282.3 L915.9,270.9" fill="none" stroke="#9aa3b2" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"></path> <path class="draw draw-now" pathlength="1" d="M70.0,302.8 L84.1,300.4 L126.4,309.6 L140.5,288.5 L154.6,287.5 L168.7,267.8 L182.8,270.2 L225.1,280.8 L239.2,275.4 L253.3,281.1 L267.4,277.5 L281.5,276.0 L337.9,260.0 L352.0,259.1 L366.1,234.3 L380.2,204.7 L422.5,150.6 L436.6,94.5 L450.7,214.5 L464.8,209.1 L478.9,225.8 L521.1,215.5 L535.2,200.3 L549.3,174.5 L563.4,152.3 L577.5,135.8 L619.8,88.5 L633.9,82.0 L648.0,70.6 L662.1,110.6 L676.2,86.6 L718.5,138.7 L732.6,154.1 L746.7,188.0 L760.8,201.1 L774.9,182.8 L817.2,220.9 L831.3,231.1 L845.4,230.0 L859.5,241.6 L873.6,250.6 L915.9,237.2" fill="none" stroke="#0e2841" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"></path> <g class="fade-late" style="animation-delay:1.2s"><text x="926" y="243" text-anchor="start" font-size="19" font-weight="700" fill="#0e2841">20-year</text></g> <g class="fade-late" style="animation-delay:1.2s"><text x="926" y="277" text-anchor="start" font-size="19" font-weight="700" fill="#5b6475">10-year</text></g> <g class="fade-late" style="animation-delay:1.4s"><text x="427" y="91" text-anchor="end" font-size="19" font-weight="700" fill="#c0392b">4.9%</text></g> </g>
+</svg>
+<!-- wk4-ldi:end -->
+<div class="source">
+<p>UK government bond yields, nominal zero-coupon, 20-year and 10-year, daily. Bank of England yield curve data.</p>
+</div>
+<aside class="notes">
+<p>The lines draw themselves. Friday 23 September 2022: Kwasi Kwarteng’s mini-budget, £45bn of unfunded tax cuts. Long-term gilt yields jumped by more than a percentage point in three trading days, the fastest rise on record. The trigger for a crisis was in pension funds: liability-driven investment (LDI) funds had borrowed against gilts. As prices fell they faced margin calls, sold gilts to raise cash, which pushed prices down further: a doom loop in the market for the safest asset in the country.</p>
+<p>Wednesday 28 September: the Bank of England, at the FPC’s request, announces temporary purchases of long-dated gilts: yields fall sharply the same day. It ended the purchases on 14 October; Kwarteng was sacked that day and most of the tax cuts were reversed on 17 October. A fiscal shock (Week 3) became a financial-stability crisis in non-banks, and the central bank had to act as a buyer of last resort.</p>
+<p>TIMING: 2.5 min. Running total 32 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="half-of-finance-is-now-outside-the-banks" class="slide level2">
+<h2>Half of finance is now outside the banks</h2>
+<div class="bignums">
+<div>
+<p><span class="n">51%</span></p>
+<p><span class="c">of global financial assets held by non-banks, 2024</span></p>
+</div>
+<div>
+<p><span class="n">$257tn</span></p>
+<p><span class="c">pension funds, insurers, investment funds, hedge funds, private credit</span></p>
+</div>
+<div class="fragment">
+<p><span class="n">Opaque</span></p>
+<p><span class="c">data on private credit are “severely limited”, says the global regulator</span></p>
+</div>
+</div>
+<div class="source">
+<p>Financial Stability Board, <em>Global Monitoring Report on Nonbank Financial Intermediation 2025</em> (December 2025).</p>
+</div>
+<aside class="notes">
+<p>Non-banks grew 9.4% in 2024, about twice as fast as banks, and now hold just over half of global financial assets. Much of this is healthy: it spreads risk away from banks. But the UK has had two non-bank crises in five years (March 2020’s dash for cash in money-market and investment funds; 2022’s LDI funds). The post-2008 framework was built for banks. Private credit (funds lending directly to firms) has boomed; the FPC lists it as a continuing vulnerability and sees “some signs of increasing stress in parts of private credit” (November 2026).</p>
+<p>TIMING: 2 min. Running total 34 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="ai-the-next-displacement" class="slide level2">
+<h2>AI: the next displacement?</h2>
+<div class="two-col">
+<div class="col">
+<div class="tags big">
+<p><strong>Financing AI:</strong> data centres funded with debt, much of it private credit: “increasingly complex, circular and opaque” (Bank of England)</p>
+<p><strong>Concentration:</strong> a few large tech firms; exposures hard to size</p>
+</div>
+</div>
+<div class="col">
+<div class="tags big">
+<p><strong>AI inside finance:</strong> firms using the same models could herd, and sell at the same time</p>
+<p><strong>Cyber and model risk:</strong> few suppliers; errors spread fast</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Two separate AI risks. The first is about lending to AI: the November 2026 Financial Stability Report describes AI financing as “increasingly complex, circular and opaque”, spanning equity, bonds, private credit and more complex structures; hyperscaler bond issuance is set to exceed $305bn in 2026. The FPC has cited a Morgan Stanley estimate that private credit could fund around $700bn of data-centre spending from 2026 to 2028. The Bank is not calling a bubble or taking action, but this is exactly what Minsky’s displacement and boom look like. The second is AI used by financial firms (the FPC’s April 2025 report): correlated models could amplify shocks, and reliance on a few AI providers is a concentration and cyber risk.</p>
+<p>TIMING: 2 min. Running total 36 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="for-your-poster" class="slide level2">
+<h2>For your poster</h2>
+<div class="key-box">
+<p><strong>Financial policy:</strong> How well prepared is the financial stability framework built after 2008 for today’s risks, such as non-bank finance and artificial intelligence?</p>
+</div>
+<div class="tags grid2">
+<p>Banks: more capital, now easing. Safe enough?</p>
+<p>Non-banks: LDI 2022, private credit, money funds</p>
+<p>Speed: runs by app and group chat</p>
+<p>AI: lending to it, and using it</p>
+</div>
+<aside class="notes">
+<p>Take a stance. The framework (FPC, PRA, capital, liquidity, deposit insurance, the lender of last resort) was designed around banks. Are the tools reaching non-banks? The Bank has since set up a standing facility to lend to some non-banks in stress (the Contingent NBFI Repo Facility, 2025): look it up. Data to use: the Bank’s Financial Stability Reports, its system-wide exploratory scenario (2024), the FSB’s monitoring reports.</p>
+<p>TIMING: 1.5 min. Running total 37.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="who-gains-who-loses" class="title-slide slide level1 divider center">
+<h1>Who gains, who loses?</h1>
+<div class="kicker">
+<p>Part 6 of 6</p>
+</div>
+<p>Who pays for stability, and who pays for crises?</p>
+</section>
+<section id="who-gains-who-loses-1" class="slide level2">
+<h2>Who gains, who loses?</h2>
+<div class="two-col">
+<div class="col">
+<div class="tags big">
+<p><strong>Bailouts:</strong> taxpayers rescued shareholders and creditors in 2008</p>
+<p><strong>QE:</strong> lifted the prices of assets the well-off already owned</p>
+</div>
+</div>
+<div class="col">
+<div class="tags big">
+<p><strong>Mortgage limits:</strong> safer system, but first-time buyers can borrow less</p>
+<p><strong>Budget 2026:</strong> bank surcharge doubled, 3% to 6%, for 15 months</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>The thread. Stability is a public good, but its costs fall unevenly. The 2008 rescues protected bank creditors (and depositors); losses fell on taxpayers, and on the people whose public services were cut in the austerity that followed (Week 3). Macroprudential mortgage limits protect the system from a housing crash, but they bind on younger, lower-wealth buyers who need high loan-to-income mortgages. Higher capital makes banks safer, but may make lending dearer. Ask: who should pay for financial stability: banks, their customers, or taxpayers?</p>
+<p>TIMING: 2 min. Running total 39.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="key-questions" class="slide level2">
+<h2>Key questions</h2>
+<div class="tags big">
+<p><strong>Why</strong> intervene? Finance is valuable, but unstable, and its crises hit everyone</p>
+<p><strong>What</strong> is the aim? A system that keeps lending through a shock</p>
+<p><strong>How?</strong> Capital, liquidity, deposit insurance, macroprudential tools, a lender of last resort</p>
+<p><strong>Trade-offs:</strong> safety against growth; rescues against moral hazard; <strong>who pays</strong></p>
+</div>
+<aside class="notes">
+<p>TIMING: 1 min. Running total 40.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="reading-and-next" class="slide level2 compact">
+<h2>Reading, and next</h2>
+<p><strong>Core:</strong> Bénassy-Quéré et al.&nbsp;(2018), <em>Economic Policy: Theory and Practice</em>, ch.&nbsp;6 (library ebook)</p>
+<p><strong>Recommended</strong></p>
+<ul>
+<li>Bank of England (November 2026), <em>Financial Stability Report</em></li>
+<li>Financial Stability Board (2025), <em>Global Monitoring Report on Nonbank Financial Intermediation</em></li>
+<li>Hauser (2022), “Thirteen days in October: how central bank balance sheets can support monetary and financial stability”, Bank of England speech</li>
+<li>Tooze (2018), <em>Crashed: How a Decade of Financial Crises Changed the World</em></li>
+</ul>
+<div class="small">
+<p>Full references and links are on Canvas.</p>
+</div>
+<div class="key-box">
+<p><strong>This week’s seminar:</strong> Minsky’s stages with a case, micro- and macroprudential tools, and the 2022 LDI crisis. <strong>Next week:</strong> international trade.</p>
+</div>
+<aside class="notes">
+<p>TIMING: 1 min. Running total 41.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="week04-lecture_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="week04-lecture_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="week04-lecture_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="week04-lecture_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="week04-lecture_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="week04-lecture_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="week04-lecture_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="week04-lecture_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="week04-lecture_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="week04-lecture_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":false,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Phillips Curve and Central Bank Independence</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 24px;
+            background: #f8fafc;
+            color: #1f2937;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 32px 24px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+        }
+        
+        .header h1 {
+            margin: 0 0 8px 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1.125rem;
+        }
+        
+        .content {
+            padding: 24px;
+        }
+        
+        .progress-bar {
+            margin-bottom: 24px;
+        }
+        
+        .progress-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .progress-btn {
+            padding: 8px 12px;
+            font-size: 0.875rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .progress-btn.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .progress-btn.inactive {
+            background: #e5e7eb;
+            color: #6b7280;
+        }
+        
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #3b82f6;
+            transition: width 0.3s;
+        }
+        
+        .scenario-content {
+            min-height: 600px;
+        }
+        
+        .info-box {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .info-box.blue {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .info-box.green {
+            background: #f0f9ff;
+            border-left: 4px solid #10b981;
+        }
+        
+        .info-box.yellow {
+            background: #fefce8;
+            border-left: 4px solid #eab308;
+        }
+        
+        .info-box.orange {
+            background: #fff7ed;
+            border-left: 4px solid #f97316;
+        }
+        
+        .info-box.red {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+        }
+        
+        .info-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+        
+        .info-box ul {
+            margin: 8px 0;
+            padding-left: 24px;
+        }
+        
+        .info-box li {
+            margin-bottom: 4px;
+        }
+        
+        .chart-container {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .chart-container h4 {
+            margin: 0 0 12px 0;
+            font-weight: 700;
+        }
+        
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        
+        .summary-box {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        
+        .summary-box.blue {
+            background: #eff6ff;
+        }
+        
+        .summary-box.red {
+            background: #fef2f2;
+        }
+        
+        .summary-box.green {
+            background: #f0fdf4;
+        }
+        
+        .summary-box.gray {
+            background: #f9fafb;
+        }
+        
+        .color-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .color-dot.blue { background: #3b82f6; }
+        .color-dot.red { background: #ef4444; }
+        .color-dot.green { background: #10b981; }
+        .color-dot.gray { background: #9ca3af; }
+        
+        .summary-text {
+            font-size: 0.875rem;
+        }
+        
+        .summary-text .title {
+            font-weight: 600;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 32px;
+        }
+        
+        .nav-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:disabled {
+            background: #d1d5db;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+        
+        .nav-btn.prev:not(:disabled) {
+            background: #6b7280;
+            color: white;
+        }
+        
+        .nav-btn.prev:not(:disabled):hover {
+            background: #4b5563;
+        }
+        
+        .nav-btn.next:not(:disabled) {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .nav-btn.next:not(:disabled):hover {
+            background: #2563eb;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        
+        .comparison-box {
+            text-align: center;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .comparison-box.red {
+            background: #fef2f2;
+        }
+        
+        .comparison-box.green {
+            background: #f0fdf4;
+        }
+        
+        .comparison-box .title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .comparison-box .title.red {
+            color: #dc2626;
+        }
+        
+        .comparison-box .title.green {
+            color: #059669;
+        }
+        
+        .metric {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6b7280;
+        }
+        
+        .metric.red {
+            color: #dc2626;
+        }
+        
+        .metric.green {
+            color: #059669;
+        }
+        
+        .takeaways {
+            margin-top: 24px;
+            padding: 24px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+        
+        .takeaways h3 {
+            margin-top: 0;
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+        
+        .takeaways ul {
+            margin: 12px 0;
+            padding-left: 24px;
+        }
+        
+        .takeaways li {
+            margin-bottom: 8px;
+        }
+        
+        .sub-box {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        
+        .sub-box.yellow {
+            background: #fef3c7;
+        }
+        
+        .sub-box.orange {
+            background: #fed7aa;
+        }
+        
+        @media (max-width: 768px) {
+            .progress-buttons {
+                flex-direction: column;
+            }
+            
+            .progress-btn {
+                min-width: auto;
+            }
+            
+            .summary-grid, .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>The Phillips Curve and Central Bank Independence</h1>
+            <p>Why the inflation-unemployment trade-off led to inflationary bias</p>
+        </div>
+        
+        <div class="content">
+            <div class="progress-bar">
+                <div class="progress-buttons" id="progressButtons"></div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            
+            <div class="scenario-content" id="scenarioContent"></div>
+            
+            <div class="navigation">
+                <button class="nav-btn prev" id="prevBtn" onclick="previousStep()">← Previous</button>
+                <button class="nav-btn next" id="nextBtn" onclick="nextStep()">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScenario = 0;
+        let chart = null;
+        
+        const scenarios = [
+            {
+                title: "Step 1: The Phillips Curve Discovery",
+                content: `
+                    <div class="info-box blue">
+                        <h3>The Trade-off Discovery</h3>
+                        <p>In the 1960s, economists noticed a pattern in the data:</p>
+                        <ul>
+                            <li>When inflation was high, unemployment was low</li>
+                            <li>When inflation was low, unemployment was high</li>
+                            <li>This became known as the <strong>"Phillips Curve"</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>The Original Phillips Curve</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="chart1"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box green">
+                        <h3>The Policy Maker's Dream</h3>
+                        <p>This looked like a <strong>menu of choices</strong> for policy makers:</p>
+                        <div style="margin-top: 8px;">
+                            <div>• Want low unemployment? Accept higher inflation (especially through higher <strong>wages</wages></div>
+                            <div>• Want low inflation? Accept higher unemployment</div>
+                            <div>• You can pick any point along the curve!</div>
+                        </div>
+                    </div>
+                `,
+                chartType: 'simple'
+            },
+            {
+                title: "Step 2: The Expectations Problem",
+                content: `
+                    <div class="info-box orange">
+                        <h3>But...</h3>
+                        <p>Economists realized the Phillips Curve depends on what people <strong>expect</strong> inflation to be!</p>
+                        <p style="margin-top: 8px; font-weight: 600;">The relationship only works if you can surprise people — inflation has to turn out to be different than people expected. </p>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>Phillips Curves with Different Expectations</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="chart2"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-grid">
+                        <div class="summary-box green">
+                            <div class="color-dot green"></div>
+                            <div class="summary-text">Expected inflation = 0%</div>
+                        </div>
+                        <div class="summary-box blue">
+                            <div class="color-dot blue"></div>
+                            <div class="summary-text">Expected inflation = 2%</div>
+                        </div>
+                        <div class="summary-box red">
+                            <div class="color-dot red"></div>
+                            <div class="summary-text">Expected inflation = 4%</div>
+                        </div>
+                        <div class="summary-box gray">
+                            <div style="width: 16px; height: 2px; background: #666; margin-right: 12px; border-style: dashed;"></div>
+                            <div class="summary-text">Natural Rate of Unemployment</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box yellow">
+                        <h3>Key Insight: Why Expectations Matter</h3>
+                        <p>Each curve represents what happens with different inflation expectations. </p>
+                        <div class="sub-box yellow">
+                            <p style="margin: 0 0 8px 0;"><strong>Why do higher expectations shift the curve up?</strong></p>
+                            <ul style="margin: 8px 0; font-size: 0.875rem;">
+                                <li><strong>Wage bargaining:</strong> Workers demand higher wages if they expect higher prices</li>
+                                <li><strong>Price setting:</strong> Firms set higher prices if they expect their costs to rise</li>
+                                <li><strong>Same unemployment, higher inflation:</strong> Everyone builds expectations into their decisions</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                chartType: 'expectations'
+            },
+            {
+                title: "Step 3: The Central Banker's Temptation",
+                content: `
+                    <div class="info-box red">
+                        <h3>The Tempting Strategy</h3>
+                        <p>You're the central bank governor. People expect 2% inflation, so you're on the blue curve.</p>
+                        <p style="margin-top: 8px; font-weight: 600; font-style: italic;">"What if I secretly create 4% inflation instead?"</p>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>Your Sneaky Plan in Action</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="chart3"></canvas>
+                        </div>
+                        
+                        <div class="summary-grid">
+                            <div class="summary-box blue">
+                                <div class="color-dot blue"></div>
+                                <div class="summary-text">
+                                    <div class="title">Expected Point</div>
+                                    <div>6% unemployment, 2% inflation</div>
+                                </div>
+                            </div>
+                            <div class="summary-box red">
+                                <div class="color-dot red"></div>
+                                <div class="summary-text">
+                                    <div class="title">Your Secret Move</div>
+                                    <div>5% unemployment, 4% inflation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box blue" style="border: 1px solid #e5e7eb;">
+                        <h3>Your Calculation:</h3>
+                        <div class="comparison-grid">
+                            <div style="text-align: center;">
+                                <div class="color-dot blue" style="margin: 0 auto 8px auto;"></div>
+                                <div style="font-weight: 600; margin-bottom: 8px;">Expected Outcome</div>
+                                <div style="font-size: 0.875rem;">
+                                    <div>Unemployment: <span style="font-weight: 700;">6%</span></div>
+                                    <div>Inflation: <span style="font-weight: 700;">2%</span></div>
+                                    <div style="color: #6b7280;">People expect this</div>
+                                </div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div class="color-dot red" style="margin: 0 auto 8px auto;"></div>
+                                <div style="font-weight: 600; margin-bottom: 8px;">Your Secret Move</div>
+                                <div style="font-size: 0.875rem;">
+                                    <div>Unemployment: <span style="font-weight: 700; color: #059669;">5%</span></div>
+                                    <div>Inflation: <span style="font-weight: 700; color: #dc2626;">4%</span></div>
+                                    <div style="color: #6b7280;">You surprise them!</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box green">
+                        <h3>Short-term Success!</h3>
+                        <p>By moving along the Phillips curve (while people still expect 2% inflation), you've reduced unemployment from 6% to 5%. Brilliant!</p>
+                    </div>
+                `,
+                chartType: 'temptation'
+            },
+            {
+                title: "Step 4: People Catch On",
+                content: `
+                    <div class="info-box orange">
+                        <h3>The Public Isn't Stupid</h3>
+                        <p>After a year, people realize what you've done:</p>
+                        <p style="font-style: italic; margin-top: 8px;">"The central bank promised 2% but delivered 4%. They'll probably do it again!"</p>
+                        <p style="font-weight: 600; margin-top: 8px;">Now people expect 4% inflation...</p>
+                        <div class="sub-box orange">
+                            <p style="margin: 0 0 8px 0;"><strong>How expectations get "baked in":</strong></p>
+                            <ul style="margin: 8px 0; font-size: 0.875rem;">
+                                <li><strong>Workers:</strong> "Prices rose 4% last year, I need a 4% pay rise to keep up"</li>
+                                <li><strong>Employers:</strong> "Everyone expects 4% inflation, so I'll raise my prices by 4%"</li>
+                                <li><strong>Result:</strong> 4% inflation becomes self-fulfilling - the Phillips curve shifts up!</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>The Curve Shifts Against You</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="chart4"></canvas>
+                        </div>
+                        
+                        <div class="summary-grid">
+                            <div class="summary-box gray">
+                                <div class="color-dot gray"></div>
+                                <div class="summary-text">
+                                    <div class="title">Last Year's "Success"</div>
+                                    <div>5% unemployment, 4% inflation</div>
+                                </div>
+                            </div>
+                            <div class="summary-box red">
+                                <div class="color-dot red"></div>
+                                <div class="summary-text">
+                                    <div class="title">Now You're Stuck</div>
+                                    <div>6% unemployment, 4% inflation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-grid">
+                        <div style="text-align: center; padding: 12px; background: #f9fafb; border-radius: 8px;">
+                            <div style="font-size: 0.875rem; color: #6b7280; margin-bottom: 4px;">Old Phillips Curve</div>
+                            <div style="width: 32px; height: 2px; background: #9ca3af; margin: 0 auto; border-style: dashed;"></div>
+                            <div style="font-size: 0.75rem; margin-top: 4px;">People expected 2%</div>
+                        </div>
+                        <div style="text-align: center; padding: 12px; background: #fef2f2; border-radius: 8px;">
+                            <div style="font-size: 0.875rem; color: #dc2626; margin-bottom: 4px;">New Phillips Curve</div>
+                            <div style="width: 32px; height: 2px; background: #dc2626; margin: 0 auto;"></div>
+                            <div style="font-size: 0.75rem; margin-top: 4px;">People now expect 4%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box red">
+                        <h3>The Trap!</h3>
+                        <p>You're back to 6% unemployment (the natural rate), but now you're stuck with 4% inflation instead of 2%.</p>
+                        <div style="margin-top: 12px; padding: 12px; background: #fee2e2; border-radius: 6px;">
+                            <strong>Same unemployment, higher inflation = Everyone worse off!</strong>
+                        </div>
+                    </div>
+                `,
+                chartType: 'public_learns'
+            },
+            {
+                title: "Step 5: The Independence Solution",
+                content: `
+                    <div class="info-box blue">
+                        <h3>The Credible Commitment</h3>
+                        <p>The solution: Make a <strong>believable promise</strong> to stick to low inflation.</p>
+                        <p style="margin-top: 8px;">But how do you make it believable after you've already cheated once?</p>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h4>Comparison: Discretion vs Independence</h4>
+                        <div class="chart-wrapper">
+                            <canvas id="chart5"></canvas>
+                        </div>
+                        
+                        <div class="summary-grid">
+                            <div class="summary-box red">
+                                <div class="color-dot red"></div>
+                                <div class="summary-text">
+                                    <div class="title">Discretionary Policy</div>
+                                    <div>6% unemployment, 4% inflation</div>
+                                </div>
+                            </div>
+                            <div class="summary-box green">
+                                <div class="color-dot green"></div>
+                                <div class="summary-text">
+                                    <div class="title">Independent Central Bank</div>
+                                    <div>6% unemployment, 2% inflation</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="info-box green">
+                        <h3>🏛️ How Independence Works</h3>
+                        <ul>
+                            <li><strong>Gave up the power:</strong> A non-political CB makes the decisions.</li>
+                            <li><strong>Change the incentives:</strong> No longer concerned about getting elected</li>
+                            <li><strong>Legal independence:</strong> CB can't be overruled by politicians</li>
+                            <li><strong>Long terms:</strong> Governor can't be fired for unpopular decisions</li>
+                            <li><strong>Clear mandate:</strong> Focus on price stability, not employment</li>
+                            <li><strong>Transparency:</strong> Regular communication builds trust</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="comparison-grid">
+                        <div class="comparison-box red">
+                            <div class="title red">Without Independence</div>
+                            <div style="margin: 8px 0;">
+                                <div class="metric">6%</div>
+                                <div>Unemployment</div>
+                                <div class="metric red">4%</div>
+                                <div>Inflation</div>
+                            </div>
+                        </div>
+                        <div class="comparison-box green">
+                            <div class="title green">With Independence</div>
+                            <div style="margin: 8px 0;">
+                                <div class="metric">6%</div>
+                                <div>Unemployment</div>
+                                <div class="metric green">2%</div>
+                                <div>Inflation</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="takeaways">
+                        <h3>🎯 Key Takeaways</h3>
+                        <ul>
+                            <li><strong>The Phillips Curve:</strong> Shows the short-run trade-off between inflation and unemployment</li>
+                            <li><strong>Expectations Matter:</strong> The trade-off only works if you can surprise people</li>
+                            <li><strong>The Temptation:</strong> Central banks want to exploit this trade-off</li>
+                            <li><strong>The Problem:</strong> People learn, expectations adjust, you get high inflation but no lasting unemployment benefit</li>
+                            <li><strong>The Solution:</strong> Independent central banks can credibly commit to low inflation</li>
+                            <li><strong>The Result:</strong> Same unemployment, lower inflation - society is better off!</li>
+                        </ul>
+                    </div>
+                `,
+                chartType: 'solution'
+            }
+        ];
+        
+        function getPhillipsData(expectedInflation) {
+            const baseData = [
+                { unemployment: 3, inflation: 8 },
+                { unemployment: 4, inflation: 6 },
+                { unemployment: 5, inflation: 4 },
+                { unemployment: 6, inflation: 2 },
+                { unemployment: 7, inflation: 1 },
+                { unemployment: 8, inflation: 0.5 },
+                { unemployment: 9, inflation: 0 }
+            ];
+            
+            return baseData.map(point => ({
+                x: point.unemployment,
+                y: point.inflation - 2 + expectedInflation
+            }));
+        }
+        
+        function createChart(canvasId, chartType) {
+            const ctx = document.getElementById(canvasId);
+            if (!ctx) return null;
+            
+            const config = {
+                type: 'scatter',
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: chartType === 'expectations',
+                            position: 'bottom'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Unemployment Rate (%)'
+                            },
+                            min: 3,
+                            max: 9
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Inflation Rate (%)'
+                            },
+                            min: chartType === 'solution' ? 0 : 0,
+                            max: chartType === 'solution' ? 6 : 8
+                        }
+                    }
+                },
+                data: { datasets: [] }
+            };
+            
+            switch(chartType) {
+                case 'simple':
+                    config.data.datasets = [{
+                        label: 'Phillips Curve',
+                        data: getPhillipsData(2),
+                        borderColor: '#3b82f6',
+                        backgroundColor: '#3b82f6',
+                        showLine: true,
+                        pointRadius: 4
+                    }];
+                    break;
+                    
+                case 'expectations':
+                    config.data.datasets = [
+                        {
+                            label: 'Expected inflation = 0%',
+                            data: getPhillipsData(0),
+                            borderColor: '#10b981',
+                            backgroundColor: 'transparent',
+                            showLine: true,
+                            pointRadius: 0,
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Expected inflation = 2%',
+                            data: getPhillipsData(2),
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'transparent',
+                            showLine: true,
+                            pointRadius: 0,
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'Expected inflation = 4%',
+                            data: getPhillipsData(4),
+                            borderColor: '#ef4444',
+                            backgroundColor: 'transparent',
+                            showLine: true,
+                            pointRadius: 0,
+                            borderWidth: 2
+                        }
+                    ];
+                    break;
+                    
+                case 'temptation':
+                    config.data.datasets = [
+                        {
+                            label: 'Phillips Curve (Expected inflation = 2%)',
+                            data: getPhillipsData(2),
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'transparent',
+                            showLine: true,
+                            pointRadius: 0,
+                            borderWidth: 3
+                        },
+                        {
+                            label: 'Expected Point',
+                            data: [{x: 6, y: 2}],
+                            borderColor: '#3b82f6',
+                            backgroundColor: '#3b82f6',
+                            pointRadius: 8
+                        },
+                        {
+                            label: 'Your Secret Move',
+                            data: [{x: 5, y: 4}],
+                            borderColor: '#ef4444',
+                            backgroundColor: '#ef4444',
+                            pointRadius: 8
+                        }
+                    ];
+                    break;
+                    
+                case 'public_learns':
+                    config.data.datasets = [
+                        {
+                            label: 'Old Curve',
+                            data: getPhillipsData(2),
+                            borderColor: '#9ca3af',
+                            backgroundColor: 'transparent',
+                            showLine: true,
+                            pointRadius: 0,
+                            borderWidth: 2,
+                            borderDash: [5, 5]
+                        },
+                        {
+                            label: 'New Curve',
+                            data: getPhillipsData(4),
+                            borderColor: '#ef4444',
+                            backgroundColor: 'transparent',
+                            showLine: true,
+                            pointRadius: 0,
+                            borderWidth: 3
+                        },
+                        {
+                            label: 'Last Year Success',
+                            data: [{x: 5, y: 4}],
+                            borderColor: '#9ca3af',
+                            backgroundColor: '#9ca3af',
+                            pointRadius: 8
+                        },
+                        {
+                            label: 'Now Stuck',
+                            data: [{x: 6, y: 4}],
+                            borderColor: '#ef4444',
+                            backgroundColor: '#ef4444',
+                            pointRadius: 8
+                        }
+                    ];
+                    break;
+                    
+                case 'solution':
+                    config.data.datasets = [
+                        {
+                            label: 'Discretionary Policy',
+                            data: getPhillipsData(4),
+                            borderColor: '#ef4444',
+                            backgroundColor: 'transparent',
+                            showLine: true,
+                            pointRadius: 0,
+                            borderWidth: 2,
+                            borderDash: [3, 3]
+                        },
+                        {
+                            label: 'Independent CB',
+                            data: getPhillipsData(2),
+                            borderColor: '#10b981',
+                            backgroundColor: 'transparent',
+                            showLine: true,
+                            pointRadius: 0,
+                            borderWidth: 3
+                        },
+                        {
+                            label: 'Discretionary Equilibrium',
+                            data: [{x: 6, y: 4}],
+                            borderColor: '#ef4444',
+                            backgroundColor: '#ef4444',
+                            pointRadius: 8
+                        },
+                        {
+                            label: 'Independence Equilibrium',
+                            data: [{x: 6, y: 2}],
+                            borderColor: '#10b981',
+                            backgroundColor: '#10b981',
+                            pointRadius: 8
+                        }
+                    ];
+                    break;
+            }
+            
+            // Add natural rate line for relevant charts
+            if (['expectations', 'temptation', 'public_learns', 'solution'].includes(chartType)) {
+                config.options.plugins.annotation = {
+                    annotations: {
+                        naturalRate: {
+                            type: 'line',
+                            xMin: 6,
+                            xMax: 6,
+                            borderColor: '#666',
+                            borderWidth: 1,
+                            borderDash: [5, 5]
+                        }
+                    }
+                };
+            }
+            
+            return new Chart(ctx, config);
+        }
+        
+        function updateProgressBar() {
+            const buttons = document.getElementById('progressButtons');
+            const fill = document.getElementById('progressFill');
+            
+            buttons.innerHTML = '';
+            scenarios.forEach((scenario, index) => {
+                const button = document.createElement('button');
+                button.className = `progress-btn ${index <= currentScenario ? 'active' : 'inactive'}`;
+                button.textContent = `${index + 1}. ${scenario.title}`;
+                button.onclick = () => {
+                    currentScenario = index;
+                    updateContent();
+                };
+                buttons.appendChild(button);
+            });
+            
+            fill.style.width = `${((currentScenario + 1) / scenarios.length) * 100}%`;
+        }
+        
+        function updateContent() {
+            const content = document.getElementById('scenarioContent');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            content.innerHTML = scenarios[currentScenario].content;
+            
+            prevBtn.disabled = currentScenario === 0;
+            nextBtn.disabled = currentScenario === scenarios.length - 1;
+            
+            updateProgressBar();
+            
+            // Create chart after content is rendered
+            setTimeout(() => {
+                const chartType = scenarios[currentScenario].chartType;
+                const canvasId = `chart${currentScenario + 1}`;
+                if (chart) {
+                    chart.destroy();
+                }
+                chart = createChart(canvasId, chartType);
+            }, 100);
+        }
+        
+        function nextStep() {
+            if (currentScenario < scenarios.length - 1) {
+                currentScenario++;
+                updateContent();
+            }
+        }
+        
+        function previousStep() {
+            if (currentScenario > 0) {
+                currentScenario--;
+                updateContent();
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateContent();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+---
+title: "Contemporary Economic Policy"
+subtitle: "6015LBSBW — Liverpool Business School, LJMU"
+toc: false
+---
+
+```{=html}
+<div class="site-hero">
+  <div class="hero-inner">
+    <p class="kicker">6015LBSBW</p>
+    <h1>Contemporary Economic Policy</h1>
+    <p>Lecture slides, interactive tools and seminar activities</p>
+  </div>
+</div>
+```
+
+::: {.page-intro}
+This site hosts the materials that run as live web pages: the lecture slides, the interactive tools used in them, and the seminar activities. Press **F** in a deck for full screen and **Esc** for an overview of all its slides.
+
+::: {.canvas-note}
+For the schedule, assessment briefs, recordings, readings and everything else, your Canvas module is the hub. Come here to open a specific week's slides or tools.
+:::
+:::
+
+## Weeks
+
+Lecture slides and seminar materials, week by week.
+
+```{python}
+#| echo: false
+#| output: asis
+
+weeks = [
+    {"n": 1, "topic": "Introduction: what is economic policy for?", "status": "live",
+     "links": [
+         ("Lecture slides", "01-introduction/slides/week01-lecture.html", False),
+         ("Distribution tool", "tools/distribution.html", True),
+     ]},
+    {"n": 2, "topic": "Monetary policy", "status": "live",
+     "links": [
+         ("Lecture slides", "02-monetary-policy/slides/week02-lecture.html", False),
+         ("Seminar", "02-monetary-policy/workshop/week02-workshop.html", False),
+         ("Bank Rate and inflation", "tools/rates-inflation.html", True),
+         ("Inflation bias", "tools/inflation-bias.html", True),
+     ]},
+    {"n": 3, "topic": "Fiscal policy", "status": "live",
+     "links": [
+         ("Lecture slides", "03-fiscal-policy/slides/week03-lecture.html", False),
+         ("Multiplier", "tools/multiplier.html", True),
+         ("Debt dynamics", "tools/debt-dynamics.html", True),
+     ]},
+    {"n": 4, "topic": "Financial stability", "status": "live",
+     "links": [
+         ("Lecture slides", "04-financial-stability/slides/week04-lecture.html", False),
+     ]},
+    {"n": 5, "topic": "International trade", "status": "live",
+     "links": [
+         ("Lecture slides", "05-international-trade/slides/week05-lecture.html", False),
+         ("Comparative advantage", "tools/comparative-advantage.html", True),
+     ]},
+    {"n": 6, "note": "Directed study: work on your poster"},
+    {"n": 7, "topic": "Tax", "status": "live",
+     "links": [
+         ("Lecture slides", "07-tax/slides/week07-lecture.html", False),
+         ("Seminar", "07-tax/workshop/week07-workshop.html", False),
+         ("Income tax", "tools/income-tax.html", True),
+         ("The £100,000 trap", "tools/100k-trap.html", True),
+     ]},
+    {"n": 8, "topic": "Inequality", "status": "live",
+     "links": [
+         ("Lecture slides", "08-inequality/slides/week08-lecture.html", False),
+         ("Seminar: AI data story", "08-inequality/workshop/week08-ai-data-story.html", False),
+         ("Distribution tool", "tools/distribution.html", True),
+     ]},
+    {"n": 9, "note": "Presentation week: poster discussions in your own seminar group"},
+    {"n": 10, "topic": "Immigration", "status": "live",
+     "links": [
+         ("Lecture slides", "10-immigration/slides/week10-lecture.html", False),
+     ]},
+    {"n": 11, "topic": "Environmental policy", "status": "live",
+     "links": [
+         ("Lecture slides", "11-environment/slides/week11-lecture.html", False),
+         ("Discounting the future", "tools/discounting.html", True),
+     ]},
+    {"n": 12, "note": "Assessment review: see Canvas"},
+]
+
+def week_card(w):
+    # One line per card: Pandoc's raw-HTML passthrough is unreliable across
+    # multi-line nested divs under `output: asis`.
+    if "note" in w:
+        return (f'<div class="week-card is-note">'
+                f'<span class="week-num">Week {w["n"]:02d}</span>'
+                f'<p class="note-text">{w["note"]}</p></div>')
+    if w["status"] == "live":
+        chip = '<span class="status-chip live"><span class="dot"></span>Live</span>'
+        pills = "".join(
+            f'<a class="pill{" tool" if tool else ""}" href="{href}" target="_blank" rel="noopener">{label}</a>'
+            for label, href, tool in w["links"])
+    else:
+        chip = '<span class="status-chip pending"><span class="dot"></span>Coming soon</span>'
+        pills = "".join(f'<span class="pill disabled">{label}</span>' for label, href, tool in w["links"])
+    return (f'<div class="week-card"><div class="week-card-head">'
+            f'<div><span class="week-num">Week {w["n"]:02d}</span>'
+            f'<span class="week-topic">{w["topic"]}</span></div>{chip}</div>'
+            f'<div class="pill-row">{pills}</div></div>')
+
+print('<div class="week-grid">')
+for w in weeks:
+    print(week_card(w))
+print('</div>')
+```
+
+## Module leader
+
+**Dr Steve Nolan**
+Liverpool Business School, LJMU
+[S.P.Nolan\@ljmu.ac.uk](mailto:S.P.Nolan@ljmu.ac.uk)

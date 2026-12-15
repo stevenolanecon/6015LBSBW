@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Keynesian multiplier</title>
+<style>
+  :root { --ink:#1a1a2e; --muted:#5b6475; --blue:#2c6e9b; --orange:#d9822b; --red:#c0392b; --green:#2d6a4f; --line:#d9dee7; --card:#f4f6fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:10px 16px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#fff; font-size:15px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:16px; max-width:1100px; margin:0 auto 6px; }
+  .ptitle { font-size:22px; font-weight:600; line-height:1.2; }
+  .seg { display:flex; gap:4px; flex:0 0 auto; flex-wrap:wrap; }
+  .seg button { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  .seg button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .wrap { max-width:1100px; margin:0 auto; position:relative; }
+  svg { display:block; width:100%; height:auto; }
+  .ctl { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:8px; }
+  @media (max-width:760px){ .ctl{grid-template-columns:repeat(2,1fr);} .head{flex-direction:column;align-items:flex-start;} }
+  .ctl label { background:var(--card); border-radius:8px; padding:7px 9px; font-size:12.5px; color:var(--muted); }
+  .ctl b { display:block; font-size:17px; color:var(--ink); }
+  .ctl input[type=range] { width:100%; }
+  .note { font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.45; }
+  .bar { transition: height .5s ease, y .5s ease; }
+  body.present { padding:4px 10px; }
+  body.present .ctl, body.present .note { display:none; }
+  body.present svg { height:calc(100vh - 70px); }
+</style>
+</head>
+<body>
+<div class="head"><div class="ptitle" id="title">The multiplier: £1bn of government spending, round by round</div>
+  <div class="seg"><button id="pClosed">Spend 80p of each £1</button><button id="pReal">+ tax and imports</button><button id="pCB">+ central bank raises rates</button></div></div>
+<div class="wrap">
+  <svg id="plot" viewBox="0 0 1000 430" role="img" aria-label="Bar chart of the extra spending in each round of the multiplier, with the total extra output"></svg>
+  <div class="ctl">
+    <label>Spent from each extra £1 of income (MPC)<b id="vc"></b><input id="c" type="range" min="0.5" max="0.95" step="0.01"></label>
+    <label>Taken in tax<b id="vt"></b><input id="t" type="range" min="0" max="0.45" step="0.01"></label>
+    <label>Share of spending on imports<b id="vm"></b><input id="m" type="range" min="0" max="0.45" step="0.01"></label>
+    <label>Offset by higher interest rates<b id="vo"></b><input id="o" type="range" min="0" max="0.6" step="0.05"></label>
+  </div>
+  <p class="note">Each round: income is taxed at rate t; households spend a share c of what is left; a share m of that spending goes on imports. The rest becomes someone else's income in the next round. Multiplier = 1 / (1 − c(1 − t)(1 − m)), then reduced by any offset from the central bank raising interest rates. Illustrative numbers, not a forecast. Evidence for the UK puts the multiplier on government spending around 0.6 to 1 in normal times (Ramey, 2019).</p>
+</div>
+<script>
+(function(){
+  const PRESENT = /[?&]present/.test(location.search);
+  if (PRESENT) document.body.classList.add('present');
+  const $ = id => document.getElementById(id);
+  const PRESETS = { closed:{c:0.8,t:0,m:0,o:0}, real:{c:0.8,t:0.3,m:0.3,o:0}, cb:{c:0.8,t:0.3,m:0.3,o:0.4} };
+  let st = Object.assign({}, location.hash === '#real' ? PRESETS.real : (location.hash === '#cb' ? PRESETS.cb : PRESETS.closed));
+  const W = 1000, H = 430, L = 60, R = 250, T = 20, B = 50, N = 12;
+  const svg = $('plot');
+  function draw(){
+    const a = st.c * (1 - st.t) * (1 - st.m);
+    const k = (1 / (1 - a)) * (1 - st.o);
+    ['c','t','m','o'].forEach(id => { $(id).value = st[id]; });
+    $('vc').textContent = Math.round(st.c*100) + 'p'; $('vt').textContent = Math.round(st.t*100) + '%';
+    $('vm').textContent = Math.round(st.m*100) + '%'; $('vo').textContent = Math.round(st.o*100) + '%';
+    $('pClosed').classList.toggle('on', st.t===0 && st.m===0 && st.o===0 && st.c===0.8);
+    $('pReal').classList.toggle('on', st.t===0.3 && st.m===0.3 && st.o===0 && st.c===0.8);
+    $('pCB').classList.toggle('on', st.t===0.3 && st.m===0.3 && st.o===0.4 && st.c===0.8);
+    const pw = W - L - R, ph = H - T - B, bw = pw / N * 0.7;
+    const Y = v => T + ph - v / 1 * ph;
+    let s = '';
+    for (let v = 0; v <= 1.001; v += 0.25) {
+      s += `<line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#e3e7ee':'#9aa3b2'}" stroke-width="${v?1:2}"/>`;
+      s += `<text x="${L-8}" y="${Y(v)+5}" text-anchor="end" font-size="14" fill="#5b6475">£${v.toFixed(2)}bn</text>`;
+    }
+    let total = 0;
+    for (let i = 0; i < N; i++) {
+      const v = Math.pow(a, i);
+      total += v;
+      const x = L + (i + 0.15) * pw / N;
+      const col = i === 0 ? '#0e2841' : '#2c6e9b';
+      s += `<rect class="bar" x="${x}" y="${Y(v)}" width="${bw}" height="${Y(0)-Y(v)}" rx="3" fill="${col}" style="transition-delay:${i*0.08}s"/>`;
+      s += `<text x="${x+bw/2}" y="${H-B+20}" text-anchor="middle" font-size="14" fill="#5b6475">${i===0?'Govt':i+1}</text>`;
+      if (v > 0.06) s += `<text x="${x+bw/2}" y="${Y(v)-6}" text-anchor="middle" font-size="13" fill="#1a1a2e">${Math.round(v*100)/100}</text>`;
+    }
+    s += `<text x="${L+pw/2}" y="${H-6}" text-anchor="middle" font-size="14" fill="#5b6475">${st.o > 0 ? 'Round of spending (before the rate rise; the total on the right nets it off)' : 'Round of spending'}</text>`;
+    const rx = L + pw + 30;
+    s += `<text x="${rx}" y="70" font-size="18" fill="#5b6475">Total extra output</text>`;
+    s += `<text x="${rx}" y="130" font-size="56" font-weight="700" fill="#0e2841">£${k.toFixed(1)}bn</text>`;
+    s += `<text x="${rx}" y="170" font-size="18" fill="#5b6475">from £1bn of spending</text>`;
+    s += `<text x="${rx}" y="240" font-size="18" fill="#5b6475">Multiplier</text>`;
+    s += `<text x="${rx}" y="290" font-size="44" font-weight="700" fill="${k>=1?'#2d6a4f':'#c0392b'}">${k.toFixed(2)}</text>`;
+    s += `<text x="${rx}" y="340" font-size="15" fill="#5b6475">Each round keeps ${Math.round(a*100)}p</text>`;
+    s += `<text x="${rx}" y="362" font-size="15" fill="#5b6475">of every £1 at home</text>`;
+    if (st.o > 0) { const pre = 1/(1-a); s += `<text x="${rx}" y="392" font-size="15" fill="#c0392b">Rounds add up to £${pre.toFixed(1)}bn;</text><text x="${rx}" y="412" font-size="15" fill="#c0392b">rate rise cancels ${Math.round(st.o*100)}%</text>`; }
+    svg.innerHTML = s;
+  }
+  ['c','t','m','o'].forEach(id => $(id).addEventListener('input', e => { st[id] = +e.target.value; draw(); }));
+  $('pClosed').onclick = () => { st = Object.assign({}, PRESETS.closed); draw(); };
+  $('pReal').onclick = () => { st = Object.assign({}, PRESETS.real); draw(); };
+  $('pCB').onclick = () => { st = Object.assign({}, PRESETS.cb); draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>

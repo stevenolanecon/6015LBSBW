@@ -1,0 +1,30 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "6015LBSBW"
+  description: "Contemporary Economic Policy — Liverpool Business School, LJMU"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: topics.qmd
+        text: Topics
+    right:
+      - icon: github
+        href: https://github.com/stevenolanecon/6015LBSBW
+  page-footer:
+    left: "6015LBSBW Contemporary Economic Policy — LJMU"
+    right: "Steve Nolan"
+
+format:
+  html:
+    theme:
+      light: flatly
+    toc: true
+    toc-depth: 2
+    include-in-header:
+      text: |
+        <meta name="robots" content="noindex, nofollow">
+        <link rel="stylesheet" href="styles.css?v=20261215">

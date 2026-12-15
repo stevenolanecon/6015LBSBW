@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Discounting the future</title>
+<style>
+  :root { --ink:#1a1a2e; --muted:#5b6475; --blue:#2c6e9b; --orange:#d9822b; --red:#c0392b; --green:#2d6a4f; --line:#d9dee7; --card:#f4f6fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:10px 16px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#fff; font-size:15px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:16px; max-width:1100px; margin:0 auto 6px; }
+  .ptitle { font-size:22px; font-weight:600; line-height:1.2; }
+  .seg { display:flex; gap:4px; flex:0 0 auto; }
+  .seg button { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  .seg button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .wrap { max-width:1100px; margin:0 auto; }
+  svg { display:block; width:100%; height:auto; }
+  .ctl { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px; }
+  @media (max-width:760px){ .ctl{grid-template-columns:1fr;} .head{flex-direction:column;align-items:flex-start;} }
+  .ctl label { background:var(--card); border-radius:8px; padding:7px 9px; font-size:12.5px; color:var(--muted); }
+  .ctl b { display:block; font-size:17px; color:var(--ink); }
+  .ctl input[type=range] { width:100%; }
+  .note { font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.45; }
+  body.present { padding:4px 10px; }
+  body.present .ctl, body.present .note { display:none; }
+  body.present svg { height:calc(100vh - 70px); }
+</style>
+</head>
+<body>
+<div class="head"><div class="ptitle">What is £1,000 of climate damage avoided worth today?</div>
+  <div class="seg"><button id="bS">Stern: 1.4%</button><button id="bN">Nordhaus: 4.3%</button><button id="bB">Both</button></div></div>
+<div class="wrap">
+  <svg id="plot" viewBox="0 0 1000 420" role="img" aria-label="Present value of 1,000 pounds received in each future year, at the chosen discount rate"></svg>
+  <div class="ctl">
+    <label>Your discount rate<b id="vr"></b><input id="r" type="range" min="0" max="7" step="0.1"></label>
+    <label>Years until the benefit<b id="vt"></b><input id="t" type="range" min="10" max="200" step="10"></label>
+    <label>Worth today at your rate<b id="vp"></b><span>the most it is worth paying now</span></label>
+  </div>
+  <p class="note">Present value = £1,000 ÷ (1 + r)<sup>t</sup>, with r as a decimal (1.4% a year is r = 0.014) and t in years. Stern (2006) used about 1.4% (0.1% for the risk that future generations do not exist, plus about 1.3% for growth making them richer). Nordhaus used about 4.3%, closer to market interest rates and people's actual impatience. Choosing r is partly a moral choice about how much future generations count.</p>
+</div>
+<script>
+(function(){
+  const PRESENT = /[?&]present/.test(location.search);
+  if (PRESENT) document.body.classList.add('present');
+  const $ = id => document.getElementById(id);
+  let st = { r:1.4, t:100, mode: location.hash === '#both' ? 'B' : 'S' };
+  const W=1000,H=420,L=70,R=210,T=20,B=44, YRS=200;
+  const pv = (r,t) => 1000/Math.pow(1+r/100,t);
+  function curve(r, X, Y){ let d=''; for(let t=0;t<=YRS;t+=2) d += (t?'L':'M')+X(t).toFixed(1)+','+Y(pv(r,t)).toFixed(1)+' '; return d; }
+  function draw(){
+    $('r').value = st.r; $('t').value = st.t;
+    $('vr').textContent = st.r.toFixed(1)+'% a year'; $('vt').textContent = st.t+' years';
+    $('vp').textContent = '£'+pv(st.r,st.t).toFixed(0);
+    ['S','N','B'].forEach(k => $('b'+k).classList.toggle('on', st.mode===k));
+    const pw=W-L-R, ph=H-T-B, X=t=>L+t/YRS*pw, Y=v=>T+(1000-v)/1000*ph;
+    let s='';
+    for(let v=0;v<=1000;v+=250) s+=`<line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#e3e7ee':'#9aa3b2'}"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end" font-size="14" fill="#5b6475">£${v}</text>`;
+    for(let t=0;t<=YRS;t+=25) s+=`<text x="${X(t)}" y="${H-B+22}" text-anchor="middle" font-size="14" fill="#5b6475">${t}</text>`;
+    s+=`<text x="${L+pw/2}" y="${H-4}" text-anchor="middle" font-size="14" fill="#5b6475">Years from now</text>`;
+    const lines = st.mode==='B' ? [[1.4,'#2c6e9b','Stern'],[4.3,'#c0392b','Nordhaus']] : (st.mode==='N' ? [[4.3,'#c0392b','Nordhaus']] : [[st.r,'#2c6e9b', st.r===1.4?'Stern':'Your rate']]);
+    lines.forEach(([r,col,lab],i)=>{
+      s+=`<path d="${curve(r,X,Y)}" fill="none" stroke="${col}" stroke-width="5" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease ${i*0.4}s" class="cv"/>`;
+      const v=pv(r,st.t);
+      s+=`<line x1="${X(st.t)}" x2="${X(st.t)}" y1="${Y(1000)}" y2="${Y(0)}" stroke="#9aa3b2" stroke-dasharray="4 4"/>`;
+      s+=`<circle cx="${X(st.t)}" cy="${Y(v)}" r="8" fill="${col}"/>`;
+      s+=`<text x="${L+pw+20}" y="${60+i*110}" font-size="18" fill="${col}" font-weight="700">${lab} (${r.toFixed(1)}%)</text>`;
+      s+=`<text x="${L+pw+20}" y="${108+i*110}" font-size="44" font-weight="700" fill="${col}">£${v.toFixed(0)}</text>`;
+      s+=`<text x="${L+pw+20}" y="${132+i*110}" font-size="14" fill="#5b6475">today, for £1,000 in ${st.t} years</text>`;
+    });
+    $('plot').innerHTML=s;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.cv').forEach(p=>p.style.strokeDashoffset=0)));
+  }
+  $('r').addEventListener('input',e=>{st.r=+e.target.value; st.mode='S'; draw();});
+  $('t').addEventListener('input',e=>{st.t=+e.target.value; draw();});
+  $('bS').onclick=()=>{st.r=1.4; st.mode='S'; draw();};
+  $('bN').onclick=()=>{st.r=4.3; st.mode='N'; draw();};
+  $('bB').onclick=()=>{st.mode='B'; draw();};
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tax and the direction of technology</title>
+<style>
+  :root { --ink:#1a1a2e; --muted:#5b6475; --blue:#457b9d; --orange:#d9822b; --green:#2d6a4f; --red:#c0392b; --line:#d9dee7; --card:#f4f6fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:12px 16px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#fff; font-size:15px; }
+  .wrap { display:grid; grid-template-columns: 270px 1fr; gap:18px; max-width:1000px; margin:0 auto; }
+  @media (max-width:760px){ .wrap{grid-template-columns:1fr;} }
+  .ctrl { background:var(--card); border-radius:8px; padding:12px 14px; }
+  .ctrl label { display:block; font-weight:600; margin-top:10px; font-size:13px; }
+  .ctrl label:first-of-type { margin-top:0; }
+  .ctrl .val { float:right; font-weight:700; color:var(--blue); }
+  .ctrl input[type=range] { width:100%; }
+  .hint { font-size:12px; color:var(--muted); margin:2px 0 0; line-height:1.35; }
+  .presets { display:flex; flex-direction:column; gap:5px; margin-top:12px; }
+  .presets button { padding:7px 8px; border:1px solid var(--line); background:#fff; border-radius:6px; font:inherit; font-size:12.5px; cursor:pointer; text-align:left; }
+  .presets button:hover { border-color:var(--blue); }
+  h3 { margin:0 0 6px; font-size:14px; }
+  .tasks { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .bar { display:flex; height:34px; border-radius:6px; overflow:hidden; border:1px solid var(--line); }
+  .bar div { display:flex; align-items:center; justify-content:center; font-size:12px; color:#fff; font-weight:600; white-space:nowrap; overflow:hidden; transition:flex-grow .15s; }
+  .lg { display:flex; gap:14px; font-size:12px; color:var(--muted); margin-top:6px; flex-wrap:wrap; }
+  .lg i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px; }
+  .read { display:grid; grid-template-columns: repeat(2, 1fr); gap:10px; margin-top:10px; }
+  @media (max-width:760px){ .read{grid-template-columns:1fr;} }
+  .m { background:var(--card); border-radius:8px; padding:9px 12px; }
+  .m .top { display:flex; justify-content:space-between; align-items:baseline; }
+  .m .n { font-size:12.5px; color:var(--muted); }
+  .m .v { font-size:20px; font-weight:700; }
+  .track { position:relative; height:8px; background:#e3e7ee; border-radius:4px; margin-top:6px; }
+  .fill { position:absolute; left:0; top:0; height:8px; border-radius:4px; background:var(--blue); transition:width .15s; }
+  .base { position:absolute; top:-3px; width:2px; height:14px; background:var(--ink); }
+  .note { font-size:12px; color:var(--muted); margin-top:10px; line-height:1.4; }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:10px; background:#fdecea; color:var(--red); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctrl">
+    <label>Tax on hiring labour, τ<sub>L</sub> <span class="val" id="vL"></span></label>
+    <input id="L" type="range" min="0" max="40" step="1" value="0">
+    <p class="hint">Stand-in for the combined wedge on a worker (income tax and social contributions).</p>
+    <label>Tax on capital equipment and software, τ<sub>K</sub> <span class="val" id="vK"></span></label>
+    <input id="K" type="range" min="-30" max="40" step="1" value="0">
+    <p class="hint">Negative means a subsidy (for example generous first-year write-offs).</p>
+    <label>Support for new-task technologies <span class="val" id="vN"></span></label>
+    <input id="N" type="range" min="0" max="30" step="1" value="0">
+    <p class="hint">New tasks created per 100 existing tasks, through grants, prizes or procurement. Only humans can do them in this model.</p>
+    <div class="presets">
+      <button data-p="0,0,0">Neutral: no taxes</button>
+      <button data-p="25,5,0">Tilted to capital: labour 25%, capital 5%</button>
+      <button data-p="15,15,0">Equalised at 15%</button>
+      <button data-p="25,5,15">Tilted, plus new-task support</button>
+    </div>
+  </div>
+
+  <div>
+    <div class="tasks">
+      <h3>Who does each task?</h3>
+      <div class="bar" id="bar"></div>
+      <div class="lg"><span><i style="background:var(--orange)"></i>automated (capital)</span><span><i style="background:var(--blue)"></i>done by workers</span><span><i style="background:var(--green)"></i>new tasks (workers)</span></div>
+    </div>
+    <div class="read" id="read"></div>
+    <p class="note" id="msg"></p>
+    <p class="note"><span class="tag">Illustrative</span> Stylised task model with the wage and price of capital fixed at 1: it shows the direction of effects, not their size. Black ticks mark the neutral baseline. Not calibrated, not a forecast.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  // Task x in [0,1]; worker productivity g(x)=0.5+x, machines do any task at productivity 1.
+  // Firm automates x when (1+tL)*w/g(x) > (1+tK)*R, i.e. g(x) < rho. Wage and R fixed at 1.
+  const W = 1, R = 1;
+  const G0 = 0.5, GN = 1.5;               // g at x=0 and productivity on new tasks
+  function model(tL, tK, nPer100){
+    const rho = ((1 + tL) * W) / ((1 + tK) * R);
+    const I = Math.max(0, Math.min(1, rho - G0));            // share of existing tasks automated
+    const n = nPer100 / 100;                                  // new tasks per existing task
+    const labourUnits = Math.log((G0 + 1) / (G0 + I)) + n / GN;
+    const wage = W * labourUnits, cap = R * I;
+    return {
+      I, n,
+      labourUnits,
+      wage, cap,
+      share: wage / (wage + cap),
+      resourceCost: W * Math.log((G0 + 1) / (G0 + I)) + R * I,   // pre-tax resource cost of the existing tasks only
+      revenue: tL * wage + tK * cap,
+      outlay: (wage + cap)
+    };
+  }
+  const base = model(0, 0, 0);
+
+  function meter(name, val, shown, lo, hi, baseVal, note){
+    const f = Math.max(0, Math.min(1, (val - lo) / (hi - lo))) * 100;
+    const b = Math.max(0, Math.min(1, (baseVal - lo) / (hi - lo))) * 100;
+    return `<div class="m"><div class="top"><span class="n">${name}</span><span class="v">${shown}</span></div>
+      <div class="track"><div class="fill" style="width:${f}%"></div><div class="base" style="left:${b}%"></div></div>
+      <div class="hint">${note}</div></div>`;
+  }
+
+  function draw(){
+    const tL = +$('L').value/100, tK = +$('K').value/100, nn = +$('N').value;
+    $('vL').textContent = Math.round(tL*100) + '%';
+    $('vK').textContent = (tK<0?'−':'') + Math.abs(Math.round(tK*100)) + '%';
+    $('vN').textContent = nn;
+    const m = model(tL, tK, nn);
+
+    const total = 1 + m.n;
+    $('bar').innerHTML =
+      `<div style="background:var(--orange);flex-grow:${m.I/total}">${m.I>0.12?Math.round(m.I*100)+'% automated':''}</div>` +
+      `<div style="background:var(--blue);flex-grow:${(1-m.I)/total}">${(1-m.I)>0.12?'workers':''}</div>` +
+      (m.n>0 ? `<div style="background:var(--green);flex-grow:${m.n/total}">${m.n>0.1?'new':''}</div>` : '');
+
+    const emp = 100 * m.labourUnits / base.labourUnits;
+    const rc = 100 * m.resourceCost / base.resourceCost;
+    $('read').innerHTML =
+      meter('Existing tasks automated', m.I*100, Math.round(m.I*100) + '%', 0, 100, base.I*100, '') +
+      meter('Employment (units of labour), baseline = 100', emp, emp.toFixed(0), 0, 160, 100, '') +
+      meter("Labour's share of factor payments (pre-tax)", m.share*100, (m.share*100).toFixed(0) + '%', 0, 100, base.share*100, '') +
+      meter('Resource cost of the existing tasks, baseline = 100', rc, rc.toFixed(1), 90, 130, 100, 'Rises when taxes push automation away from the cost-minimising level') +
+      meter('Net tax revenue / (subsidy cost), % of factor payments', m.revenue/m.outlay*100, (m.revenue/m.outlay*100).toFixed(1) + '%', -20, 40, 0, 'Tick marks zero. A labour tax raises revenue; a capital subsidy costs it');
+
+    let msg;
+    const dI = m.I - base.I;
+    if (Math.abs(tL - tK) < 0.005 && tL > 0 && nn === 0) msg = 'Equal marginal taxes on labour and capital leave the automation line where costs alone put it. Revenue is raised but the technology mix does not move.';
+    else if (dI > 0.03) msg = 'Taxes tilt against labour: more tasks are automated than the pre-tax costs justify. Some of that automation saves less in resources than it costs in lost work, so the resource cost of the existing tasks rises.';
+    else if (dI < -0.03) msg = 'Taxes tilt towards labour: fewer tasks are automated than the pre-tax costs justify.';
+    else msg = 'Close to neutral: taxes do not move the automation line much.';
+    if (nn > 0) msg += ' New tasks add employment and lift labour’s share without touching the automation line.';
+    $('msg').textContent = msg;
+  }
+
+  ['L','K','N'].forEach(id => $(id).addEventListener('input', draw));
+  document.querySelectorAll('.presets button').forEach(b => b.addEventListener('click', () => {
+    const [l,k,n] = b.dataset.p.split(',');
+    $('L').value = l; $('K').value = k; $('N').value = n; draw();
+  }));
+  draw();
+})();
+</script>
+</body>
+</html>

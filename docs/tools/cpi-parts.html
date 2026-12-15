@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>What is driving inflation?</title>
+<style>
+  :root { --ink:#1a1a2e; --muted:#5b6475; --blue:#2c6e9b; --line:#d9dee7; --card:#f4f6fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:10px 16px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#fff; font-size:15px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:16px; max-width:1100px; margin:0 auto 6px; }
+  .ptitle { font-size:22px; font-weight:600; line-height:1.2; }
+  .seg { display:flex; gap:4px; flex:0 0 auto; }
+  .seg button { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  .seg button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .wrap { max-width:1100px; margin:0 auto; position:relative; }
+  svg { display:block; width:100%; height:auto; }
+  .axis text { font-size:12px; fill:var(--muted); }
+  .note { font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.45; }
+  .src { font-size:12.5px; color:var(--muted); margin-top:4px; }
+  .tip { position:absolute; pointer-events:none; background:#1a1a2e; color:#fff; font-size:12px; padding:5px 8px; border-radius:5px; display:none; white-space:nowrap; }
+  @media (max-width:760px){ .head{flex-direction:column; align-items:flex-start;} }
+  body.present { padding:4px 10px; }
+  body.present .note { display:none; }
+  body.present svg { height:calc(100vh - 78px); }
+</style>
+</head>
+<body>
+<div class="head"><div class="ptitle" id="title"></div>
+  <div class="seg"><button id="vAll" class="on">Headline</button><button id="vGS">Goods and services</button><button id="vCore">Core</button></div></div>
+<div class="wrap">
+  <svg id="plot" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CPI inflation and its components since 2015"></svg>
+  <div class="tip" id="tip"></div>
+  <p class="src">Source: ONS consumer price inflation, 12-month rates: all items (D7G7), goods (D7NM), services (D7NN), excluding energy, food, alcohol and tobacco (DKO8). January 2015 to October 2026.</p>
+  <p class="note" id="note"></p>
+</div>
+<script>
+(function(){
+  // ---- DATA: ONS MM23, monthly from January 2015. CHECK EACH MONTH BEFORE TEACHING. ----
+  const D = {"all": [0.3, 0, 0, -0.1, 0.1, 0, 0.1, 0, -0.1, -0.1, 0.1, 0.2, 0.3, 0.3, 0.5, 0.3, 0.3, 0.5, 0.6, 0.6, 1, 0.9, 1.2, 1.6, 1.8, 2.3, 2.3, 2.7, 2.9, 2.6, 2.6, 2.9, 3, 3, 3.1, 3, 3, 2.7, 2.5, 2.4, 2.4, 2.4, 2.5, 2.7, 2.4, 2.4, 2.3, 2.1, 1.8, 1.9, 1.9, 2.1, 2, 2, 2.1, 1.7, 1.7, 1.5, 1.5, 1.3, 1.8, 1.7, 1.5, 0.8, 0.5, 0.6, 1, 0.2, 0.5, 0.7, 0.3, 0.6, 0.7, 0.4, 0.7, 1.5, 2.1, 2.5, 2, 3.2, 3.1, 4.2, 5.1, 5.4, 5.5, 6.2, 7, 9, 9.1, 9.4, 10.1, 9.9, 10.1, 11.1, 10.7, 10.5, 10.1, 10.4, 10.1, 8.7, 8.7, 7.9, 6.8, 6.7, 6.7, 4.6, 3.9, 4, 4, 3.4, 3.2, 2.3, 2, 2, 2.2, 2.2, 1.7, 2.3, 2.6, 2.5, 3, 2.8, 2.6, 3.5, 3.4, 3.6, 3.8, 3.8, 3.8, 3.6, 3.2, 3.4, 3, 3, 3.3, 2.8, 2.8, 2.6, 2.9, 3.1, 3.5, 3.6], "services": [2.4, 2.4, 2.4, 2, 2.3, 2.2, 2.4, 2.3, 2.5, 2.2, 2.4, 2.9, 2.3, 2.4, 2.8, 2.4, 2.6, 2.8, 2.7, 2.8, 2.6, 2.4, 2.2, 2.5, 2.6, 2.8, 2.1, 3, 2.8, 2.7, 2.6, 2.7, 2.7, 2.7, 2.8, 2.5, 2.8, 2.4, 2.5, 2.1, 2.3, 2.3, 2.3, 2.5, 2.3, 2.5, 2.5, 2.4, 2.5, 2.5, 2.5, 2.9, 2.6, 2.5, 2.5, 2.2, 2.5, 2.6, 2.5, 2.1, 2.3, 2.5, 2.5, 2, 1.9, 1.8, 2.1, 0.6, 1.4, 1.4, 1.4, 1.5, 1.7, 1.5, 1.5, 1.6, 1.9, 2.1, 1.6, 3, 2.6, 3.2, 3.3, 3.4, 3.2, 3.5, 4, 4.7, 4.9, 5.2, 5.7, 5.9, 6.1, 6.3, 6.3, 6.8, 6, 6.6, 6.6, 6.9, 7.4, 7.2, 7.4, 6.8, 6.9, 6.6, 6.3, 6.4, 6.5, 6.1, 6, 5.9, 5.7, 5.7, 5.2, 5.6, 4.9, 5, 5, 4.4, 5, 5, 4.7, 5.4, 4.7, 4.7, 5, 4.7, 4.7, 4.5, 4.4, 4.5, 4.4, 4.3, 4.5, 3.2, 3.7, 3.6, 3.4, 3.4, 3.7, 3.7], "goods": [-1.5, -2, -2.1, -2, -1.8, -2, -1.8, -2, -2.4, -2.1, -1.9, -2.1, -1.5, -1.6, -1.6, -1.6, -1.8, -1.6, -1.4, -1.4, -0.5, -0.4, 0.2, 0.7, 1.1, 1.9, 2.5, 2.4, 2.9, 2.6, 2.7, 3.1, 3.2, 3.3, 3.3, 3.4, 3.2, 3, 2.4, 2.6, 2.5, 2.6, 2.6, 2.8, 2.5, 2.3, 2.1, 1.8, 1.3, 1.3, 1.3, 1.4, 1.5, 1.5, 1.7, 1.3, 1, 0.5, 0.6, 0.6, 1.3, 1, 0.6, -0.4, -0.9, -0.5, 0, -0.2, -0.3, 0, -0.8, -0.3, -0.2, -0.5, 0, 1.5, 2.3, 2.8, 2.5, 3.3, 3.4, 4.9, 6.5, 6.9, 7.2, 8.3, 9.4, 12.4, 12.4, 12.7, 13.5, 12.9, 13.2, 14.8, 14, 13.4, 13.3, 13.4, 12.8, 10, 9.7, 8.5, 6.1, 6.3, 6.2, 2.9, 2, 1.9, 1.8, 1.1, 0.8, -0.8, -1.3, -1.4, -0.6, -0.9, -1.4, -0.3, 0.4, 0.7, 1, 0.8, 0.6, 1.7, 2, 2.4, 2.7, 2.8, 2.9, 2.6, 2.1, 2.2, 1.6, 1.6, 2.1, 2.4, 2, 1.7, 2.2, 2.7, 3.2, 3.5], "core": [1.4, 1.2, 1, 0.8, 0.9, 0.8, 1.2, 1, 1, 1.1, 1.2, 1.4, 1.2, 1.2, 1.5, 1.2, 1.2, 1.4, 1.3, 1.3, 1.5, 1.2, 1.4, 1.6, 1.6, 2, 1.8, 2.4, 2.6, 2.4, 2.4, 2.7, 2.7, 2.7, 2.7, 2.5, 2.7, 2.4, 2.3, 2.1, 2.1, 1.9, 1.9, 2.1, 1.9, 1.9, 1.8, 1.9, 1.9, 1.8, 1.8, 1.8, 1.7, 1.8, 1.9, 1.5, 1.7, 1.7, 1.7, 1.4, 1.6, 1.7, 1.6, 1.4, 1.2, 1.4, 1.8, 0.9, 1.3, 1.5, 1.1, 1.4, 1.4, 0.9, 1.1, 1.3, 2, 2.3, 1.8, 3.1, 2.9, 3.4, 4, 4.2, 4.4, 5.2, 5.7, 6.2, 5.9, 5.8, 6.2, 6.3, 6.5, 6.5, 6.3, 6.3, 5.8, 6.2, 6.2, 6.8, 7.1, 6.9, 6.9, 6.2, 6.1, 5.7, 5.1, 5.1, 5.1, 4.5, 4.2, 3.9, 3.5, 3.5, 3.3, 3.6, 3.2, 3.3, 3.5, 3.2, 3.7, 3.5, 3.4, 3.8, 3.5, 3.7, 3.8, 3.6, 3.5, 3.4, 3.2, 3.2, 3.1, 3.2, 3.1, 2.5, 2.6, 2.6, 2.6, 2.6, 2.8, 2.8]};
+
+  const N = D.all.length, Y0 = 2015;
+  const PRESENT = /[?&]present/.test(location.search);
+  if (PRESENT) document.body.classList.add('present');
+  const $ = id => document.getElementById(id);
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const SER = { all:['CPI inflation','#1a1a2e'], goods:['Goods','#d9822b'], services:['Services','#2c6e9b'], core:['Core (excl. energy, food, alcohol, tobacco)','#7b3f9b'] };
+  let view = location.hash === '#gs' ? 'gs' : (location.hash === '#core' ? 'core' : 'all');
+  function draw(){
+    const keys = view === 'all' ? ['all'] : (view === 'gs' ? ['goods','services','all'] : ['all','core']);
+    $('title').textContent = view === 'all' ? 'CPI inflation since 2015' : (view === 'gs' ? 'What is driving inflation? Goods and services since 2015' : 'Headline and core inflation since 2015');
+    ['vAll','vGS','vCore'].forEach((id, k) => $(id).classList.toggle('on', ['all','gs','core'][k] === view));
+    const W = 1000, H = 420, L = 52, R = 18, T = 30, B = 40, ymin = -4, ymax = 16;
+    const X = i => L + i / (N - 1) * (W - L - R);
+    const Y = v => H - B - (v - ymin) / (ymax - ymin) * (H - B - T);
+    let s = '<g class="axis">';
+    for (let v = ymin; v <= ymax; v += 2) s += '<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="'+(v===0?'#9aa3b2':'#eef0f4')+'"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'%</text>';
+    for (let y = 2015; y <= 2026; y++) s += '<text x="'+X((y - Y0) * 12)+'" y="'+(H-B+16)+'" text-anchor="middle">'+y+'</text>';
+    s += '</g>';
+    s += '<line x1="'+L+'" y1="'+Y(2)+'" x2="'+(W-R)+'" y2="'+Y(2)+'" stroke="#2d6a4f" stroke-dasharray="6 4"/><text x="'+(L+6)+'" y="'+(Y(2)-6)+'" font-size="12" fill="#2d6a4f">2% target</text>';
+    let lx = L + 80;
+    keys.forEach(k => {
+      const thin = view === 'gs' && k === 'all';
+      const d = D[k].map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
+      s += '<path d="'+d+'" fill="none" stroke="'+SER[k][1]+'" stroke-width="'+(thin ? 1.4 : 2.8)+'"'+(thin ? ' stroke-dasharray="4 4"' : '')+'/>';
+      s += '<line x1="'+lx+'" y1="16" x2="'+(lx+24)+'" y2="16" stroke="'+SER[k][1]+'" stroke-width="'+(thin?1.4:2.8)+'"'+(thin?' stroke-dasharray="4 4"':'')+'/><text x="'+(lx+30)+'" y="20" font-size="13" fill="#1a1a2e">'+SER[k][0]+'</text>';
+      lx += 54 + SER[k][0].length * 7.2;
+    });
+    s += '<rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-B-T)+'" fill="transparent"/>';
+    $('plot').innerHTML = s;
+    const svg = $('plot'), tip = $('tip');
+    svg.onmousemove = ev => { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < L || p.x > W - R) { tip.style.display = 'none'; return; }
+      const i = Math.max(0, Math.min(N - 1, Math.round((p.x - L) / (W - L - R) * (N - 1))));
+      tip.textContent = MON[i % 12] + ' ' + (Y0 + Math.floor(i / 12)) + ': ' + keys.map(k => SER[k][0].split(' (')[0] + ' ' + D[k][i].toFixed(1) + '%').join(', ');
+      const box = svg.getBoundingClientRect(); tip.style.left = (ev.clientX - box.left + 12) + 'px'; tip.style.top = (ev.clientY - box.top - 28) + 'px'; tip.style.display = 'block'; };
+    svg.onmouseleave = () => tip.style.display = 'none';
+    $('note').textContent = view === 'gs'
+      ? 'Goods inflation (energy, food, imported goods) rose first and fell fastest. Services inflation, driven mostly by wages, rose later and fell slowly. Which one should worry a central bank more, and why?'
+      : (view === 'core' ? 'Core inflation strips out the most volatile prices. Is it a better guide to where inflation is heading?' : 'When did inflation leave the 1 to 3% range, and when did it come back?');
+  }
+  $('vAll').onclick = () => { view = 'all'; draw(); };
+  $('vGS').onclick = () => { view = 'gs'; draw(); };
+  $('vCore').onclick = () => { view = 'core'; draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The £100,000 trap</title>
+<style>
+  :root { --ink:#1a1a2e; --muted:#5b6475; --blue:#2c6e9b; --orange:#d9822b; --red:#c0392b; --green:#2d6a4f; --line:#d9dee7; --card:#f4f6fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:10px 16px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#fff; font-size:15px; }
+  .wrap { display:grid; grid-template-columns: 260px 1fr; gap:18px; max-width:960px; margin:0 auto; }
+  @media (max-width:760px){ .wrap{grid-template-columns:1fr;} }
+  .ctrl { background:var(--card); border-radius:8px; padding:12px 14px; }
+  .ctrl label { display:block; font-weight:600; margin-top:10px; font-size:13px; }
+  .ctrl label:first-of-type { margin-top:0; }
+  .ctrl .val { float:right; font-weight:700; color:var(--blue); }
+  .ctrl input[type=range] { width:100%; }
+  .chk { display:flex; gap:8px; align-items:flex-start; font-size:12.5px; margin-top:10px; line-height:1.3; }
+  .chk input { margin-top:2px; }
+  .hint { font-size:12px; color:var(--muted); margin:4px 0 0; line-height:1.35; }
+  .presets { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .presets button { font:inherit; font-size:12px; padding:4px 8px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  .presets button:hover { border-color:var(--blue); }
+  svg { width:100%; height:auto; background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .axis text { font-size:11px; fill:var(--muted); }
+  .read { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin-top:8px; }
+  @media (max-width:760px){ .read{grid-template-columns:repeat(2,1fr);} }
+  .read div { background:var(--card); border-radius:8px; padding:7px 9px; }
+  .read b { display:block; font-size:19px; }
+  .read span { font-size:11.5px; color:var(--muted); }
+  .read .alert b { color:var(--red); }
+  .note { font-size:12px; color:var(--muted); margin-top:8px; line-height:1.4; }
+  .msg { font-size:13px; margin-top:8px; line-height:1.4; padding:7px 10px; border-left:4px solid var(--orange); background:#fff7ee; border-radius:4px; }
+  .tag { display:inline-block; font-size:11px; padding:1px 6px; border-radius:10px; background:#fdecea; color:var(--red); font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="ctrl">
+    <label>Gross salary <span class="val" id="vY"></span></label>
+    <input id="y" type="range" min="60000" max="180000" step="500" value="110000">
+    <label>Pension salary sacrifice <span class="val" id="vS"></span></label>
+    <input id="s" type="range" min="0" max="40000" step="500" value="0">
+    <label>Children in funded childcare <span class="val" id="vK"></span></label>
+    <input id="k" type="range" min="0" max="3" step="1" value="0">
+    <label>Value of funded hours, per child <span class="val" id="vV"></span></label>
+    <input id="v" type="range" min="0" max="15000" step="250" value="7500">
+    <p class="hint">An assumption: it depends on the hours used and local nursery fees. Set your own.</p>
+    <div class="chk"><input id="tfc" type="checkbox" checked><span>Tax-Free Childcare (up to £2,000 per child a year)</span></div>
+    <div class="chk"><input id="ni" type="checkbox" checked><span>Include employee National Insurance</span></div>
+    <div class="presets">
+      <button data-p="none">No children</button>
+      <button data-p="two">Two children</button>
+      <button data-p="sac">Two children, salary sacrifice</button>
+    </div>
+  </div>
+  <div>
+    <svg id="plot" viewBox="0 0 660 300" role="img" aria-label="Take-home pay plus childcare support against gross salary"></svg>
+    <div class="read">
+      <div><b id="rN"></b><span>take-home pay plus childcare support</span></div>
+      <div><b id="rA"></b><span>adjusted net income (the test)</span></div>
+      <div id="boxM"><b id="rM"></b><span>effective marginal rate on the next £1,000</span></div>
+      <div id="boxB"><b id="rB"></b><span>salary needed to beat £100,000</span></div>
+    </div>
+    <p class="msg" id="msg"></p>
+    <p class="note"><span class="tag">2026-27 rules, illustrative</span> England; one earner. Childcare support is lost in full above £100,000 adjusted net income. Salary sacrifice cuts pay for income tax and NICs; the pension itself is not counted as take-home.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ---- 2026-27: CHECK BEFORE EACH TEACHING YEAR ----
+  const PA = 12570, BASIC_LIMIT = 37700, ADD_THRESH = 125140, TAPER_START = 100000;
+  const R_BASIC = 0.20, R_HIGHER = 0.40, R_ADD = 0.45;
+  const NI_PT = 12570, NI_UEL = 50270, NI_MAIN = 0.08, NI_UPPER = 0.02;
+  const CHILDCARE_LIMIT = 100000;   // adjusted net income above which Tax-Free Childcare and the working-parent funded hours are lost
+  const TFC_MAX = 2000;             // Tax-Free Childcare top-up, per child per year
+
+  function incomeTax(y){
+    let pa = PA;
+    if (y > TAPER_START) pa = Math.max(0, pa - (y - TAPER_START) / 2);
+    const tx = Math.max(0, y - pa);
+    return R_BASIC * Math.min(tx, BASIC_LIMIT)
+         + R_HIGHER * Math.max(0, Math.min(tx, ADD_THRESH) - BASIC_LIMIT)
+         + R_ADD * Math.max(0, tx - ADD_THRESH);
+  }
+  function natIns(y){ return NI_MAIN * Math.max(0, Math.min(y, NI_UEL) - NI_PT) + NI_UPPER * Math.max(0, y - NI_UEL); }
+
+  const $ = id => document.getElementById(id);
+  const gbp = v => (v < 0 ? '−£' : '£') + Math.abs(Math.round(v)).toLocaleString('en-GB');
+  const pct = v => (100 * v).toFixed(0) + '%';
+
+  function state(){
+    return { y:+$('y').value, s:+$('s').value, k:+$('k').value, v:+$('v').value, tfc:$('tfc').checked, ni:$('ni').checked };
+  }
+  // resources = take-home cash + value of childcare support kept (pension shown separately)
+  function resources(gross, st){
+    const pay = Math.max(0, gross - st.s);              // salary sacrifice reduces taxable pay
+    const tax = incomeTax(pay) + (st.ni ? natIns(pay) : 0);
+    const support = pay <= CHILDCARE_LIMIT ? st.k * (st.v + (st.tfc ? TFC_MAX : 0)) : 0;
+    return { net: pay - tax + support, pay, tax, support };
+  }
+
+  function draw(){
+    const st = state();
+    $('vY').textContent = gbp(st.y); $('vS').textContent = gbp(st.s); $('vK').textContent = st.k; $('vV').textContent = gbp(st.v);
+    const xmin = 60000, xmax = 180000;
+    const grid = []; for (let g = xmin; g <= xmax; g += 250) grid.push(g);
+    const withCare = grid.map(g => [g, resources(g, st).net]);
+    const noCare = grid.map(g => [g, resources(g, Object.assign({}, st, {k:0})).net]);
+    const ymin = 30000, ymax = Math.max(130000, Math.ceil(Math.max(...withCare.map(p=>p[1])) / 10000) * 10000 + 10000);
+
+    const W = 660, H = 300, L = 58, R = 16, T = 30, B = 38;
+    const X = x => L + (x - xmin) / (xmax - xmin) * (W - L - R);
+    const Y = v => H - B - (v - ymin) / (ymax - ymin) * (H - B - T);
+    let svg = '<g class="axis">';
+    for (let v = ymin; v <= ymax; v += 20000) svg += `<line x1="${L}" y1="${Y(v)}" x2="${W-R}" y2="${Y(v)}" stroke="#eef0f4"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end">£${v/1000}k</text>`;
+    [60000,80000,100000,120000,140000,160000,180000].forEach(x => svg += `<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${H-B}" stroke="#f3f4f7"/><text x="${X(x)}" y="${H-B+15}" text-anchor="middle">£${x/1000}k</text>`);
+    svg += `<text x="${(L+W-R)/2}" y="${H-5}" text-anchor="middle" font-size="12">Gross salary</text></g>`;
+    // the 60% band
+    const a = TAPER_START + st.s, b = ADD_THRESH + st.s;
+    if (a < xmax) svg += `<rect x="${X(Math.max(a,xmin))}" y="${T}" width="${X(Math.min(b,xmax)) - X(Math.max(a,xmin))}" height="${H-B-T}" fill="#c0392b" opacity="0.07"/><text x="${(X(Math.max(a,xmin))+X(Math.min(b,xmax)))/2}" y="${T+12}" text-anchor="middle" font-size="11" fill="#c0392b">allowance withdrawn</text>`;
+    const path = (pts, col, dash, w) => {
+      // break the line at jumps so the cliff shows as a gap, not a slope
+      let d = '', prev = null;
+      pts.forEach(p => { const jump = prev && Math.abs(p[1] - prev[1]) > 1500; d += (prev && !jump ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1); prev = p; });
+      return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w||2.5}" ${dash?'stroke-dasharray="5 4"':''}/>`;
+    };
+    if (st.k > 0) svg += path(noCare, '#7b8497', true, 1.8);
+    svg += path(withCare, '#2c6e9b', false, 2.8);
+    // marker
+    const cur = resources(st.y, st);
+    svg += `<line x1="${X(st.y)}" y1="${T}" x2="${X(st.y)}" y2="${H-B}" stroke="#7b8497" stroke-dasharray="3 4"/><circle cx="${X(st.y)}" cy="${Y(cur.net)}" r="5" fill="#d9822b" stroke="#fff" stroke-width="1.5"/>`;
+    // legend
+    svg += `<line x1="${L+10}" y1="16" x2="${L+32}" y2="16" stroke="#2c6e9b" stroke-width="2.8"/><text x="${L+38}" y="20" font-size="11.5" fill="#5b6475">take-home pay plus childcare support</text>`;
+    if (st.k > 0) svg += `<line x1="${L+270}" y1="16" x2="${L+292}" y2="16" stroke="#7b8497" stroke-width="1.8" stroke-dasharray="5 4"/><text x="${L+298}" y="20" font-size="11.5" fill="#5b6475">take-home pay only</text>`;
+    $('plot').innerHTML = svg;
+
+    // readouts
+    const next = resources(st.y + 1000, st);
+    const emtr = 1 - (next.net - cur.net) / 1000;
+    $('rN').textContent = gbp(cur.net);
+    $('rA').textContent = gbp(cur.pay);
+    $('rM').textContent = pct(emtr);
+    $('boxM').classList.toggle('alert', emtr > 0.5);
+    // salary needed (same sacrifice) to be as well off as with adjusted net income of exactly £100,000
+    const atLimit = resources(CHILDCARE_LIMIT + st.s, st).net;
+    let need = null;
+    for (let g = CHILDCARE_LIMIT + st.s + 1; g <= 400000; g += 50){ if (resources(g, st).net >= atLimit){ need = g; break; } }
+    $('rB').textContent = need ? gbp(need) : 'over £400k';
+    $('boxB').classList.toggle('alert', need && need - CHILDCARE_LIMIT - st.s > 25000);
+
+    let m;
+    if (st.k > 0 && cur.pay > CHILDCARE_LIMIT && cur.pay < (need || 1e9) - st.s)
+      m = `With adjusted net income of ${gbp(cur.pay)}, this family has lost ${gbp(st.k * (st.v + (st.tfc ? TFC_MAX : 0)))} of childcare support and is worse off than at £100,000. A salary sacrifice of ${gbp(cur.pay - CHILDCARE_LIMIT)} into a pension would restore it.`;
+    else if (cur.pay > TAPER_START && cur.pay <= ADD_THRESH)
+      m = `Between £100,000 and £125,140 the personal allowance is withdrawn at £1 for every £2, so each extra £1 is taxed at 40% plus 20%${st.ni ? ', plus 2% NICs: 62%' : ': 60%'}. Above £125,140 the rate falls back to ${st.ni ? '47%' : '45%'}.`;
+    else if (st.s > 0 && cur.pay <= CHILDCARE_LIMIT && st.y > CHILDCARE_LIMIT)
+      m = `Salary sacrifice keeps adjusted net income at ${gbp(cur.pay)}, under the £100,000 test. Who can do this? Employees with a generous scheme, and the self-employed can time income; many others cannot.`;
+    else
+      m = 'Move the salary across £100,000, then add children. Where is the marginal rate highest, and is it at the top of the distribution?';
+    $('msg').textContent = m;
+  }
+
+  const presets = {
+    none: { y:110000, s:0, k:0 },
+    two:  { y:110000, s:0, k:2 },
+    sac:  { y:110000, s:10000, k:2 }
+  };
+  document.querySelectorAll('.presets button').forEach(b => b.onclick = () => { const p = presets[b.dataset.p]; $('y').value = p.y; $('s').value = p.s; $('k').value = p.k; draw(); });
+  ['y','s','k','v','tfc','ni'].forEach(id => $(id).addEventListener('input', draw));
+  draw();
+})();
+</script>
+</body>
+</html>

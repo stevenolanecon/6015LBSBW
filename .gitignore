@@ -1,0 +1,9 @@
+# Quarto cache and intermediate files (the rendered site lives in docs/)
+/.quarto/
+*.quarto_ipynb
+/site_libs/
+/*_files/
+
+# macOS / OneDrive clutter
+.DS_Store
+*-MAC[0-9]*.*

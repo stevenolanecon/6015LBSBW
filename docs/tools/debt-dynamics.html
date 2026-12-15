@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Debt dynamics</title>
+<style>
+  :root { --ink:#1a1a2e; --muted:#5b6475; --blue:#2c6e9b; --orange:#d9822b; --red:#c0392b; --green:#2d6a4f; --line:#d9dee7; --card:#f4f6fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:10px 16px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#fff; font-size:15px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:16px; max-width:1100px; margin:0 auto 6px; }
+  .ptitle { font-size:22px; font-weight:600; line-height:1.2; }
+  .seg { display:flex; gap:4px; flex:0 0 auto; flex-wrap:wrap; }
+  .seg button { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  .seg button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .wrap { max-width:1100px; margin:0 auto; }
+  svg { display:block; width:100%; height:auto; }
+  .ctl { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:8px; }
+  @media (max-width:760px){ .ctl{grid-template-columns:repeat(2,1fr);} .head{flex-direction:column;align-items:flex-start;} }
+  .ctl label { background:var(--card); border-radius:8px; padding:7px 9px; font-size:12.5px; color:var(--muted); }
+  .ctl b { display:block; font-size:17px; color:var(--ink); }
+  .ctl input[type=range] { width:100%; }
+  .note { font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.45; }
+  .path { transition: d .6s ease; }
+  body.present { padding:4px 10px; }
+  body.present .ctl, body.present .note { display:none; }
+  body.present svg { height:calc(100vh - 70px); }
+</style>
+</head>
+<body>
+<div class="head"><div class="ptitle">Debt as a share of GDP over 30 years, starting at 100%</div>
+  <div class="seg"><button id="p1">g above r (the 2010s)</button><button id="p2">r equals g</button><button id="p3">r above g</button></div></div>
+<div class="wrap">
+  <svg id="plot" viewBox="0 0 1000 420" role="img" aria-label="Line chart of debt as a share of GDP over 30 years under the chosen interest rate, growth rate and primary balance"></svg>
+  <div class="ctl">
+    <label>Interest rate on the debt, r<b id="vr"></b><input id="r" type="range" min="0" max="8" step="0.25"></label>
+    <label>Nominal GDP growth, g<b id="vg"></b><input id="g" type="range" min="0" max="8" step="0.25"></label>
+    <label>Primary balance (% of GDP; − is a deficit)<b id="vp"></b><input id="p" type="range" min="-4" max="4" step="0.25"></label>
+    <label>Primary balance that holds debt steady<b id="vs"></b><span>(r − g) ÷ (1 + g) × debt</span></label>
+  </div>
+  <p class="note">Each year: debt next year = debt × (1 + r) ÷ (1 + g) − primary balance, all as shares of GDP. The grey line is the path with the previous settings. A teaching model: in practice r, g and the primary balance all respond to each other, and to the level of debt.</p>
+</div>
+<script>
+(function(){
+  const PRESENT = /[?&]present/.test(location.search);
+  if (PRESENT) document.body.classList.add('present');
+  const $ = id => document.getElementById(id);
+  const P = { p1:{r:2,g:4,p:-1}, p2:{r:4,g:4,p:0}, p3:{r:5,g:4,p:-1} };
+  let st = Object.assign({}, P.p1), prev = null;
+  const W = 1000, H = 420, L = 60, R = 200, T = 16, B = 44, YRS = 30, D0 = 100;
+  const svg = $('plot');
+  function pathOf(s){ const out=[D0]; let d=D0; for(let i=1;i<=YRS;i++){ d = d*(1+s.r/100)/(1+s.g/100) - s.p; out.push(d);} return out; }
+  function draw(){
+    ['r','g','p'].forEach(id => $(id).value = st[id]);
+    $('vr').textContent = st.r.toFixed(2)+'%'; $('vg').textContent = st.g.toFixed(2)+'%';
+    $('vp').textContent = (st.p>0?'+':'')+st.p.toFixed(2)+'% of GDP';
+    const need = (st.r-st.g)/(100+st.g)*D0;
+    $('vs').textContent = (need>0?'+':'')+need.toFixed(2)+'% of GDP';
+    Object.keys(P).forEach(k => $(k).classList.toggle('on', P[k].r===st.r && P[k].g===st.g && P[k].p===st.p));
+    const cur = pathOf(st), old = prev ? pathOf(prev) : null;
+    const ymax = Math.max(200, Math.ceil(Math.max(...cur, ...(old||[0]))/50)*50), ymin = 0;
+    const pw = W-L-R, ph = H-T-B;
+    const X = i => L + i/YRS*pw, Y = v => T + (ymax-Math.max(ymin,Math.min(ymax,v)))/(ymax-ymin)*ph;
+    let s = '';
+    for (let v=0; v<=ymax; v+=50) { s += `<line x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v?'#e3e7ee':'#9aa3b2'}" stroke-width="${v?1:2}"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end" font-size="14" fill="#5b6475">${v}%</text>`; }
+    for (let i=0;i<=YRS;i+=5) s += `<text x="${X(i)}" y="${H-B+22}" text-anchor="middle" font-size="14" fill="#5b6475">${i===0?'Now':'+'+i+' yrs'}</text>`;
+    s += `<line x1="${L}" x2="${L+pw}" y1="${Y(D0)}" y2="${Y(D0)}" stroke="#9aa3b2" stroke-dasharray="5 5"/>`;
+    const d = arr => arr.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');
+    if (old) s += `<path d="${d(old)}" fill="none" stroke="#c3cad6" stroke-width="3"/>`;
+    const end = cur[YRS], col = end > D0+5 ? '#c0392b' : (end < D0-5 ? '#2d6a4f' : '#2c6e9b');
+    s += `<path id="cur" d="${d(cur)}" fill="none" stroke="${col}" stroke-width="5" stroke-linejoin="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s ease"/>`;
+    s += `<circle cx="${X(YRS)}" cy="${Y(end)}" r="7" fill="${col}"/>`;
+    const rx = L+pw+24;
+    s += `<text x="${rx}" y="${Math.min(H-60,Math.max(40,Y(end)-10))}" font-size="40" font-weight="700" fill="${col}">${Math.round(end)}%</text>`;
+    s += `<text x="${rx}" y="${Math.min(H-30,Math.max(70,Y(end)+20))}" font-size="16" fill="#5b6475">after 30 years</text>`;
+    s += `<text x="${rx}" y="${H-B-4}" font-size="15" fill="#5b6475">r − g = ${(st.r-st.g).toFixed(2)}</text>`;
+    svg.innerHTML = s;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ const c=$('cur'); if(c) c.style.strokeDashoffset=0; }));
+  }
+  function set(s){ prev = Object.assign({}, st); st = Object.assign({}, s); draw(); }
+  ['r','g','p'].forEach(id => $(id).addEventListener('change', e => { prev = Object.assign({}, st); st[id] = +e.target.value; draw(); }));
+  Object.keys(P).forEach(k => $(k).onclick = () => set(P[k]));
+  draw();
+})();
+</script>
+</body>
+</html>

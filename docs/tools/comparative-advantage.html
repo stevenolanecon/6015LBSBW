@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comparative advantage</title>
+<style>
+  :root { --ink:#1a1a2e; --muted:#5b6475; --blue:#2c6e9b; --wine:#8e2c48; --cloth:#2c6e9b; --green:#2d6a4f; --line:#d9dee7; --card:#f4f6fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:10px 16px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#fff; font-size:15px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:16px; max-width:1100px; margin:0 auto 6px; }
+  .ptitle { font-size:22px; font-weight:600; line-height:1.2; }
+  .seg { display:flex; gap:4px; flex:0 0 auto; }
+  .seg button { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  .seg button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .wrap { max-width:1100px; margin:0 auto; }
+  svg { display:block; width:100%; height:auto; }
+  svg * { transition: all .7s ease; }
+  .ctl { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:8px; }
+  @media (max-width:760px){ .ctl{grid-template-columns:repeat(2,1fr);} .head{flex-direction:column;align-items:flex-start;} }
+  .ctl label { background:var(--card); border-radius:8px; padding:7px 9px; font-size:12.5px; color:var(--muted); }
+  .ctl b { display:block; font-size:17px; color:var(--ink); }
+  .ctl input[type=range] { width:100%; }
+  .note { font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.45; }
+  body.present { padding:4px 10px; }
+  body.present .ctl, body.present .note { display:none; }
+  body.present svg { height:calc(100vh - 70px); }
+</style>
+</head>
+<body>
+<div class="head"><div class="ptitle">France is better at both. Should it trade with Scotland?</div>
+  <div class="seg"><button id="sA">1. Each makes both</button><button id="sS">2. Specialise</button><button id="sT">3. Trade</button></div></div>
+<div class="wrap">
+  <svg id="plot" viewBox="0 0 1000 440" role="img" aria-label="Production possibility frontiers for France and Scotland, with world output of wine and cloth before and after specialisation"></svg>
+  <div class="ctl">
+    <label>France: hours per unit of wine<b id="vaF"></b><input id="aF" type="range" min="40" max="160" step="5"></label>
+    <label>France: hours per unit of cloth<b id="vbF"></b><input id="bF" type="range" min="40" max="160" step="5"></label>
+    <label>Scotland: hours per unit of wine<b id="vaS"></b><input id="aS" type="range" min="40" max="160" step="5"></label>
+    <label>Scotland: hours per unit of cloth<b id="vbS"></b><input id="bS" type="range" min="40" max="160" step="5"></label>
+  </div>
+  <p class="note">Ricardo's own numbers (1817), with Portugal and England renamed France and Scotland. France has 17,000 hours of work and Scotland 22,000. Without trade each country divides its hours so that it makes equal amounts of each good. With trade, each specialises in the good with the lower opportunity cost, and they swap at a price halfway between the two opportunity costs, so that the importer of wine gets as much wine as before.</p>
+</div>
+<script>
+(function(){
+  const PRESENT = /[?&]present/.test(location.search);
+  if (PRESENT) document.body.classList.add('present');
+  const $ = id => document.getElementById(id);
+  const LF = 17000, LS = 22000;
+  let p = { aF:80, bF:90, aS:120, bS:100 }, stage = 'A';
+  const svg = $('plot');
+  function model(){
+    const qF = LF/(p.aF+p.bF), qS = LS/(p.aS+p.bS);
+    const auF = {w:qF, c:qF}, auS = {w:qS, c:qS};
+    const ocF = p.aF/p.bF, ocS = p.aS/p.bS;      // cloth given up per unit of wine
+    let prF, prS, coF, coS, gain = Math.abs(ocF-ocS) > 1e-9;
+    if (!gain) { prF=auF; prS=auS; coF=auF; coS=auS; }
+    else {
+      const fW = ocF < ocS;                       // France specialises in wine?
+      prF = fW ? {w:LF/p.aF, c:0} : {w:0, c:LF/p.bF};
+      prS = fW ? {w:0, c:LS/p.bS} : {w:LS/p.aS, c:0};
+      const price = (ocF+ocS)/2;                  // cloth per wine
+      if (fW) { const x = auS.w; coS = {w:x, c:prS.c - price*x}; coF = {w:prF.w - x, c:price*x}; }
+      else    { const x = auF.w; coF = {w:x, c:prF.c - price*x}; coS = {w:prS.w - x, c:price*x}; }
+    }
+    return {auF, auS, prF, prS, coF, coS, ocF, ocS, gain};
+  }
+  const nice = v => Math.max(50, Math.ceil(v * 1.08 / 50) * 50);
+  function panel(x0, name, L, a, b, au, pr, co, oc, max){
+    const W = 280, H = 300, y0 = 60;
+    const X = v => x0 + v/max*W, Y = v => y0 + H - v/max*H;
+    let s = `<text x="${x0}" y="${y0-26}" font-size="20" font-weight="700" fill="#1a1a2e">${name}</text>`;
+    s += `<text x="${x0}" y="${y0-6}" font-size="14" fill="#5b6475">1 wine costs ${oc.toFixed(2)} cloth</text>`;
+    s += `<path d="M${x0},${y0} V${y0+H} H${x0+W}" fill="none" stroke="#1a1a2e" stroke-width="1.5"/>`;
+    s += `<text x="${x0+W}" y="${y0+H+22}" text-anchor="end" font-size="14" fill="#8e2c48">Wine →</text>`;
+    s += `<text x="${x0-8}" y="${y0+12}" text-anchor="end" font-size="14" fill="#2c6e9b">Cloth</text>`;
+    s += `<line x1="${X(L/a)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(L/b)}" stroke="#9aa3b2" stroke-width="3"/>`;
+    const pt = (q, col, lab, r) => `<circle cx="${X(q.w)}" cy="${Y(q.c)}" r="${r}" fill="${col}"/><text x="${X(q.w)+10}" y="${Y(q.c)-10}" font-size="14" font-weight="700" fill="${col}">${lab}</text>`;
+    s += pt(au, '#5b6475', stage === 'T' ? '' : `${Math.round(au.w)} wine, ${Math.round(au.c)} cloth`, 7);
+    if (stage !== 'A') s += pt(pr, '#d9822b', 'makes', 8);
+    if (stage === 'T') s += pt(co, '#2d6a4f', `gets ${Math.round(co.w)} wine, ${Math.round(co.c)} cloth`, 9);
+    return s;
+  }
+  function draw(){
+    ['aF','bF','aS','bS'].forEach(k => { $(k).value = p[k]; $('v'+k).textContent = p[k] + ' hours'; });
+    ['A','S','T'].forEach(k => $('s'+k).classList.toggle('on', stage === k));
+    const m = model();
+    const pmax = nice(Math.max(LF/p.aF, LF/p.bF, LS/p.aS, LS/p.bS));
+    let s = panel(60, 'France', LF, p.aF, p.bF, m.auF, m.prF, m.coF, m.ocF, pmax);
+    s += panel(400, 'Scotland', LS, p.aS, p.bS, m.auS, m.prS, m.coS, m.ocS, pmax);
+    // world output bars
+    const wW0 = m.auF.w+m.auS.w, wC0 = m.auF.c+m.auS.c;
+    const wW1 = stage==='A' ? wW0 : m.prF.w+m.prS.w, wC1 = stage==='A' ? wC0 : m.prF.c+m.prS.c;
+    const bx = 760, by = 360, bh = 260, mx = nice(Math.max(wW0, wC0, m.prF.w+m.prS.w, m.prF.c+m.prS.c));
+    const H = v => v/mx*bh;
+    s += `<text x="${bx}" y="34" font-size="20" font-weight="700" fill="#1a1a2e">World output</text>`;
+    const bar = (x, v, col, lab) => `<rect x="${x}" y="${by-H(v)}" width="44" height="${H(v)}" rx="3" fill="${col}"/><text x="${x+22}" y="${by-H(v)-8}" text-anchor="middle" font-size="15" font-weight="700" fill="${col}">${Math.round(v)}</text><text x="${x+22}" y="${by+20}" text-anchor="middle" font-size="13" fill="#5b6475">${lab}</text>`;
+    s += bar(bx, wW0, '#c9a3af', 'before'); s += bar(bx+50, wW1, '#8e2c48', stage==='A'?'before':'after');
+    s += bar(bx+120, wC0, '#a9c3d6', 'before'); s += bar(bx+170, wC1, '#2c6e9b', stage==='A'?'before':'after');
+    s += `<text x="${bx+47}" y="${by+42}" text-anchor="middle" font-size="15" font-weight="700" fill="#8e2c48">Wine</text>`;
+    s += `<text x="${bx+167}" y="${by+42}" text-anchor="middle" font-size="15" font-weight="700" fill="#2c6e9b">Cloth</text>`;
+    if (!m.gain) s += `<text x="500" y="425" text-anchor="middle" font-size="16" fill="#c0392b">Opportunity costs are equal: nothing to gain from specialising</text>`;
+    else if (stage==='T') s += `<text x="500" y="425" text-anchor="middle" font-size="16" fill="#2d6a4f">Both countries end up with more than they could make alone</text>`;
+    svg.innerHTML = s;
+  }
+  ['aF','bF','aS','bS'].forEach(k => $(k).addEventListener('input', e => { p[k] = +e.target.value; draw(); }));
+  $('sA').onclick = () => { stage='A'; draw(); }; $('sS').onclick = () => { stage='S'; draw(); }; $('sT').onclick = () => { stage='T'; draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="week02-lecture_files/libs/clipboard/clipboard.min.js"></script>
+<script src="week02-lecture_files/libs/quarto-html/tabby.min.js"></script>
+<script src="week02-lecture_files/libs/quarto-html/popper.min.js"></script>
+<script src="week02-lecture_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="week02-lecture_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="week02-lecture_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="week02-lecture_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.32">
+
+  <meta name="author" content="Dr Steve Nolan · 6015LBSBW · Liverpool Business School">
+  <title>Monetary policy</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="week02-lecture_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="week02-lecture_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="week02-lecture_files/libs/revealjs/dist/theme/quarto-2c1b5f745a11cfad616ebade4a4a7d24.css">
+  <link href="week02-lecture_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="week02-lecture_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="week02-lecture_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="week02-lecture_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../../styles-slides.css?v=20261203b">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-image="images/wk2_s01.jpeg" data-background-opacity="0.18" data-background-size="cover" class="quarto-title-block center">
+  <h1 class="title">Monetary policy</h1>
+  <p class="subtitle">Week 2: who sets the price of money, and who gains?</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Dr Steve Nolan · 6015LBSBW · Liverpool Business School 
+</div>
+</div>
+</div>
+
+  <p class="date">Monday 1 February 2027</p>
+</section>
+<section id="this-week-in-monetary-policy" class="slide level2">
+<h2>This week in monetary policy</h2>
+<div class="warn-box">
+<p><strong>Opening hook: to be added nearer the lecture.</strong> A current story, chosen in the week of 1 February 2027.</p>
+</div>
+<div class="small">
+<p>Placeholder. Candidates: the MPC decision and Monetary Policy Report due early February; the Treasury Committee’s report on “Monetary policy independence at 30”; the Fed under its new chair.</p>
+</div>
+<aside class="notes">
+<p>Pick a story you can return to at “Who gains, who loses?” at the end. Check the MPC calendar for the February 2027 decision date.</p>
+<p>TIMING: 2 min. Running total 2 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="today" class="slide level2">
+<h2>Today</h2>
+<div class="two-col">
+<div class="col">
+<ol type="1">
+<li>What is monetary policy for?</li>
+<li>How does it work? Short rates, long rates and expectations</li>
+<li>Why an independent central bank?</li>
+<li>Hitting 2% in practice</li>
+<li>Who gains and who loses?</li>
+</ol>
+</div>
+<div class="col">
+<div class="key-box">
+<p>Monetary policy is the main tool for <strong>stabilisation</strong>, one of the three jobs. But every rate decision also moves money between people.</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>TIMING: 0.5 min. Running total 2.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section>
+<section id="what-is-monetary-policy-for" class="title-slide slide level1 divider center">
+<h1>What is monetary policy for?</h1>
+<div class="kicker">
+<p>Part 1 of 5</p>
+</div>
+<p>From gold to a single number: 2% inflation</p>
+</section>
+<section id="what-is-monetary-policy" class="slide level2">
+<h2>What is monetary policy?</h2>
+<div class="two-col">
+<div class="col">
+<p><strong>Controlling the price and quantity of money</strong></p>
+<ul>
+<li><strong>Price:</strong> the short-term interest rate (Bank Rate in the UK)</li>
+<li><strong>Quantity:</strong> buying or selling government bonds (QE and QT)</li>
+</ul>
+<p><strong>Who?</strong> The <strong>central bank</strong>: a public institution with a mandate written into law, and the privilege of <strong>creating money</strong></p>
+<p><strong>What for?</strong> Over time the objectives have narrowed to essentially one: <strong>control inflation</strong></p>
+</div>
+<div class="col">
+<p><img class="thumb" style="height:260px" src="images/wk2_s05.png" alt="The headquarters of the European Central Bank, the US Federal Reserve and the People's Bank of China"></p>
+<div class="small">
+<p>Central banks: the European Central Bank, the US Federal Reserve, the People’s Bank of China and, in the UK, the Bank of England.</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Last year’s “What? Who? Objectives” sequence on one slide. The point to land: a central bank can create money without limit, so what it is told to aim for, and who tells it, matter enormously. That sets up the history on the next slide: each era answers “what anchors the value of money?” differently.</p>
+<p>TIMING: 1.5 min. Running total 4 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="from-gold-to-inflation-targeting" class="slide level2">
+<h2>From gold to inflation targeting</h2>
+<div class="eras">
+<div class="era" style="--era:#b8860b">
+<p><span class="yrs">to 1914; 1925–31</span></p>
+<h4 id="gold-standard">Gold standard</h4>
+<ul>
+<li>Notes convertible into gold at a fixed price</li>
+<li>Bank Rate set to defend gold reserves, not jobs or prices</li>
+</ul>
+<div class="anchor">
+<p>Anchor: <span class="a">gold</span></p>
+</div>
+<div class="ended">
+<p>Ended by war, then the Depression</p>
+</div>
+</div>
+<div class="era fragment" style="--era:#7a4b9a">
+<p><span class="yrs">1930s–1970s</span></p>
+<h4 id="subsumed-to-fiscal-policy">Subsumed to fiscal policy</h4>
+<ul>
+<li>Bank nationalised (1946); the Chancellor sets Bank Rate</li>
+<li>Cheap money to finance war debt and support full employment</li>
+<li>Fixed exchange rates (Bretton Woods) until 1971</li>
+</ul>
+<div class="anchor">
+<p>Anchor: <span class="a">the government</span></p>
+</div>
+<div class="ended">
+<p>Ended by the Great Inflation of the 1970s</p>
+</div>
+</div>
+<div class="era fragment" style="--era:#c0392b">
+<p><span class="yrs">1979–mid 1980s</span></p>
+<h4 id="monetarism">Monetarism</h4>
+<ul>
+<li>Volcker at the Fed (1979); Thatcher’s Medium-Term Financial Strategy (1980)</li>
+<li>Targets for the growth of the money supply</li>
+</ul>
+<div class="anchor">
+<p>Anchor: <span class="a">the money supply</span></p>
+</div>
+<div class="ended">
+<p>Money targets proved unreliable; then exchange-rate targets and the ERM exit (1992)</p>
+</div>
+</div>
+<div class="era fragment" style="--era:#156082">
+<p><span class="yrs">1990 onwards</span></p>
+<h4 id="inflation-targeting">Inflation targeting</h4>
+<ul>
+<li>New Zealand first (1990); UK from October 1992</li>
+<li>Bank of England independent from May 1997, with a target set by the Chancellor</li>
+</ul>
+<div class="anchor">
+<p>Anchor: <span class="a">a published inflation target</span></p>
+</div>
+<div class="ended">
+<p>Still with us, but under pressure (Part 3)</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Four clicks, one era each. The question running along the bottom of every card: what anchors the value of money? Gold; then the government (and its need for cheap borrowing); then a quantity of money; and finally a public promise about inflation, delegated to an independent central bank. This is the road to today’s arrangement, so the rest of the lecture asks how and why it works.</p>
+<p>Detail for questions. Gold: Britain left gold in 1914, returned in 1925 at the pre-war parity, left for good in September 1931. Fiscal era: Bank of England Act 1946; cheap money and full employment after the war; Bretton Woods ended in 1971; UK inflation peaked above 20% in 1975. Monetarism: Volcker raised US rates sharply from October 1979; the MTFS (March 1980 Budget) set targets for sterling M3; the link between money and prices broke down, and policy moved to shadowing the Deutschmark and then the ERM (October 1990 to Black Wednesday, 16 September 1992). Inflation targeting: New Zealand’s Reserve Bank Act 1989 and first target in 1990; the UK adopted a target in October 1992 after leaving the ERM; Gordon Brown announced independence on 6 May 1997; Bank of England Act 1998.</p>
+<p>The workshop does the full history with Bordo’s four eras (golden age, dark ages, long march back, renewed golden age).</p>
+<p>TIMING: 3 min. Running total 7 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="how-does-it-work" class="title-slide slide level1 divider center">
+<h1>How does it work?</h1>
+<div class="kicker">
+<p>Part 2 of 5</p>
+</div>
+<p>Short-term rates, long-term rates and expectations</p>
+</section>
+<section id="from-bank-rate-to-the-economy" class="slide level2">
+<h2>From Bank Rate to the economy</h2>
+<div class="two-col">
+<div class="col">
+<p>Bank Rate changes the cost of borrowing and the return on saving. It works through:</p>
+<ol type="1">
+<li><strong>Market interest rates:</strong> mortgages, loans, savings</li>
+<li><strong>Asset prices:</strong> shares, bonds, houses, so wealth</li>
+<li><strong>The exchange rate:</strong> higher rates attract money, the pound rises, imports get cheaper</li>
+<li><strong>Expectations:</strong> what firms and workers expect inflation to be</li>
+</ol>
+</div>
+<div class="col">
+<div class="key-box">
+<p><strong>Long and variable lags:</strong> a change in Bank Rate takes up to two years to have its full effect on inflation.</p>
+</div>
+<div class="warn-box">
+<p>The Treasury Committee asks whether the Bank has given enough weight to <strong>the value of the pound</strong>. Channel 3 is often forgotten.</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Expansionary policy: rates set low, and the Bank signals they will stay low. Restrictive: rates set high, and the Bank signals they will stay high. The second half of each (“signals”) is where we are heading in this part: expectations.</p>
+<p>The exchange-rate channel was a gap in last year’s materials and is one of the Treasury Committee’s questions. Higher UK rates relative to abroad tend to strengthen sterling, which lowers import prices and so inflation, but hurts exporters.</p>
+<p>TIMING: 1 min. Running total 8 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="setting-the-short-run-interest-rate" class="slide level2 compact">
+<h2>Setting the short-run interest rate</h2>
+<p>The central bank controls how much money is in the system through the interest rate it charges commercial banks.</p>
+<div class="two-col">
+<div class="col">
+<p><strong>Expansionary monetary policy</strong></p>
+<!-- adas-expansionary:start -->
+<svg viewbox="0 0 520 290" style="width:100%;height:auto;display:block" role="img" aria-label="AD-AS diagram: expansionary monetary policy shifts aggregate demand right, so output and the price level rise.">
+<g font-family="Inter, Arial, sans-serif"> <path d="M48,14 V262 H512" fill="none" stroke="#1a1a2e" stroke-width="1.8"></path> <text x="38" y="22" text-anchor="end" font-size="18" fill="#1a1a2e" font-style="italic">P</text> <text x="512" y="286" text-anchor="end" font-size="16" fill="#5b6475">Output, Y</text> <text x="38" y="40" text-anchor="end" font-size="12" fill="#5b6475"></text> <line x1="90.0" y1="246.0" x2="470.0" y2="30.0" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round"></line> <text x="474" y="34" font-size="18" font-weight="700" fill="#1a1a2e">AS</text> <line x1="72.0" y1="52.0" x2="380.0" y2="238.0" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"></line> <text x="384" y="232" font-size="18" font-weight="700" fill="#9aa3b2">AD₁</text> <path d="M48,157.2 H246.2 V262" fill="none" stroke="#9aa3b2" stroke-width="1.8" stroke-dasharray="5 5"></path> <circle cx="246.2" cy="157.2" r="7" fill="#9aa3b2"></circle> <text x="40" y="163.2" text-anchor="end" font-size="16" fill="#5b6475">P₁</text> <text x="246.2" y="284" text-anchor="middle" font-size="16" fill="#5b6475">Y₁</text> </g> <clippath id="plot-expansionary"><rect x="49" y="0" width="472" height="262"></rect></clippath><g class="fragment custom ad-shift" data-fragment-index="1" clip-path="url(#plot-expansionary)" style="--dx:85px;--col:#2d6a4f" font-family="Inter, Arial, sans-serif"><g class="mover"><line x1="72.0" y1="52.0" x2="380.0" y2="238.0" stroke="#9aa3b2" stroke-width="5" stroke-linecap="round" class="adline"></line><text class="lab1" x="384" y="232" font-size="18" font-weight="700" fill="#9aa3b2">AD₁</text><text class="lab2" x="384" y="232" font-size="18" font-weight="700" fill="#2d6a4f">AD₂</text></g></g> <g class="fragment" data-fragment-index="1" font-family="Inter, Arial, sans-serif"><path class="draw" pathlength="1" d="M125.1,78 H186.1" stroke="#2d6a4f" stroke-width="2.5" fill="none" marker-end="url(#arr-expansionary)"></path></g> <g class="fragment" data-fragment-index="2" font-family="Inter, Arial, sans-serif"><path d="M48,132.3 H290.0 V262" fill="none" stroke="#2d6a4f" stroke-width="1.8" stroke-dasharray="5 5"></path><circle cx="290.0" cy="132.3" r="8" fill="#2d6a4f"></circle><text x="40" y="138.3" text-anchor="end" font-size="16" font-weight="700" fill="#2d6a4f">P₂</text><text x="290.0" y="284" text-anchor="middle" font-size="16" font-weight="700" fill="#2d6a4f">Y₂</text></g> <defs><marker id="arr-expansionary" markerunits="userSpaceOnUse" markerwidth="12" markerheight="12" refx="10" refy="6" orient="auto"><path d="M0,1 L11,6 L0,11 z" fill="#2d6a4f"></path></marker></defs>
+</svg>
+<!-- adas-expansionary:end -->
+<div class="fragment" data-fragment-index="1">
+<ul>
+<li>Rates set <strong>low</strong>, signalled to stay low</li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="2">
+<ul>
+<li>AD shifts right: <strong>output and prices rise</strong></li>
+</ul>
+</div>
+</div>
+<div class="col">
+<p><strong>Restrictive monetary policy</strong></p>
+<!-- adas-restrictive:start -->
+<svg viewbox="0 0 520 290" style="width:100%;height:auto;display:block" role="img" aria-label="AD-AS diagram: restrictive monetary policy shifts aggregate demand left, so output and the price level fall.">
+<g font-family="Inter, Arial, sans-serif"> <path d="M48,14 V262 H512" fill="none" stroke="#1a1a2e" stroke-width="1.8"></path> <text x="38" y="22" text-anchor="end" font-size="18" fill="#1a1a2e" font-style="italic">P</text> <text x="512" y="286" text-anchor="end" font-size="16" fill="#5b6475">Output, Y</text> <text x="38" y="40" text-anchor="end" font-size="12" fill="#5b6475"></text> <line x1="90.0" y1="246.0" x2="470.0" y2="30.0" stroke="#1a1a2e" stroke-width="4" stroke-linecap="round"></line> <text x="474" y="34" font-size="18" font-weight="700" fill="#1a1a2e">AS</text> <line x1="72.0" y1="52.0" x2="380.0" y2="238.0" stroke="#9aa3b2" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 7"></line> <text x="384" y="232" font-size="18" font-weight="700" fill="#9aa3b2">AD₁</text> <path d="M48,157.2 H246.2 V262" fill="none" stroke="#9aa3b2" stroke-width="1.8" stroke-dasharray="5 5"></path> <circle cx="246.2" cy="157.2" r="7" fill="#9aa3b2"></circle> <text x="40" y="163.2" text-anchor="end" font-size="16" fill="#5b6475">P₁</text> <text x="246.2" y="284" text-anchor="middle" font-size="16" fill="#5b6475">Y₁</text> </g> <clippath id="plot-restrictive"><rect x="49" y="0" width="472" height="262"></rect></clippath><g class="fragment custom ad-shift" data-fragment-index="3" clip-path="url(#plot-restrictive)" style="--dx:-85px;--col:#c0392b" font-family="Inter, Arial, sans-serif"><g class="mover"><line x1="72.0" y1="52.0" x2="380.0" y2="238.0" stroke="#9aa3b2" stroke-width="5" stroke-linecap="round" class="adline"></line><text class="lab1" x="384" y="232" font-size="18" font-weight="700" fill="#9aa3b2">AD₁</text><text class="lab2" x="384" y="232" font-size="18" font-weight="700" fill="#c0392b">AD₂</text></g></g> <g class="fragment" data-fragment-index="3" font-family="Inter, Arial, sans-serif"><path class="draw" pathlength="1" d="M105.1,78 H44.1" stroke="#c0392b" stroke-width="2.5" fill="none" marker-end="url(#arr-restrictive)"></path></g> <g class="fragment" data-fragment-index="4" font-family="Inter, Arial, sans-serif"><path d="M48,182.1 H202.4 V262" fill="none" stroke="#c0392b" stroke-width="1.8" stroke-dasharray="5 5"></path><circle cx="202.4" cy="182.1" r="8" fill="#c0392b"></circle><text x="40" y="188.1" text-anchor="end" font-size="16" font-weight="700" fill="#c0392b">P₂</text><text x="202.4" y="284" text-anchor="middle" font-size="16" font-weight="700" fill="#c0392b">Y₂</text></g> <defs><marker id="arr-restrictive" markerunits="userSpaceOnUse" markerwidth="12" markerheight="12" refx="10" refy="6" orient="auto"><path d="M0,1 L11,6 L0,11 z" fill="#c0392b"></path></marker></defs>
+</svg>
+<!-- adas-restrictive:end -->
+<div class="fragment" data-fragment-index="3">
+<ul>
+<li>Rates set <strong>high</strong>, signalled to stay high</li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="4">
+<ul>
+<li>AD shifts left: <strong>output and prices fall</strong></li>
+</ul>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Last year’s “Short-run interest rate” slide, drawn in AD–AS. Four clicks. Expansionary: (1) rates cut and signalled to stay low, so aggregate demand shifts right; (2) the new equilibrium: higher output and a higher price level. Restrictive: (3) rates raised and signalled to stay high, so AD shifts left; (4) lower output and lower prices. That is how the Bank uses rates to steer inflation, and why it is a trade-off: bringing prices down also costs output in the short run. Point to the second half of each first bullet: what the Bank says about future rates shifts AD too, which is where Part 2 is heading (the yield curve and forward guidance). With a supply shock (an energy price rise shifting AS left), raising rates brings inflation down at the cost of output. Bank Rate is the rate the Bank of England pays on the reserves commercial banks hold with it, which feeds through to what banks charge each other and their customers.</p>
+<p>TIMING: 1.5 min. Running total 9.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="bank-rate-since-1694" class="slide level2">
+<h2>Bank Rate since 1694</h2>
+<!-- bankrate-1694:start -->
+<svg viewbox="0 0 1120 460" style="width:100%;height:auto;display:block" role="img" aria-label="Bank Rate at the end of each year since 1694: 5% for a century from 1719, 2% from 1932 to 1951, a peak of 17% in 1979, and 0.1% in 2020.">
+<g font-family="Inter, Arial, sans-serif"> <line x1="56" x2="920" y1="418.0" y2="418.0" stroke="#9aa3b2" stroke-width="2"></line> <text x="46" y="424.0" text-anchor="end" font-size="18" fill="#5b6475">0%</text> <line x1="56" x2="920" y1="352.0" y2="352.0" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="46" y="358.0" text-anchor="end" font-size="18" fill="#5b6475">3%</text> <line x1="56" x2="920" y1="286.0" y2="286.0" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="46" y="292.0" text-anchor="end" font-size="18" fill="#5b6475">6%</text> <line x1="56" x2="920" y1="220.0" y2="220.0" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="46" y="226.0" text-anchor="end" font-size="18" fill="#5b6475">9%</text> <line x1="56" x2="920" y1="154.0" y2="154.0" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="46" y="160.0" text-anchor="end" font-size="18" fill="#5b6475">12%</text> <line x1="56" x2="920" y1="88.0" y2="88.0" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="46" y="94.0" text-anchor="end" font-size="18" fill="#5b6475">15%</text> <line x1="56" x2="920" y1="22.0" y2="22.0" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="46" y="28.0" text-anchor="end" font-size="18" fill="#5b6475">18%</text> <text x="71.6" y="446" text-anchor="middle" font-size="18" fill="#5b6475">1700</text> <text x="201.3" y="446" text-anchor="middle" font-size="18" fill="#5b6475">1750</text> <text x="331.0" y="446" text-anchor="middle" font-size="18" fill="#5b6475">1800</text> <text x="460.8" y="446" text-anchor="middle" font-size="18" fill="#5b6475">1850</text> <text x="590.5" y="446" text-anchor="middle" font-size="18" fill="#5b6475">1900</text> <text x="720.2" y="446" text-anchor="middle" font-size="18" fill="#5b6475">1950</text> <text x="849.9" y="446" text-anchor="middle" font-size="18" fill="#5b6475">2000</text> <path class="draw draw-now" pathlength="1" d="M56.0,286.0 H58.6 V352.0 H61.2 V352.0 H63.8 V352.0 H66.4 V352.0 H69.0 V319.0 H71.6 V319.0 H74.2 V319.0 H76.8 V319.0 H79.4 V319.0 H81.9 V319.0 H84.5 V319.0 H87.1 V319.0 H89.7 V319.0 H92.3 V319.0 H94.9 V319.0 H97.5 V319.0 H100.1 V319.0 H102.7 V319.0 H105.3 V319.0 H107.9 V319.0 H110.5 V319.0 H113.1 V330.0 H115.7 V330.0 H118.3 V330.0 H120.9 V308.0 H123.5 V308.0 H126.1 V308.0 H128.6 V308.0 H131.2 V308.0 H133.8 V308.0 H136.4 V308.0 H139.0 V308.0 H141.6 V308.0 H144.2 V308.0 H146.8 V308.0 H149.4 V308.0 H152.0 V308.0 H154.6 V308.0 H157.2 V308.0 H159.8 V308.0 H162.4 V308.0 H165.0 V308.0 H167.6 V308.0 H170.2 V308.0 H172.8 V308.0 H175.4 V308.0 H177.9 V308.0 H180.5 V308.0 H183.1 V308.0 H185.7 V308.0 H188.3 V308.0 H190.9 V308.0 H193.5 V308.0 H196.1 V308.0 H198.7 V308.0 H201.3 V308.0 H203.9 V308.0 H206.5 V308.0 H209.1 V308.0 H211.7 V308.0 H214.3 V308.0 H216.9 V308.0 H219.5 V308.0 H222.1 V308.0 H224.6 V308.0 H227.2 V308.0 H229.8 V308.0 H232.4 V308.0 H235.0 V308.0 H237.6 V308.0 H240.2 V308.0 H242.8 V308.0 H245.4 V308.0 H248.0 V308.0 H250.6 V308.0 H253.2 V308.0 H255.8 V308.0 H258.4 V308.0 H261.0 V308.0 H263.6 V308.0 H266.2 V308.0 H268.8 V308.0 H271.4 V308.0 H273.9 V308.0 H276.5 V308.0 H279.1 V308.0 H281.7 V308.0 H284.3 V308.0 H286.9 V308.0 H289.5 V308.0 H292.1 V308.0 H294.7 V308.0 H297.3 V308.0 H299.9 V308.0 H302.5 V308.0 H305.1 V308.0 H307.7 V308.0 H310.3 V308.0 H312.9 V308.0 H315.5 V308.0 H318.1 V308.0 H320.6 V308.0 H323.2 V308.0 H325.8 V308.0 H328.4 V308.0 H331.0 V308.0 H333.6 V308.0 H336.2 V308.0 H338.8 V308.0 H341.4 V308.0 H344.0 V308.0 H346.6 V308.0 H349.2 V308.0 H351.8 V308.0 H354.4 V308.0 H357.0 V308.0 H359.6 V308.0 H362.2 V308.0 H364.8 V308.0 H367.4 V308.0 H369.9 V308.0 H372.5 V308.0 H375.1 V308.0 H377.7 V308.0 H380.3 V308.0 H382.9 V308.0 H385.5 V308.0 H388.1 V330.0 H390.7 V330.0 H393.3 V330.0 H395.9 V308.0 H398.5 V308.0 H401.1 V330.0 H403.7 V330.0 H406.3 V330.0 H408.9 V330.0 H411.5 V330.0 H414.1 V330.0 H416.6 V330.0 H419.2 V330.0 H421.8 V330.0 H424.4 V308.0 H427.0 V308.0 H429.6 V330.0 H432.2 V286.0 H434.8 V308.0 H437.4 V308.0 H440.0 V330.0 H442.6 V330.0 H445.2 V363.0 H447.8 V341.0 H450.4 V352.0 H453.0 V308.0 H455.6 V352.0 H458.2 V363.0 H460.8 V352.0 H463.4 V352.0 H465.9 V374.0 H468.5 V308.0 H471.1 V308.0 H473.7 V264.0 H476.3 V286.0 H478.9 V242.0 H481.5 V363.0 H484.1 V363.0 H486.7 V286.0 H489.3 V352.0 H491.9 V352.0 H494.5 V264.0 H497.1 V286.0 H499.7 V264.0 H502.3 V341.0 H504.9 V374.0 H507.5 V352.0 H510.1 V352.0 H512.6 V363.0 H515.2 V352.0 H517.8 V308.0 H520.4 V319.0 H523.0 V286.0 H525.6 V330.0 H528.2 V374.0 H530.8 V330.0 H533.4 V308.0 H536.0 V352.0 H538.6 V352.0 H541.2 V308.0 H543.8 V308.0 H546.4 V352.0 H549.0 V308.0 H551.6 V330.0 H554.2 V308.0 H556.8 V330.0 H559.4 V308.0 H561.9 V286.0 H564.5 V308.0 H567.1 V341.0 H569.7 V352.0 H572.3 V352.0 H574.9 V374.0 H577.5 V374.0 H580.1 V330.0 H582.7 V352.0 H585.3 V330.0 H587.9 V286.0 H590.5 V330.0 H593.1 V330.0 H595.7 V330.0 H598.3 V330.0 H600.9 V352.0 H603.5 V330.0 H606.1 V286.0 H608.6 V264.0 H611.2 V363.0 H613.8 V319.0 H616.4 V319.0 H619.0 V330.0 H621.6 V308.0 H624.2 V308.0 H626.8 V308.0 H629.4 V308.0 H632.0 V286.0 H634.6 V308.0 H637.2 V308.0 H639.8 V286.0 H642.4 V264.0 H645.0 V308.0 H647.6 V352.0 H650.2 V330.0 H652.8 V330.0 H655.4 V308.0 H657.9 V308.0 H660.5 V319.0 H663.1 V319.0 H665.7 V308.0 H668.3 V352.0 H670.9 V286.0 H673.5 V374.0 H676.1 V374.0 H678.7 V374.0 H681.3 V374.0 H683.9 V374.0 H686.5 V374.0 H689.1 V374.0 H691.7 V374.0 H694.3 V374.0 H696.9 V374.0 H699.5 V374.0 H702.1 V374.0 H704.6 V374.0 H707.2 V374.0 H709.8 V374.0 H712.4 V374.0 H715.0 V374.0 H717.6 V374.0 H720.2 V374.0 H722.8 V363.0 H725.4 V330.0 H728.0 V341.0 H730.6 V352.0 H733.2 V319.0 H735.8 V297.0 H738.4 V264.0 H741.0 V330.0 H743.6 V330.0 H746.2 V308.0 H748.8 V286.0 H751.4 V319.0 H753.9 V330.0 H756.5 V264.0 H759.1 V286.0 H761.7 V264.0 H764.3 V242.0 H766.9 V264.0 H769.5 V242.0 H772.1 V264.0 H774.7 V308.0 H777.3 V220.0 H779.9 V132.0 H782.5 V165.0 H785.1 V170.5 H787.7 V104.5 H790.3 V264.0 H792.9 V143.0 H795.5 V44.0 H798.1 V110.0 H800.6 V101.6 H803.2 V198.0 H805.8 V218.7 H808.4 V209.0 H811.0 V167.6 H813.6 V178.6 H816.2 V233.6 H818.8 V134.6 H821.4 V90.6 H824.0 V112.6 H826.6 V189.6 H829.2 V266.6 H831.8 V299.6 H834.4 V283.1 H837.0 V277.6 H839.6 V287.3 H842.2 V258.5 H844.8 V280.5 H847.4 V297.0 H849.9 V286.0 H852.5 V330.0 H855.1 V330.0 H857.7 V335.5 H860.3 V313.5 H862.9 V319.0 H865.5 V308.0 H868.1 V297.0 H870.7 V374.0 H873.3 V407.0 H875.9 V407.0 H878.5 V407.0 H881.1 V407.0 H883.7 V407.0 H886.3 V407.0 H888.9 V407.0 H891.5 V412.5 H894.1 V407.0 H896.6 V401.5 H899.2 V401.5 H901.8 V415.8 H904.4 V412.5 H907.0 V341.0 H909.6 V302.5 H912.2 V313.5 H914.8 V335.5 H917.4 V330.0 H920.0" fill="none" stroke="#2c6e9b" stroke-width="2.6" stroke-linejoin="round"></path> <g class="fade-late" style="animation-delay:1.9s"><text x="60" y="229" text-anchor="start" font-size="19" font-weight="700" fill="#1a1a2e">Founded 1694: 6%</text></g> <g class="fade-late" style="animation-delay:2.2s"><text x="253" y="255" text-anchor="middle" font-size="19" font-weight="700" fill="#1a1a2e">5% for a century</text><text x="253" y="277" text-anchor="middle" font-size="17" fill="#1a1a2e">1719 to 1821</text></g> <g class="fade-late" style="animation-delay:2.5s"><line x1="696.9" x2="696.9" y1="193.6" y2="365.2" stroke="#1a1a2e" stroke-width="1.2"></line></g> <g class="fade-late" style="animation-delay:2.5s"><text x="697" y="167" text-anchor="middle" font-size="19" font-weight="700" fill="#1a1a2e">2% for 19 years</text><text x="697" y="189" text-anchor="middle" font-size="17" fill="#1a1a2e">1932 to 1951</text></g> <g class="fade-late" style="animation-delay:2.8s"><text x="783" y="52" text-anchor="end" font-size="19" font-weight="700" fill="#c0392b">17% in 1979</text></g> <g class="fade-late" style="animation-delay:3.1s"><text x="934" y="414" font-size="19" font-weight="700" fill="#c0392b">0.1% in 2020</text><text x="934" y="436" font-size="17" fill="#c0392b">the lowest ever</text></g> <g class="fade-late" style="animation-delay:3.4s"><text x="934" y="336" font-size="19" font-weight="700" fill="#2c6e9b">4% now</text><text x="934" y="358" font-size="17" fill="#2c6e9b">November 2026</text></g> </g>
+</svg>
+<!-- bankrate-1694:end -->
+<div class="source">
+<p>Bank Rate at the end of each year. 1694–2016: Bank of England, <em>A millennium of macroeconomic data</em> (via FRED, BOERUKA); 2017–2026: Bank of England.</p>
+</div>
+<aside class="notes">
+<p>The line draws itself, then the labels appear. Three centuries of the price of money. 1694: the Bank is founded to lend to the government (at 6%). 5% for a century (1719 to 1821): the usury laws capped interest rates for most of this period, so Bank Rate barely moved and the Bank rationed credit instead. The 19th century: Bank Rate moves often, to defend the Bank’s gold reserves under the gold standard (callback to the eras slide). 2% from 1932 to 1951: “cheap money”, rates held down to support recovery and then to fund the war (the “subsumed to fiscal policy” era). The 1970s and 1980s: double-digit rates to fight inflation, peaking at 17% in November 1979. Then the inflation-targeting era, and the lowest Bank Rate in the Bank’s history, 0.1% in March 2020. Today: 4% (raised 5 November 2026). Ask: where does today’s rate sit in 330 years?</p>
+<p>TIMING: 1.5 min. Running total 11 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-yield-curve" class="slide level2">
+<h2>The yield curve</h2>
+<!-- yield-curves:start -->
+<svg class="yc" viewbox="0 0 1120 470" style="width:100%;height:auto;display:block" role="img" aria-label="US Treasury yield curves: 2 December 2026 slopes upward from 4.29% at one month to 5.42% at 30 years; 30 November 2006 was inverted, from 5.22% at one month down to 4.45% at five years.">
+<g font-family="Inter, Arial, sans-serif"> <line x1="78" x2="870" y1="406.0" y2="406.0" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="66" y="412.0" text-anchor="end" font-size="19" fill="#5b6475">4.0%</text> <line x1="78" x2="870" y1="309.0" y2="309.0" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="66" y="315.0" text-anchor="end" font-size="19" fill="#5b6475">4.4%</text> <line x1="78" x2="870" y1="212.0" y2="212.0" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="66" y="218.0" text-anchor="end" font-size="19" fill="#5b6475">4.8%</text> <line x1="78" x2="870" y1="115.0" y2="115.0" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="66" y="121.0" text-anchor="end" font-size="19" fill="#5b6475">5.2%</text> <line x1="78" x2="870" y1="18.0" y2="18.0" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="66" y="24.0" text-anchor="end" font-size="19" fill="#5b6475">5.6%</text> <text x="78.0" y="436" text-anchor="middle" font-size="19" fill="#5b6475">1m</text> <text x="157.2" y="436" text-anchor="middle" font-size="19" fill="#5b6475">3m</text> <text x="236.4" y="436" text-anchor="middle" font-size="19" fill="#5b6475">6m</text> <text x="315.6" y="436" text-anchor="middle" font-size="19" fill="#5b6475">1y</text> <text x="394.8" y="436" text-anchor="middle" font-size="19" fill="#5b6475">2y</text> <text x="474.0" y="436" text-anchor="middle" font-size="19" fill="#5b6475">3y</text> <text x="553.2" y="436" text-anchor="middle" font-size="19" fill="#5b6475">5y</text> <text x="632.4" y="436" text-anchor="middle" font-size="19" fill="#5b6475">7y</text> <text x="711.6" y="436" text-anchor="middle" font-size="19" fill="#5b6475">10y</text> <text x="790.8" y="436" text-anchor="middle" font-size="19" fill="#5b6475">20y</text> <text x="870.0" y="436" text-anchor="middle" font-size="19" fill="#5b6475">30y</text> <text x="474" y="466" text-anchor="middle" font-size="18" fill="#5b6475">Time until the bond is repaid →</text> <path class="fade-late" d="M78.0,335.7 L157.2,326.0 L236.4,279.9 L315.6,231.4 L394.8,197.4 L474.0,192.6 L553.2,185.3 L632.4,168.3 L711.6,146.5 L790.8,51.9 L870.0,61.6 L870.0,406.0 L78.0,406.0 Z" fill="#2c6e9b" fill-opacity="0.08"></path> <path class="draw draw-now" pathlength="1" d="M78.0,335.7 L157.2,326.0 L236.4,279.9 L315.6,231.4 L394.8,197.4 L474.0,192.6 L553.2,185.3 L632.4,168.3 L711.6,146.5 L790.8,51.9 L870.0,61.6" fill="none" stroke="#2c6e9b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path> <g class="fade-late"><circle cx="78.0" cy="335.7" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle><circle cx="157.2" cy="326.0" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle><circle cx="236.4" cy="279.9" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle><circle cx="315.6" cy="231.4" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle><circle cx="394.8" cy="197.4" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle><circle cx="474.0" cy="192.6" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle><circle cx="553.2" cy="185.3" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle><circle cx="632.4" cy="168.3" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle><circle cx="711.6" cy="146.5" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle><circle cx="790.8" cy="51.9" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle><circle cx="870.0" cy="61.6" r="5.5" fill="#fff" stroke="#2c6e9b" stroke-width="3"></circle></g> <g class="fade-late"><text x="892" y="58" font-size="22" font-weight="700" fill="#2c6e9b">2 December 2026</text><text x="892" y="84" font-size="19" fill="#2c6e9b">upward-sloping</text></g> <g class="fade-late"><text x="316" y="357" font-size="19" fill="#1a1a2e">Normal shape: lenders want <tspan font-weight="700">more</tspan> to tie money up for longer</text></g> <g class="fragment" data-fragment-index="1"> <path class="draw" pathlength="1" d="M78.0,110.1 L157.2,156.2 L236.4,139.3 L315.6,178.0 L394.8,255.6 L474.0,279.9 L553.2,296.9 L632.4,296.9 L711.6,294.4 L790.8,245.9 L870.0,270.2" fill="none" stroke="#c0392b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></path> <g class="dots-late"><circle cx="78.0" cy="110.1" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle><circle cx="157.2" cy="156.2" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle><circle cx="236.4" cy="139.3" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle><circle cx="315.6" cy="178.0" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle><circle cx="394.8" cy="255.6" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle><circle cx="474.0" cy="279.9" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle><circle cx="553.2" cy="296.9" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle><circle cx="632.4" cy="296.9" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle><circle cx="711.6" cy="294.4" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle><circle cx="790.8" cy="245.9" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle><circle cx="870.0" cy="270.2" r="5.5" fill="#fff" stroke="#c0392b" stroke-width="3"></circle></g> <g class="dots-late"><text x="892" y="272" font-size="22" font-weight="700" fill="#c0392b">30 November 2006</text><text x="892" y="298" font-size="19" fill="#c0392b">inverted</text><text x="106" y="59" font-size="19" fill="#c0392b"><tspan font-weight="700">Inverted:</tspan> short rates above long rates.</text><text x="106" y="85" font-size="19" fill="#c0392b">Markets expected the Fed to cut. Recession followed.</text></g> </g></g>
+</svg>
+<!-- yield-curves:end -->
+<div class="source">
+<p>US Treasury par yield curve rates, % a year. 2 December 2026: US Treasury; 30 November 2006: FRED (DGS series).</p>
+</div>
+<aside class="notes">
+<p>The Bank (or the Fed) sets the shortest rate. Mortgages, business loans and government borrowing depend on longer rates, set in the bond market. The yield curve plots the yield on government bonds against how long until they are repaid.</p>
+<p>On entry: today’s curve draws itself. Normally upward-sloping: lenders want a premium (liquidity and term premiums) to tie money up for longer. Click: 30 November 2006. Inverted: one-month bills yielded more than ten-year bonds. Investors expected the Fed to cut rates sharply, and the US went into recession in December 2007. Question for the room: why would anyone accept 4.5% for ten years when they could get 5.2% for one month? Answer: because they expected short rates to fall, so locking in 4.5% looked good. That is expectations at work, which is the next slide.</p>
+<p>Update TODAY in <code>scripts/make_yield_curves.py</code> before the lecture and rerun it.</p>
+<p>TIMING: 2 min. Running total 13 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="long-rates-are-about-expectations" class="slide level2">
+<h2>Long rates are about expectations</h2>
+<p>Lending for <span class="math inline">\(N\)</span> years should pay about the same as lending for one year, then again, and again, plus a premium for risk:</p>
+<p><span class="math display">\[(1+i^N_t)^N = (1+i_t)(1+E_t\, i_{t+1})\cdots(1+E_t\, i_{t+N-1})\,(1+\rho^N_t)^N\]</span></p>
+<div class="two-col">
+<div class="col">
+<div class="small">
+<ul>
+<li><span class="math inline">\(i^N_t\)</span>: the <span class="math inline">\(N\)</span>-year rate today</li>
+<li><span class="math inline">\(i_t\)</span>: today’s one-year rate (close to what the central bank sets)</li>
+<li><span class="math inline">\(E_t\, i_{t+1}\)</span>: what markets <strong>expect</strong> the one-year rate to be next year</li>
+<li><span class="math inline">\(\rho^N_t\)</span>: the risk (term) premium</li>
+</ul>
+</div>
+</div>
+<div class="col">
+<div class="key-box">
+<p>Roughly: the long rate is the <strong>average of expected future short rates</strong>, plus a premium.</p>
+<p>So even with Bank Rate held still, a central bank that can move <strong>expectations</strong> can move long rates.</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>The key term for a central banker is E_t i_{t+1}: the expectation, today, of next year’s one-year rate. Part of the job is managing that expectation. Approximation for students who prefer it: i^N ≈ (i_t + E_t i_{t+1} + … + E_t i_{t+N−1})/N + ρ. Link back to 2006: a long rate below the short rate means markets expected the short rate to fall.</p>
+<p>TIMING: 1.5 min. Running total 14.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="fg-anim" class="slide level2">
+<h2>Forward guidance: moving long rates with words</h2>
+<div class="fg-grid">
+<div>
+<svg id="fg-svg" viewbox="0 0 720 420" role="img" aria-label="Bars show today's one-year rate and the expected one-year rates for years 2 to 5. A dashed line shows the five-year bond yield, which moves as expectations change.">
+<g font-family="Inter, Arial, sans-serif"> <line x1="50" y1="350" x2="580" y2="350" stroke="#1a1a2e" stroke-width="1.5"></line> <g id="fg-bars"></g> <line id="fg-long" x1="50" x2="580" y1="0" y2="0" stroke="#c0392b" stroke-width="3.5" stroke-dasharray="10 7"></line> <text id="fg-long-lab" x="592" y="0" font-size="20" font-weight="700" fill="#c0392b"><tspan x="592" dy="0">Five-year</tspan><tspan id="fg-long-val" x="592" dy="24"></tspan></text> </g>
+</svg>
+<div id="fg-readout" class="fg-readout">
+
+</div>
+<div class="source">
+<p>Illustrative numbers. Five-year rate ≈ average of the five one-year rates + premium ρ.</p>
+</div>
+</div>
+<div class="fg-steps">
+<p><strong>Start.</strong> Bank Rate is 4%. Markets expect it to rise every year, so the five-year rate is well above 4%.</p>
+<div class="fragment fg-step">
+<p><strong>Guidance.</strong> The Bank says: “we expect to keep Bank Rate at 4% for the next two years.” Bank Rate has <strong>not moved</strong>. Expected rates fall, so the five-year rate falls.</p>
+</div>
+<div class="fragment fg-step">
+<p><strong>No guidance.</strong> Markets must read the data for themselves. Guesses about future rates spread out, so investors may want a <strong>bigger premium ρ</strong>.</p>
+</div>
+<div class="fragment key-box">
+<p>Words are a second lever, but only if they are <strong>believed</strong>.</p>
+</div>
+</div>
+</div>
+<script>
+window.addEventListener('load', function () {
+  var STATES = [
+    { b: [4.0, 4.5, 5.0, 5.5, 6.0], rho: 0.25, unc: false },
+    { b: [4.0, 4.0, 4.0, 4.5, 5.0], rho: 0.25, unc: false },
+    { b: [4.0, 4.0, 4.0, 4.5, 5.0], rho: 0.75, unc: true }
+  ];
+  var LABELS = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'];
+  var SUBS = ['Bank Rate', 'expected', 'expected', 'expected', 'expected'];
+  var SPREAD = [0, 0.35, 0.6, 0.85, 1.1];
+  var svg = document.getElementById('fg-svg');
+  if (!svg || typeof Reveal === 'undefined') return;
+  var NS = 'http://www.w3.org/2000/svg';
+  var y = function (v) { return 350 - v / 7 * 320; };
+  var g = document.getElementById('fg-bars');
+  var bars = [], vals = [], whisk = [];
+  for (var i = 0; i < 5; i++) {
+    var x = 70 + i * 104;
+    var r = document.createElementNS(NS, 'rect');
+    r.setAttribute('x', x); r.setAttribute('width', 72); r.setAttribute('rx', 4);
+    r.setAttribute('fill', i === 0 ? '#156082' : '#8fb3cf');
+    g.appendChild(r); bars.push(r);
+    var w = document.createElementNS(NS, 'path');
+    w.setAttribute('class', 'whisk'); w.setAttribute('stroke', '#1a1a2e'); w.setAttribute('stroke-width', '2.5'); w.setAttribute('fill', 'none');
+    g.appendChild(w); whisk.push(w);
+    var t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', x + 36); t.setAttribute('text-anchor', 'middle'); t.setAttribute('font-size', '20'); t.setAttribute('font-weight', '700'); t.setAttribute('fill', '#fff');
+    g.parentNode.appendChild(t); vals.push(t);
+    [[LABELS[i], 376, '#1a1a2e', 19], [SUBS[i], 400, '#5b6475', 16]].forEach(function (a) {
+      var l = document.createElementNS(NS, 'text');
+      l.setAttribute('x', x + 36); l.setAttribute('y', a[1]); l.setAttribute('text-anchor', 'middle');
+      l.setAttribute('font-size', a[3]); l.setAttribute('fill', a[2]); l.textContent = a[0];
+      g.appendChild(l);
+    });
+  }
+  var cur = { b: STATES[0].b.slice(), rho: STATES[0].rho };
+  var anim = null;
+  function draw(s, unc) {
+    var avg = 0;
+    for (var i = 0; i < 5; i++) {
+      var v = s.b[i]; avg += v / 5;
+      bars[i].setAttribute('y', y(v)); bars[i].setAttribute('height', 350 - y(v));
+      vals[i].setAttribute('y', 336);
+      vals[i].textContent = v.toFixed(1) + '%';
+      var x = 70 + i * 104 + 36, hi = y(v + SPREAD[i]), lo = y(Math.max(0, v - SPREAD[i]));
+      whisk[i].setAttribute('d', i === 0 ? '' : 'M' + (x - 12) + ',' + hi + ' H' + (x + 12) + ' M' + x + ',' + hi + ' V' + lo + ' M' + (x - 12) + ',' + lo + ' H' + (x + 12));
+    }
+    var L = avg + s.rho;
+    var ln = document.getElementById('fg-long');
+    ln.setAttribute('y1', y(L)); ln.setAttribute('y2', y(L));
+    var lab = document.getElementById('fg-long-lab');
+    lab.setAttribute('y', y(L) - 4); lab.firstChild.setAttribute('y', y(L) - 4); document.getElementById('fg-long-val').textContent = 'rate ' + L.toFixed(2) + '%';
+    document.getElementById('fg-readout').innerHTML =
+      avg.toFixed(2) + '% average + ' + s.rho.toFixed(2) + '% premium ρ = <b>' + L.toFixed(2) + '%</b>';
+  }
+  function go(n) {
+    var target = STATES[Math.min(n, STATES.length - 1)];
+    svg.classList.toggle('uncertain', target.unc);
+    var from = { b: cur.b.slice(), rho: cur.rho }, t0 = performance.now(), D = 1100;
+    if (anim) cancelAnimationFrame(anim);
+    (function tick(now) {
+      var p = Math.min(1, (now - t0) / D), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      cur = { b: from.b.map(function (v, i) { return v + (target.b[i] - v) * e; }), rho: from.rho + (target.rho - from.rho) * e };
+      draw(cur, target.unc);
+      if (p < 1) anim = requestAnimationFrame(tick);
+    })(t0);
+  }
+  function sync() {
+    var sec = document.getElementById('fg-anim');
+    if (!sec) return;
+    go(sec.querySelectorAll('.fg-step.visible').length);
+  }
+  draw(cur, false);
+  Reveal.on('fragmentshown', sync);
+  Reveal.on('fragmenthidden', sync);
+  Reveal.on('slidechanged', sync);
+});
+</script>
+<aside class="notes">
+<p>Three clicks. Start: Bank Rate 4%, markets expect 4.5, 5, 5.5, 6: the five-year rate is about 5.25%. Click 1: guidance that rates will stay at 4% for two more years. The first bar does not move; years 2 to 5 fall and the five-year rate drops to about 4.55%. That is forward guidance: the Bank moves long rates, and so mortgages and business borrowing, with words alone. Real example: August 2013, Mark Carney said Bank Rate (then 0.5%) would not rise at least until unemployment fell below 7%. Click 2: no guidance. The bars stay where they are but the guesses spread out (the whiskers), and investors may ask for a bigger premium. That is the case against Warsh’s approach. Click 3: the lever only works if the promise is believed, which is Part 3.</p>
+<p>TIMING: 2.5 min. Running total 17 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kevin-warsh-just-dont-call-it-forward-guidance" class="slide level2 compact">
+<h2>Kevin Warsh: “just don’t call it forward guidance”</h2>
+<div class="two-col">
+<div class="col">
+<ul>
+<li>Fed chair since May 2026, and a long-time critic of forward guidance</li>
+<li><strong>June 2026:</strong> his first Fed statement was 131 words, one of the shortest on record</li>
+<li><strong>Jackson Hole, 28 August 2026:</strong> forward guidance “has overstayed its welcome”</li>
+<li>Promising future rates, he argues, “inhibit[s] our own freedom to make the right calls”</li>
+<li>A <strong>“hall of mirrors”</strong>: markets watch the Fed, the Fed watches markets, and both miss what is really happening</li>
+</ul>
+</div>
+<div class="col">
+<div class="key-box">
+<p><strong>The trade-off.</strong> Guidance gives the central bank a second lever on long rates. But a promise about future rates is a promise you may later want to break.</p>
+</div>
+<div class="warn-box">
+<p><strong>A UK link.</strong> In 2014 Warsh reviewed transparency at the Bank of England. His review is why the MPC now meets eight times a year and publishes its minutes with the decision.</p>
+</div>
+</div>
+</div>
+<div class="source">
+<p>Warsh (2026), “In Our Time”, Jackson Hole, 28 August; Irish Times, 7 July 2026; Warsh (2014), <em>Transparency and the Bank of England’s Monetary Policy Committee</em>.</p>
+</div>
+<aside class="notes">
+<p>Warsh’s speech also argued that the people hurt most when the Fed gets it wrong are those “without financial assets”, which is the distribution thread: worth flagging for Part 5. He says the Fed’s 2% target is “a firm, fixed target”, and closes “I stand here today committed to a discipline, not to a decision”: commit to the goal, not to a path of rates. Critics say less guidance means more market volatility and no clear reaction function (a JPMorgan economist: no forward guidance, “but neither did he give present guidance”).</p>
+<p>Set up the video: the opening of his Jackson Hole speech.</p>
+<p>TIMING: 1.5 min. Running total 18.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="kevin-warsh-at-jackson-hole-august-2026" class="slide level2 no-title" data-background-iframe="https://ljmu.cloud.panopto.eu/Panopto/Pages/Embed.aspx?id=8e38854a-c50d-4822-bdb1-b51501327f96&amp;autoplay=true&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all" data-background-interactive="true" data-background-color="#000">
+<h2>Kevin Warsh at Jackson Hole, August 2026</h2>
+<aside class="notes">
+<p>Full-screen Panopto video (LJMU Panopto, “warsh”, 31 seconds). Captions are on. It starts on its own when the slide appears and stops when you leave it. Avoid clicking inside the video: that moves keyboard focus to the player and the clicker stops advancing the slides (click the slide number area to get it back). If it does not start, press play once. If the video does not load, check you are signed in to Panopto in the browser you present from.</p>
+<p>TIMING: 1 min. Running total 19.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="why-an-independent-central-bank" class="title-slide slide level1 divider center">
+<h1>Why an independent central bank?</h1>
+<div class="kicker">
+<p>Part 3 of 5</p>
+</div>
+<p>Guidance, and the target itself, only work if they are believed</p>
+</section>
+<section id="the-phillips-curve-a-menu" class="slide level2">
+<h2>The Phillips curve: a menu?</h2>
+<div class="fg-grid">
+<div>
+<!-- phillips-menu:start -->
+<svg viewbox="0 0 760 500" style="width:100%;height:auto;display:block" role="img" aria-label="The Phillips curve as a menu: a downward-sloping curve with option A at 5.5% unemployment and no inflation, and option B at 3% unemployment and 4.5% inflation.">
+<g font-family="Inter, Arial, sans-serif"> <line x1="70" x2="730" y1="442.0" y2="442.0" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="448.0" text-anchor="end" font-size="18" fill="#5b6475">-1%</text> <line x1="70" x2="730" y1="388.8" y2="388.8" stroke="#9aa3b2" stroke-width="2"></line> <text x="60" y="394.8" text-anchor="end" font-size="18" fill="#5b6475">0%</text> <line x1="70" x2="730" y1="335.5" y2="335.5" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="341.5" text-anchor="end" font-size="18" fill="#5b6475">1%</text> <line x1="70" x2="730" y1="282.2" y2="282.2" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="288.2" text-anchor="end" font-size="18" fill="#5b6475">2%</text> <line x1="70" x2="730" y1="229.0" y2="229.0" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="235.0" text-anchor="end" font-size="18" fill="#5b6475">3%</text> <line x1="70" x2="730" y1="175.8" y2="175.8" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="181.8" text-anchor="end" font-size="18" fill="#5b6475">4%</text> <line x1="70" x2="730" y1="122.5" y2="122.5" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="128.5" text-anchor="end" font-size="18" fill="#5b6475">5%</text> <line x1="70" x2="730" y1="69.2" y2="69.2" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="75.2" text-anchor="end" font-size="18" fill="#5b6475">6%</text> <line x1="70" x2="730" y1="16.0" y2="16.0" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="22.0" text-anchor="end" font-size="18" fill="#5b6475">7%</text> <text x="70.0" y="468" text-anchor="middle" font-size="18" fill="#5b6475">1%</text> <text x="164.3" y="468" text-anchor="middle" font-size="18" fill="#5b6475">2%</text> <text x="258.6" y="468" text-anchor="middle" font-size="18" fill="#5b6475">3%</text> <text x="352.9" y="468" text-anchor="middle" font-size="18" fill="#5b6475">4%</text> <text x="447.1" y="468" text-anchor="middle" font-size="18" fill="#5b6475">5%</text> <text x="541.4" y="468" text-anchor="middle" font-size="18" fill="#5b6475">6%</text> <text x="635.7" y="468" text-anchor="middle" font-size="18" fill="#5b6475">7%</text> <text x="730.0" y="468" text-anchor="middle" font-size="18" fill="#5b6475">8%</text> <text x="400" y="494" text-anchor="middle" font-size="19" fill="#1a1a2e">Unemployment →</text> <text x="18" y="229" transform="rotate(-90 18 229)" text-anchor="middle" font-size="19" fill="#1a1a2e">Inflation →</text> </g> <path class="draw draw-now" pathlength="1" d="M206.7,30.8 L211.4,43.7 L216.1,56.1 L220.9,68.0 L225.6,79.5 L230.3,90.5 L235.0,101.2 L239.7,111.5 L244.4,121.4 L249.1,130.9 L253.9,140.2 L258.6,149.1 L263.3,157.8 L268.0,166.1 L272.7,174.2 L277.4,182.1 L282.1,189.7 L286.9,197.0 L291.6,204.2 L296.3,211.1 L301.0,217.9 L305.7,224.4 L310.4,230.8 L315.1,237.0 L319.9,243.0 L324.6,248.9 L329.3,254.6 L334.0,260.1 L338.7,265.5 L343.4,270.8 L348.1,275.9 L352.9,280.9 L357.6,285.8 L362.3,290.6 L367.0,295.2 L371.7,299.7 L376.4,304.2 L381.1,308.5 L385.9,312.7 L390.6,316.9 L395.3,320.9 L400.0,324.8 L404.7,328.7 L409.4,332.5 L414.1,336.2 L418.9,339.8 L423.6,343.3 L428.3,346.8 L433.0,350.2 L437.7,353.5 L442.4,356.8 L447.1,360.0 L451.9,363.1 L456.6,366.2 L461.3,369.2 L466.0,372.2 L470.7,375.1 L475.4,377.9 L480.1,380.7 L484.9,383.4 L489.6,386.1 L494.3,388.7 L499.0,391.3 L503.7,393.9 L508.4,396.4 L513.1,398.8 L517.9,401.3 L522.6,403.6 L527.3,406.0 L532.0,408.2 L536.7,410.5 L541.4,412.7 L546.1,414.9 L550.9,417.0 L555.6,419.1 L560.3,421.2 L565.0,423.3 L569.7,425.3 L574.4,427.2 L579.1,429.2 L583.9,431.1 L588.6,433.0 L593.3,434.8 L598.0,436.7 L602.7,438.5 L607.4,440.3 L612.1,442.0" fill="none" stroke="#2c6e9b" stroke-width="5" stroke-linecap="round"></path> <text class="fade-late" font-family="Inter, Arial, sans-serif" x="237" y="29" font-size="20" font-weight="600" fill="#2c6e9b">the “menu”</text> <g class="fragment" data-fragment-index="1" font-family="Inter, Arial, sans-serif"><line x1="494.3" y1="388.8" x2="494.3" y2="442.0" stroke="#2d6a4f" stroke-dasharray="5 5" stroke-width="2"></line><circle cx="494.3" cy="388.8" r="11" fill="#2d6a4f" stroke="#fff" stroke-width="2.5"></circle><text x="512" y="347" font-size="21" font-weight="700" fill="#2d6a4f">A: stable prices</text><text x="512" y="371" font-size="19" fill="#2d6a4f">5 to 6% unemployment</text></g> <g class="fragment" data-fragment-index="2" font-family="Inter, Arial, sans-serif"><line x1="258.6" y1="149.1" x2="70.0" y2="149.1" stroke="#d9822b" stroke-dasharray="5 5" stroke-width="2"></line><line x1="258.6" y1="149.1" x2="258.6" y2="442.0" stroke="#d9822b" stroke-dasharray="5 5" stroke-width="2"></line><circle cx="258.6" cy="149.1" r="11" fill="#d9822b" stroke="#fff" stroke-width="2.5"></circle><text x="289" y="87" font-size="21" font-weight="700" fill="#d9822b">B: more jobs</text><text x="289" y="111" font-size="19" fill="#d9822b">3% unemployment, 4 to 5% inflation</text></g> <g class="fragment" data-fragment-index="3"><path class="draw" pathlength="1" d="M480.1,380.7 L475.4,377.9 L470.7,375.1 L466.0,372.2 L461.3,369.2 L456.6,366.2 L451.9,363.1 L447.1,360.0 L442.4,356.8 L437.7,353.5 L433.0,350.2 L428.3,346.8 L423.6,343.3 L418.9,339.8 L414.1,336.2 L409.4,332.5 L404.7,328.7 L400.0,324.8 L395.3,320.9 L390.6,316.9 L385.9,312.7 L381.1,308.5 L376.4,304.2 L371.7,299.7 L367.0,295.2 L362.3,290.6 L357.6,285.8 L352.9,280.9 L348.1,275.9 L343.4,270.8 L338.7,265.5 L334.0,260.1 L329.3,254.6 L324.6,248.9 L319.9,243.0 L315.1,237.0 L310.4,230.8 L305.7,224.4 L301.0,217.9 L296.3,211.1 L291.6,204.2" fill="none" stroke="#1a1a2e" stroke-width="3" stroke-dasharray="1" transform="translate(20,-20)" marker-end="url(#pc-arr)"></path><text font-family="Inter, Arial, sans-serif" x="415" y="275" font-size="19" font-weight="600" fill="#1a1a2e">trade inflation for jobs</text></g> <defs><marker id="pc-arr" markerwidth="10" markerheight="10" refx="8" refy="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a2e"></path></marker></defs>
+</svg>
+<!-- phillips-menu:end -->
+</div>
+<div class="fg-steps">
+<p><strong>Phillips (1958):</strong> across a century of UK data, wages rose faster when unemployment was low.</p>
+<p><strong>Samuelson and Solow (1960)</strong> turned it into a <strong>menu</strong> for US policy. Pick a point:</p>
+<div class="fragment" data-fragment-index="1">
+<p><strong>A:</strong> 5 to 6% unemployment, with stable prices</p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p><strong>B:</strong> 3% unemployment, with 4 to 5% inflation</p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<div class="key-box">
+<p>The economy as a <strong>thermostat</strong>: governments choose how much inflation to accept for more jobs.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="source">
+<p>Phillips (1958); Samuelson and Solow (1960), <em>American Economic Review</em>; Appelbaum (2019), <em>The Economists’ Hour</em>, chapter “Friedman v. Keynes”. The curve is drawn through Samuelson and Solow’s two points.</p>
+</div>
+<aside class="notes">
+<p>On entry the curve draws itself. Three clicks: option A, option B, then the arrow along the curve: governments can buy lower unemployment with higher inflation. Appelbaum’s account: by the late 1950s Keynesian economists treated the economy like a thermostat; Phillips plotted UK unemployment against wage growth over the previous century, and economists, “confusing correlation and causation” in Appelbaum’s phrase, concluded governments could move up and down the curve. Ask the room: which option would you pick, and why? Then: what could go wrong?</p>
+<p>TIMING: 2 min. Running total 21.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-1970s-the-menu-breaks-down" class="slide level2">
+<h2>The 1970s: the menu breaks down</h2>
+<div class="fg-grid">
+<div>
+<!-- phillips-70s:start -->
+<svg viewbox="0 0 760 520" style="width:100%;height:auto;display:block" role="img" aria-label="US unemployment and inflation each year: 1961 to 1969 move up the menu curve; 1970 to 1980 lie far above it, with both higher inflation and higher unemployment.">
+<g font-family="Inter, Arial, sans-serif"> <line x1="70" x2="730" y1="462.0" y2="462.0" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="468.0" text-anchor="end" font-size="18" fill="#5b6475">-1%</text> <line x1="70" x2="730" y1="402.5" y2="402.5" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="408.5" text-anchor="end" font-size="18" fill="#5b6475">1%</text> <line x1="70" x2="730" y1="343.1" y2="343.1" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="349.1" text-anchor="end" font-size="18" fill="#5b6475">3%</text> <line x1="70" x2="730" y1="283.6" y2="283.6" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="289.6" text-anchor="end" font-size="18" fill="#5b6475">5%</text> <line x1="70" x2="730" y1="224.1" y2="224.1" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="230.1" text-anchor="end" font-size="18" fill="#5b6475">7%</text> <line x1="70" x2="730" y1="164.7" y2="164.7" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="170.7" text-anchor="end" font-size="18" fill="#5b6475">9%</text> <line x1="70" x2="730" y1="105.2" y2="105.2" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="111.2" text-anchor="end" font-size="18" fill="#5b6475">11%</text> <line x1="70" x2="730" y1="45.7" y2="45.7" stroke="#e3e7ee" stroke-width="1.5"></line> <text x="60" y="51.7" text-anchor="end" font-size="18" fill="#5b6475">13%</text> <text x="70.0" y="488" text-anchor="middle" font-size="18" fill="#5b6475">2%</text> <text x="152.5" y="488" text-anchor="middle" font-size="18" fill="#5b6475">3%</text> <text x="235.0" y="488" text-anchor="middle" font-size="18" fill="#5b6475">4%</text> <text x="317.5" y="488" text-anchor="middle" font-size="18" fill="#5b6475">5%</text> <text x="400.0" y="488" text-anchor="middle" font-size="18" fill="#5b6475">6%</text> <text x="482.5" y="488" text-anchor="middle" font-size="18" fill="#5b6475">7%</text> <text x="565.0" y="488" text-anchor="middle" font-size="18" fill="#5b6475">8%</text> <text x="647.5" y="488" text-anchor="middle" font-size="18" fill="#5b6475">9%</text> <text x="730.0" y="488" text-anchor="middle" font-size="18" fill="#5b6475">10%</text> <text x="400" y="514" text-anchor="middle" font-size="19" fill="#1a1a2e">US unemployment rate →</text> <text x="18" y="239" transform="rotate(-90 18 239)" text-anchor="middle" font-size="19" fill="#1a1a2e">US inflation (CPI) →</text> </g> <path d="M107.1,232.4 L111.2,239.6 L115.4,246.5 L119.5,253.2 L123.6,259.6 L127.7,265.8 L131.9,271.7 L136.0,277.4 L140.1,283.0 L144.2,288.3 L148.4,293.5 L152.5,298.5 L156.6,303.3 L160.7,308.0 L164.9,312.5 L169.0,316.9 L173.1,321.1 L177.2,325.2 L181.4,329.2 L185.5,333.1 L189.6,336.9 L193.7,340.5 L197.9,344.1 L202.0,347.5 L206.1,350.9 L210.2,354.2 L214.4,357.3 L218.5,360.4 L222.6,363.5 L226.7,366.4 L230.9,369.3 L235.0,372.1 L239.1,374.8 L243.2,377.4 L247.4,380.0 L251.5,382.6 L255.6,385.0 L259.7,387.5 L263.9,389.8 L268.0,392.1 L272.1,394.4 L276.2,396.6 L280.4,398.7 L284.5,400.9 L288.6,402.9 L292.7,404.9 L296.9,406.9 L301.0,408.9 L305.1,410.7 L309.2,412.6 L313.4,414.4 L317.5,416.2 L321.6,418.0 L325.7,419.7 L329.9,421.4 L334.0,423.0 L338.1,424.6 L342.2,426.2 L346.4,427.8 L350.5,429.3 L354.6,430.8 L358.7,432.3 L362.9,433.7 L367.0,435.1 L371.1,436.5 L375.2,437.9 L379.4,439.2 L383.5,440.6 L387.6,441.9 L391.7,443.2 L395.9,444.4 L400.0,445.6 L404.1,446.9 L408.2,448.1 L412.4,449.2 L416.5,450.4 L420.6,451.5 L424.7,452.7 L428.9,453.8 L433.0,454.8 L437.1,455.9 L441.2,457.0 L445.4,458.0 L449.5,459.0 L453.6,460.0 L457.7,461.0 L461.9,462.0" fill="none" stroke="#2c6e9b" stroke-width="3" stroke-dasharray="8 6" opacity="0.7"></path> <text font-family="Inter, Arial, sans-serif" x="470" y="449" font-size="18" font-weight="600" fill="#2c6e9b">the 1960 menu</text> <g class="fragment" data-fragment-index="1" font-family="Inter, Arial, sans-serif"> <path class="draw" pathlength="1" d="M457.8,399.6 L367.0,396.6 L367.0,393.6 L334.0,393.6 L276.2,384.7 L218.5,343.1 L218.5,349.0 L202.0,307.4 L193.8,271.7" fill="none" stroke="#2c6e9b" stroke-width="2.5" stroke-linejoin="round"></path> <g class="dots-late"> <circle cx="457.8" cy="399.6" r="7" fill="#2c6e9b" stroke="#fff" stroke-width="2.5"></circle> <text x="470" y="406" font-size="18" font-weight="700" fill="#2c6e9b">1961</text> <circle cx="367.0" cy="396.6" r="7" fill="#2c6e9b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="367.0" cy="393.6" r="7" fill="#2c6e9b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="334.0" cy="393.6" r="7" fill="#2c6e9b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="276.2" cy="384.7" r="7" fill="#2c6e9b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="218.5" cy="343.1" r="7" fill="#2c6e9b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="218.5" cy="349.0" r="7" fill="#2c6e9b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="202.0" cy="307.4" r="7" fill="#2c6e9b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="193.8" cy="271.7" r="7" fill="#2c6e9b" stroke="#fff" stroke-width="2.5"></circle> <text x="136" y="264" font-size="18" font-weight="700" fill="#2c6e9b">1969</text> </g></g> <g class="fragment" data-fragment-index="2" font-family="Inter, Arial, sans-serif"> <path class="draw" pathlength="1" d="M193.8,271.7 L317.5,256.8 L400.0,307.4 L367.0,334.1 L309.2,244.9 L367.0,105.2 L606.2,161.7 L540.2,259.8 L490.7,239.0 L408.2,206.3 L391.8,96.3 L499.0,30.9" fill="none" stroke="#c0392b" stroke-width="2.5" stroke-linejoin="round"></path> <g class="dots-late"> <circle cx="193.8" cy="271.7" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="317.5" cy="256.8" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="400.0" cy="307.4" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="367.0" cy="334.1" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="309.2" cy="244.9" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="367.0" cy="105.2" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <text x="307" y="113" font-size="18" font-weight="700" fill="#c0392b">1974</text> <circle cx="606.2" cy="161.7" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <text x="618" y="168" font-size="18" font-weight="700" fill="#c0392b">1975</text> <circle cx="540.2" cy="259.8" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="490.7" cy="239.0" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="408.2" cy="206.3" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <circle cx="391.8" cy="96.3" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <text x="404" y="88" font-size="18" font-weight="700" fill="#c0392b">1979</text> <circle cx="499.0" cy="30.9" r="7" fill="#c0392b" stroke="#fff" stroke-width="2.5"></circle> <text x="511" y="31" font-size="18" font-weight="700" fill="#c0392b">1980</text> </g></g> <g class="fragment" data-fragment-index="3"> <path class="draw" pathlength="1" d="M107.1,113.5 L111.2,120.7 L115.4,127.6 L119.5,134.2 L123.6,140.7 L127.7,146.8 L131.9,152.8 L136.0,158.5 L140.1,164.0 L144.2,169.4 L148.4,174.5 L152.5,179.5 L156.6,184.4 L160.7,189.0 L164.9,193.6 L169.0,197.9 L173.1,202.2 L177.2,206.3 L181.4,210.3 L185.5,214.2 L189.6,217.9 L193.7,221.6 L197.9,225.1 L202.0,228.6 L206.1,232.0 L210.2,235.2 L214.4,238.4 L218.5,241.5 L222.6,244.5 L226.7,247.5 L230.9,250.3 L235.0,253.1 L239.1,255.8 L243.2,258.5 L247.4,261.1 L251.5,263.6 L255.6,266.1 L259.7,268.5 L263.9,270.9 L268.0,273.2 L272.1,275.4 L276.2,277.7 L280.4,279.8 L284.5,281.9 L288.6,284.0 L292.7,286.0 L296.9,288.0 L301.0,289.9 L305.1,291.8 L309.2,293.7 L313.4,295.5 L317.5,297.3 L321.6,299.0 L325.7,300.7 L329.9,302.4 L334.0,304.1 L338.1,305.7 L342.2,307.3 L346.4,308.8 L350.5,310.4 L354.6,311.9 L358.7,313.3 L362.9,314.8 L367.0,316.2 L371.1,317.6 L375.2,319.0 L379.4,320.3 L383.5,321.6 L387.6,322.9 L391.7,324.2 L395.9,325.5 L400.0,326.7 L404.1,327.9 L408.2,329.1 L412.4,330.3 L416.5,331.5 L420.6,332.6 L424.7,333.7 L428.9,334.8 L433.0,335.9 L437.1,337.0 L441.2,338.0 L445.4,339.1 L449.5,340.1 L453.6,341.1 L457.7,342.1 L461.9,343.1 L466.0,344.0 L470.1,345.0 L474.2,345.9 L478.4,346.8 L482.5,347.7 L486.6,348.6 L490.7,349.5 L494.9,350.4 L499.0,351.2 L503.1,352.1 L507.2,352.9 L511.4,353.7 L515.5,354.6 L519.6,355.4 L523.7,356.1 L527.9,356.9 L532.0,357.7 L536.1,358.5 L540.2,359.2 L544.4,359.9 L548.5,360.7 L552.6,361.4 L556.7,362.1 L560.9,362.8 L565.0,363.5 L569.1,364.2 L573.2,364.9 L577.4,365.5 L581.5,366.2 L585.6,366.9 L589.7,367.5 L593.9,368.1 L598.0,368.8 L602.1,369.4 L606.2,370.0 L610.4,370.6 L614.5,371.2 L618.6,371.8 L622.7,372.4 L626.9,373.0 L631.0,373.5 L635.1,374.1 L639.2,374.7 L643.4,375.2 L647.5,375.8 L651.6,376.3 L655.7,376.9 L659.9,377.4 L664.0,377.9 L668.1,378.4 L672.2,378.9 L676.4,379.4 L680.5,379.9 L684.6,380.4 L688.8,380.9 L692.9,381.4 L697.0,381.9 L701.1,382.4 L705.3,382.9 L709.4,383.3 L713.5,383.8 L717.6,384.2 L721.8,384.7 L725.9,385.1 L730.0,385.6" fill="none" stroke="#d9822b" stroke-width="3"></path> <text font-family="Inter, Arial, sans-serif" class="dots-late" x="726" y="376" text-anchor="end" font-size="18" font-weight="600" fill="#d9822b">expecting 4%</text> <path class="draw" pathlength="1" d="M123.6,21.7 L127.7,27.9 L131.9,33.8 L136.0,39.6 L140.1,45.1 L144.2,50.4 L148.4,55.6 L152.5,60.6 L156.6,65.4 L160.7,70.1 L164.9,74.6 L169.0,79.0 L173.1,83.2 L177.2,87.4 L181.4,91.4 L185.5,95.2 L189.6,99.0 L193.7,102.7 L197.9,106.2 L202.0,109.7 L206.1,113.0 L210.2,116.3 L214.4,119.5 L218.5,122.6 L222.6,125.6 L226.7,128.5 L230.9,131.4 L235.0,134.2 L239.1,136.9 L243.2,139.6 L247.4,142.2 L251.5,144.7 L255.6,147.2 L259.7,149.6 L263.9,152.0 L268.0,154.3 L272.1,156.5 L276.2,158.7 L280.4,160.9 L284.5,163.0 L288.6,165.1 L292.7,167.1 L296.9,169.0 L301.0,171.0 L305.1,172.9 L309.2,174.7 L313.4,176.6 L317.5,178.3 L321.6,180.1 L325.7,181.8 L329.9,183.5 L334.0,185.1 L338.1,186.8 L342.2,188.3 L346.4,189.9 L350.5,191.4 L354.6,192.9 L358.7,194.4 L362.9,195.8 L367.0,197.3 L371.1,198.7 L375.2,200.0 L379.4,201.4 L383.5,202.7 L387.6,204.0 L391.7,205.3 L395.9,206.5 L400.0,207.8 L404.1,209.0 L408.2,210.2 L412.4,211.4 L416.5,212.5 L420.6,213.7 L424.7,214.8 L428.9,215.9 L433.0,217.0 L437.1,218.0 L441.2,219.1 L445.4,220.1 L449.5,221.2 L453.6,222.2 L457.7,223.2 L461.9,224.1 L466.0,225.1 L470.1,226.0 L474.2,227.0 L478.4,227.9 L482.5,228.8 L486.6,229.7 L490.7,230.6 L494.9,231.5 L499.0,232.3 L503.1,233.2 L507.2,234.0 L511.4,234.8 L515.5,235.6 L519.6,236.4 L523.7,237.2 L527.9,238.0 L532.0,238.8 L536.1,239.5 L540.2,240.3 L544.4,241.0 L548.5,241.7 L552.6,242.5 L556.7,243.2 L560.9,243.9 L565.0,244.6 L569.1,245.3 L573.2,245.9 L577.4,246.6 L581.5,247.3 L585.6,247.9 L589.7,248.6 L593.9,249.2 L598.0,249.8 L602.1,250.5 L606.2,251.1 L610.4,251.7 L614.5,252.3 L618.6,252.9 L622.7,253.5 L626.9,254.0 L631.0,254.6 L635.1,255.2 L639.2,255.7 L643.4,256.3 L647.5,256.8 L651.6,257.4 L655.7,257.9 L659.9,258.4 L664.0,259.0 L668.1,259.5 L672.2,260.0 L676.4,260.5 L680.5,261.0 L684.6,261.5 L688.8,262.0 L692.9,262.5 L697.0,263.0 L701.1,263.4 L705.3,263.9 L709.4,264.4 L713.5,264.8 L717.6,265.3 L721.8,265.8 L725.9,266.2 L730.0,266.7" fill="none" stroke="#d9822b" stroke-width="3"></path> <text font-family="Inter, Arial, sans-serif" class="dots-late" x="726" y="257" text-anchor="end" font-size="18" font-weight="600" fill="#d9822b">expecting 8%</text> </g>
+</svg>
+<!-- phillips-70s:end -->
+</div>
+<div class="fg-steps">
+<div class="fragment" data-fragment-index="1">
+<p><strong>1960s:</strong> the US moves up the menu. Unemployment falls from 6.7% to 3.5%; inflation rises from 1% to 5.4%.</p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p><strong>1970s:</strong> inflation <strong>and</strong> unemployment rise together: <strong>stagflation</strong>. 1975: 8.5% unemployment, 9.1% inflation.</p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<div class="key-box">
+<p><strong>Friedman (1968) and Phelps (1968):</strong> the trade-off only works while inflation <strong>surprises</strong> people. Once they expect it, the whole curve shifts up.</p>
+</div>
+<div class="eqn">
+<p>inflation = expected inflation − β × (unemployment − natural rate)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="source">
+<p>US unemployment rate and CPI inflation, annual averages, 1961–1980. Source: FRED (BLS data).</p>
+</div>
+<aside class="notes">
+<p>On entry only the 1960 menu is shown (dashed). Click 1: the 1960s, year by year, climb up and to the left along a curve shaped like the menu (a little above Samuelson and Solow’s version): policymakers seemed to be choosing points on it. Click 2: 1969 to 1980. The economy leaves the menu: 1974 and 1975 (the oil shock) and 1979–80 have both high inflation and high unemployment. Click 3: Friedman and Phelps’s explanation. Each curve is the same menu shifted up by expected inflation: once people expect 4% or 8%, wages and prices rise to match, and the old trade-off is only available at that higher level of inflation. Unemployment returns to its natural rate whatever the inflation rate: the long-run Phillips curve is vertical.</p>
+<p>The equation is the expectations-augmented Phillips curve, π = πᵉ − β(u − u<em>). Unemployment can only be pushed below u</em> when actual inflation is above expected inflation. Note the word “expected”: the same expectations as in Part 2. This sets up the next slide: if surprises are the only way to cut unemployment, whoever sets interest rates will be tempted to create them. The UK story was the same (and worse: inflation passed 20% in 1975); the US data are used because the menu was a US menu.</p>
+<p>TIMING: 2.5 min. Running total 24 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-temptation-inflation-bias" class="slide level2">
+<h2>The temptation: inflation bias</h2>
+<div style="display:grid;grid-template-columns:1.05fr 1fr;gap:1.2em;align-items:start">
+<div>
+<svg viewbox="0 0 560 400" style="width:100%;height:auto" role="img" aria-label="Phillips curve diagram: point A is the believed 2% promise at the natural rate; B is a surprise burst of inflation that lowers unemployment; C is the outcome under discretion, with higher inflation and unemployment back at the natural rate">
+<g font-family="Inter, Arial, sans-serif" font-size="19" fill="#5b6475"> <line x1="60" y1="360" x2="540" y2="360" stroke="#1a1a2e" stroke-width="1.5"></line> <line x1="60" y1="360" x2="60" y2="15" stroke="#1a1a2e" stroke-width="1.5"></line> <text x="200" y="392" text-anchor="middle">Unemployment →</text> <text x="22" y="190" transform="rotate(-90 22 190)" text-anchor="middle">Inflation →</text> <line x1="60" y1="275" x2="540" y2="275" stroke="#2d6a4f" stroke-dasharray="6 5"></line> <text x="66" y="268" fill="#2d6a4f">2% target</text> <line x1="300" y1="20" x2="300" y2="360" stroke="#9aa3b2" stroke-width="2"></line> <text x="306" y="384" fill="#1a1a2e">natural rate u*</text> <text x="308" y="42" fill="#5b6475">long run</text> <line x1="108" y1="122" x2="404" y2="358" stroke="#2c6e9b" stroke-width="3"></line> <text x="556" y="352" text-anchor="end" fill="#2c6e9b">expecting 2%</text> <circle cx="300" cy="275" r="9" fill="#2c6e9b"></circle><text x="314" y="302" font-size="26" font-weight="700" fill="#2c6e9b">A</text> </g> <g class="fragment" data-fragment-index="1" font-family="Inter, Arial, sans-serif"> <path d="M292 268 L232 220" stroke="#d9822b" stroke-width="2.5" fill="none" marker-end="url(#arr)"></path> <circle cx="220" cy="211" r="9" fill="#d9822b"></circle><text x="190" y="204" font-size="26" font-weight="700" fill="#d9822b">B</text> </g> <g class="fragment" data-fragment-index="2" font-family="Inter, Arial, sans-serif"> <line x1="196" y1="22" x2="500" y2="264" stroke="#c0392b" stroke-width="3" stroke-dasharray="2 0"></line> <text x="556" y="250" font-size="19" fill="#c0392b" text-anchor="end">expecting more</text> </g> <g class="fragment" data-fragment-index="3" font-family="Inter, Arial, sans-serif"> <path d="M300 262 L300 118" stroke="#c0392b" stroke-width="2.5" fill="none" marker-end="url(#arr2)"></path> <circle cx="300" cy="105" r="9" fill="#c0392b"></circle><text x="314" y="100" font-size="26" font-weight="700" fill="#c0392b">C</text> </g> <defs> <marker id="arr" markerwidth="10" markerheight="10" refx="8" refy="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d9822b"></path></marker> <marker id="arr2" markerwidth="10" markerheight="10" refx="8" refy="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"></path></marker> </defs>
+</svg>
+</div>
+<div style="font-size:0.85em">
+<ol type="1">
+<li>The Bank promises 2%. Wage-setters believe it and agree pay rises: point <strong>A</strong>.</li>
+</ol>
+<div class="fragment" data-fragment-index="1">
+<ol start="2" type="1">
+<li>Once pay is fixed, a surprise burst of inflation would cut unemployment: point <strong>B</strong>. Tempting, especially before an election.</li>
+</ol>
+</div>
+<div class="fragment" data-fragment-index="2">
+<ol start="3" type="1">
+<li>But wage-setters know about the temptation, so they expect higher inflation from the start.</li>
+</ol>
+</div>
+<div class="fragment" data-fragment-index="3">
+<ol start="4" type="1">
+<li>Point <strong>C</strong>: higher inflation and <strong>no lower unemployment</strong>. This is the <strong>inflation bias</strong> (Barro and Gordon, 1983).</li>
+</ol>
+</div>
+<p><a href="../../tools/inflation-bias.html" target="_blank">Work through the inflation-bias explainer, step by step</a></p>
+</div>
+</div>
+<aside class="notes">
+<p>Three clicks. A: the promise is believed, inflation 2%, unemployment at its natural rate. B: having been believed, the policymaker gains by breaking the promise: inflation above expectations pushes unemployment below u* (the short-run curve). C: rational wage-setters anticipate this, so expected inflation rises until the temptation disappears: the policymaker no longer gains from a further surprise. That is where the economy settles: inflation higher than at A, unemployment no lower. Everyone would prefer A, but A is not credible under discretion. Barro and Gordon (1983) formalise this; Kydland and Prescott (1977) show the general problem (next slide).</p>
+<p>TIMING: 3 min. Running total 27 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="time-inconsistency-in-monetary-policy" class="slide level2 compact">
+<h2>Time inconsistency in monetary policy</h2>
+<div class="two-col">
+<div class="col">
+<p><strong>Kydland and Prescott (1977; Nobel Prize 2004):</strong> the best plan when you announce it may not be the best plan once people have acted on it.</p>
+<div class="instructions-box">
+<p><strong>The monetary version</strong></p>
+<ol type="1">
+<li><strong>Before</strong> wages and loans are agreed: the best policy is to promise 2%</li>
+<li><strong>After</strong> they are agreed: a surprise burst of inflation cuts unemployment, and shrinks the real value of debts, the government’s included. Keeping the promise no longer pays</li>
+<li>Everyone can see step 2 coming, so nobody believes step 1. The result is point <strong>C</strong></li>
+</ol>
+</div>
+</div>
+<div class="col">
+<p><strong>Where we see it</strong></p>
+<ul>
+<li><strong>UK before 1997</strong>, the Chancellor set interest rates: the Barber boom (1972–73) and the Lawson boom (1987–88) both ended in double-digit inflation</li>
+<li><strong>Governments with large debts</strong> gain most from surprise inflation</li>
+<li><strong>Forward guidance is a promise too.</strong> Carney’s 2013 guidance was soon mocked as an “unreliable boyfriend”. Warsh’s answer: make fewer promises about rates</li>
+</ul>
+<div class="key-box">
+<p>The problem is not bad intentions. It is <strong>discretion</strong>: the freedom to change your mind later.</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Make the link explicit: this is the general theory behind the inflation-bias diagram. The plan “promise 2%” is optimal ex ante; once wages, mortgages and government bonds are fixed in money terms, the optimal move ex post is to inflate. Because wage-setters and bond-buyers know this, they price it in: higher wage settlements, higher interest rates on government debt. The cure is to remove the discretion: hand the decision to someone who does not gain from the surprise.</p>
+<p>Barber boom: Heath government, Chancellor Anthony Barber’s “dash for growth”; UK inflation was above 20% by 1975. Lawson boom: Nigel Lawson’s tax cuts and low rates in 1987–88; inflation was in double digits by 1990. Before May 1997 the Chancellor decided Bank Rate, often with an eye on the electoral cycle.</p>
+<p>Forward guidance as a time-inconsistent promise: Pat McFadden MP compared the Bank under Carney to “an unreliable boyfriend” in 2014, when signals on the timing of rate rises kept shifting. This is the bridge back to Warsh: his answer to the credibility problem is to promise less about the path of rates, while keeping the 2% target “firm, fixed”. A bank-bailout version (financial stability, Week 4) and a factory-tax version (tax, Week 7) of the same problem come later in the module.</p>
+<p>TIMING: 3 min. Running total 30 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="credibility-tying-your-hands" class="slide level2 compact">
+<h2>Credibility: tying your hands</h2>
+<div class="two-col">
+<div class="col">
+<p><img src="images/matt_damon.gif" style="display:block;width:100%;height:auto;max-height:560px;object-fit:contain;margin:0;border-radius:6px" alt="Odysseus tied to a ship's mast with rope, straining and shouting as the ship sails past the sirens"></p>
+</div>
+<div class="col">
+<ul>
+<li><strong>Delegate:</strong> a <strong>conservative central banker</strong> who cares more about inflation than the government does (Rogoff, 1985)</li>
+<li><strong>A public target and rules:</strong> everyone can see a deviation</li>
+<li><strong>Contracts:</strong> tie the governor’s job to the target (Walsh, 1995; New Zealand, 1989)</li>
+<li><strong>Reputation:</strong> in a repeated game, cheating today costs credibility tomorrow</li>
+<li><strong>Transparency and accountability:</strong> published votes, minutes, open letters, the Treasury Committee</li>
+</ul>
+</div>
+</div>
+<aside class="notes">
+<p>The GIF: Odysseus had himself tied to the mast so he could hear the sirens without steering onto the rocks. Policy needs its own ropes. These are the routes out of the inflation bias: they move the economy from C back towards A. In the UK the Monetary Policy Committee has nine members (the Governor, three Deputy Governors, the Chief Economist and four external members appointed by the Chancellor). Each member’s vote is published. New Zealand’s Reserve Bank Act 1989 linked the Governor’s position to an agreed inflation target, the closest real-world version of Walsh’s contract. The cost of delegation: a “too conservative” banker may tolerate too much unemployment after a supply shock, which leads to the independence and accountability debate. Warsh’s line “committed to a discipline, not to a decision” fits here: tie your hands on the goal, not on every rate decision.</p>
+<p>TIMING: 1.5 min. Running total 31.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="how-independent-is-the-bank-of-england" class="slide level2">
+<h2>How independent is the Bank of England?</h2>
+<iframe class="tool-frame" data-src="../../tools/cbi-index.html" title="Central bank independence index">
+</iframe>
+<aside class="notes">
+<p>Romelli’s index measures independence in law (de jure), from 0 to 1. The UK jumps from 0.20 in 1997 to 0.47 with the Bank of England Act 1998, and is 0.44 in 2023: below the world average (0.70), because the government sets the target and keeps reserve powers. Switch to “UK and others”: Turkey scores 0.80 on paper, yet its central bank has faced heavy political pressure. Lesson: independence in law is not independence in practice.</p>
+<p>TIMING: 1.5 min. Running total 33 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="independence-under-pressure" class="slide level2">
+<h2>Independence under pressure?</h2>
+<div class="two-col">
+<div class="col">
+<p><strong>US:</strong> Kevin Warsh was sworn in as Fed chair at the White House on 22 May 2026, after repeated presidential attacks on his predecessor. Jerome Powell stays on as a governor.</p>
+<p><strong>UK:</strong> the Treasury Committee’s inquiry, <em>Monetary policy independence at 30: still fit for purpose?</em>, asks whether the case has changed with higher debt, QE and QT.</p>
+</div>
+<div class="col">
+<div class="warn-box">
+<p><strong>Two views.</strong> The Bank has <strong>overreached</strong>: QE and new mandates made it political (Issing, 2025). Or the danger is <strong>political pressure</strong>, which legal independence does not stop (VoxEU).</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>The Treasury Committee’s evidence closed on 6 November 2026; check whether its report has been published before the lecture, and whether it has held oral evidence with the Governor. The workshop uses the inquiry’s terms of reference as a question set. Bailey’s April 2026 speech, “Central bank independence: in need of further thinking”, is the recommended longer reading.</p>
+<p>TIMING: 1 min. Running total 34 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-record-since-independence" class="slide level2">
+<h2>The record since independence</h2>
+<iframe class="tool-frame" data-src="../../tools/rates-inflation.html" title="Bank Rate and CPI inflation since 1997">
+</iframe>
+<div class="tool-caption">
+<p>Hover for the values in any month. Switch to “Since 2020”: how long did the Bank take to respond?</p>
+</div>
+<aside class="notes">
+<p>Three episodes: a decade of inflation close to target after 1997; the 2008 crisis and near-zero rates for 13 years; the 2021–22 energy and post-pandemic shock, with CPI peaking at 11.1% in October 2022. Bank Rate rose from 0.1% in December 2021 to 5.25% by August 2023. It was cut to 3.75% by December 2025 and raised to 4.00% on 5 November 2026. October 2026 CPI was 3.6%: outside the open-letter range. Switch to “Since 2020” to show the lag. Data: Bank of England, ONS D7G7, to October 2026: update with the December and January releases before the lecture.</p>
+<p>TIMING: 2 min. Running total 36 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="hitting-2-in-practice" class="title-slide slide level1 divider center">
+<h1>Hitting 2% in practice</h1>
+<div class="kicker">
+<p>Part 4 of 5</p>
+</div>
+<p>The target, the committee, the data and the forecasts</p>
+</section>
+<section id="christine-lagarde-on-the-2-target" class="slide level2 no-title" data-background-iframe="https://ljmu.cloud.panopto.eu/Panopto/Pages/Embed.aspx?id=9e90c608-ca3e-4874-b66a-b51401355ac3&amp;autoplay=true&amp;offerviewer=true&amp;showtitle=true&amp;showbrand=true&amp;captions=true&amp;interactivity=all" data-background-interactive="true" data-background-color="#000">
+<h2>Christine Lagarde on the 2% target</h2>
+<aside class="notes">
+<p>Full-screen Panopto video (LJMU Panopto, “lagarde_ds”, 45 seconds). Captions are on. It starts on its own when the slide appears and stops when you leave it. Avoid clicking inside the video: that moves keyboard focus to the player and the clicker stops advancing the slides (click the slide number area to get it back). If it does not start, press play once. If the video does not load, check that you are signed in to Panopto in the browser you present from, or open it in Panopto directly.</p>
+<p>TIMING: 1 min (45-second clip plus set-up). Running total 37 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="too-hot-too-cold-why-2" class="slide level2 compact">
+<h2>Too hot, too cold: why 2%?</h2>
+<div class="two-col">
+<div class="col">
+<p><strong>Too hot:</strong> high inflation erodes incomes and savings that are not index-linked. It is usually volatile too, which makes planning harder.</p>
+<p><strong>Too cold:</strong> near-zero inflation leaves interest rates near zero, with little room to cut. Falling prices raise the real burden of debt.</p>
+<p><strong>Just right(-ish):</strong> low but positive. A little inflation lets real wages adjust: “oil in the wheels”. Most central banks aim for <strong>2%</strong>.</p>
+</div>
+<div class="col">
+<div class="key-box">
+<p><strong>The UK remit</strong></p>
+<ul>
+<li>The <strong>Chancellor sets the target</strong>; the Bank decides how to hit it</li>
+<li><strong>2% CPI inflation</strong>, “symmetric” and applying “at all times”</li>
+<li>Secondary objective: support the government’s economic policy, including growth and jobs</li>
+<li><strong>Open letter</strong> if inflation is more than 1 percentage point above or below target</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="source">
+<p>Chancellor’s remit for the Monetary Policy Committee, Budget 2026 (28 October 2026).</p>
+</div>
+<aside class="notes">
+<p>The remit is reissued at each fiscal event; the Budget 2026 letter reaffirms the 2% symmetric target, the “primacy of price stability”, the open-letter rule (more than 1 percentage point either side; the thresholds “do not define a target range”), and accountability to the Treasury Committee. History: the target was 2.5% on RPIX from 1997 and became 2% on CPI in December 2003. With CPI at 3.6% in October 2026 the Governor has had to write open letters: show one if there is time.</p>
+<p>TIMING: 1.5 min. Running total 38.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="how-the-bank-hits-2" class="slide level2 compact">
+<h2>How the Bank hits 2%</h2>
+<div class="two-col">
+<div class="col">
+<ul>
+<li><strong>The Monetary Policy Committee:</strong> nine members, one vote each, majority decides</li>
+<li><strong>Eight decisions a year;</strong> votes and minutes are published the same day</li>
+<li>Policy works with a lag of up to two years, so the MPC sets rates on where inflation is <strong>heading</strong>, not where it is</li>
+<li>Four times a year it publishes a <strong>Monetary Policy Report</strong>: its forecast, or scenarios, and its reasoning</li>
+<li>The data are imperfect: the Labour Force Survey now gets replies from fewer than one household in five</li>
+</ul>
+</div>
+<div class="col">
+<p><strong>MPC decisions in 2027</strong></p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Date</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Thu 4 February</strong></td>
+<td>with Report</td>
+</tr>
+<tr class="even">
+<td>18 March</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>29 April</strong></td>
+<td>with Report</td>
+</tr>
+<tr class="even">
+<td>17 June</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>29 July</strong></td>
+<td>with Report</td>
+</tr>
+<tr class="even">
+<td>16 September</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>4 November</strong></td>
+<td>with Report</td>
+</tr>
+<tr class="even">
+<td>16 December</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<aside class="notes">
+<p>The next decision is three days after this lecture: Thursday 4 February 2027, with a Monetary Policy Report. Ask students to read the Monetary Policy Summary (one page) that day and come to the seminar with the vote split.</p>
+<p>MPC membership: the Governor, three Deputy Governors (monetary policy, financial stability, markets and banking), the Chief Economist and four external members appointed by the Chancellor. Eight meetings and same-day minutes date from 2015, following Warsh’s 2014 review (callback to Part 2). The Report used to come in February, May, August and November; in 2027 it is February, April, July and November (Bank of England, “Monetary Policy Committee dates for 2027”, confirmed September 2026). The LFS point (OSR, 2025) is last year’s “data” slide in one line: the Bank has to judge how tight the labour market is from a survey with a response rate under 20%.</p>
+<p>TIMING: 1.5 min. Running total 40 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="what-is-driving-inflation" class="slide level2">
+<h2>What is driving inflation?</h2>
+<iframe class="tool-frame" data-src="../../tools/cpi-parts.html#gs" title="Goods and services inflation since 2015">
+</iframe>
+<div class="tool-caption">
+<p>Switch between headline, goods and services, and core inflation. Hover for any month.</p>
+</div>
+<aside class="notes">
+<p>The MPC does not just look at the headline number. Goods inflation (energy, food, imported goods) jumped first, peaking at 14.8% in October 2022, and fell fastest, even turning negative in 2024. Services inflation, driven mainly by wages, rose later, peaked at 7.4%, and has come down slowly: it is the part the MPC watches most closely because it shows whether inflation has become home-grown. October 2026: headline 3.6%, goods 3.5%, services 3.7%, core 2.8%. Switch to “Core” to show inflation without energy, food, alcohol and tobacco. Data: ONS D7G7, D7NM, D7NN, DKO8: update before the lecture.</p>
+<p>TIMING: 1.5 min. Running total 41.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="forecasts-fan-charts-and-the-bernanke-review" class="slide level2 compact">
+<h2>Forecasts, fan charts and the Bernanke Review</h2>
+<div class="two-col">
+<div class="col">
+<ul>
+<li>The Bank’s forecasts missed the 2021–23 surge in inflation, like most others</li>
+<li><strong>The Bernanke Review (April 2024)</strong>, by the former Fed chair, recommended:
+<ul>
+<li>modernising the Bank’s forecasting systems and data</li>
+<li>publishing <strong>alternative scenarios</strong>, not just one central forecast</li>
+<li>dropping the <strong>fan charts</strong>, which few people read or understood</li>
+</ul></li>
+</ul>
+</div>
+<div class="col">
+<p><strong>What has changed</strong></p>
+<ul>
+<li>2025: fan charts kept for now, but risks described in words; alternative scenarios added to the Report</li>
+<li><strong>April 2026:</strong> three scenarios for the Middle East energy shock, with no single central forecast, and simple policy rules showing how Bank Rate might respond in each</li>
+</ul>
+<div class="key-box">
+<p>Why it matters: one central forecast suggests more certainty than anyone has. Scenarios show what the Bank would do <strong>if</strong>.</p>
+</div>
+</div>
+</div>
+<div class="source">
+<p>Bernanke (2024); Bank of England response (2024); Monetary Policy Report, April 2026. Responses from “Bank watchers”: Aikman and Barwell (eds, 2024).</p>
+</div>
+<aside class="notes">
+<p>Bernanke’s review made twelve recommendations. Recommendation 11 said the fan charts have weak conceptual foundations, convey little useful information and should be eliminated. The Bank accepted the direction, starting with forecasting infrastructure; it said scenarios might not fully replace fan charts. The 2025 Quarterly Bulletin (“Monetary policymaking at the Bank of England in uncertain times”) kept fan charts based on past forecast errors but moved the MPC’s risk judgements into words. The April 2026 Report set out Scenarios A, B and C for the energy shock: in A and B inflation rises to a little over 3.5% by the end of 2026 then falls back; C has a larger, more persistent shock with stronger second-round effects. Contrast with Warsh: scenarios are a form of conditional guidance (“if this, then that”), the kind of reaction function Warsh declined to give at Jackson Hole. Check whether the February 2027 Report (published three days after this lecture) uses a central projection or scenarios.</p>
+<p>TIMING: 1 min. Running total 42.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="who-gains-who-loses" class="title-slide slide level1 divider center">
+<h1>Who gains, who loses?</h1>
+<div class="kicker">
+<p>Part 5 of 5</p>
+</div>
+<p>Every rate decision moves money between people</p>
+</section>
+<section id="who-gains-who-loses-1" class="slide level2">
+<h2>Who gains, who loses?</h2>
+<div class="two-col">
+<div class="col">
+<p><strong>When Bank Rate rises</strong></p>
+<ul>
+<li>Savers earn more; borrowers pay more</li>
+<li>Mortgage holders who refinance feel it; outright owners (often older) do not</li>
+<li>Renters may see landlords’ higher costs passed on</li>
+</ul>
+<p><strong>When inflation is high</strong></p>
+<ul>
+<li>Debts shrink in real terms: borrowers, including the government, gain</li>
+<li>Cash savings and incomes that lag behind prices lose</li>
+</ul>
+</div>
+<div class="col">
+<p><strong>QE</strong> (more in Week 4)</p>
+<ul>
+<li>Raised the prices of bonds, shares and houses: good for those who already own assets (Week 1’s wealth chart)</li>
+</ul>
+<div class="key-box">
+<p>Stabilisation is not neutral. Is that a reason to take monetary policy away from unelected central bankers, or to keep it there?</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>This is the module thread. Ask the room which side of each line they are on now, and which side their parents are on. Even Warsh made this point at Jackson Hole: when the central bank gets inflation wrong, the worst harm falls on those “without financial assets”. The Bank’s own view is that QE also protected jobs, which helped lower-income households; the net distributional effect is debated. Poorer households spend more of their budget on energy and food, so an energy-led inflation hits them harder: the ONS Household Costs Indices let students check this.</p>
+<p>TIMING: 2.5 min. Running total 45 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="savers-and-borrowers-the-real-interest-rate" class="slide level2">
+<h2>Savers and borrowers: the real interest rate</h2>
+<iframe class="tool-frame" data-src="../../tools/rates-inflation.html#real" title="The real interest rate since 1997">
+</iframe>
+<div class="tool-caption">
+<p>Below zero, inflation is eroding savings and debts. For how many months since 1997 was that true?</p>
+</div>
+<aside class="notes">
+<p>Bank Rate minus current CPI inflation: a rough real rate (decisions depend on expected inflation). For 55% of months since 1997 it was negative: for most of the period, savers in cash lost and borrowers gained in real terms. The deepest point is late 2022. Since 2023 it has been positive.</p>
+<p>TIMING: 1.5 min. Running total 46.5 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="key-questions" class="slide level2">
+<h2>Key questions</h2>
+<div class="key-box">
+<p>For monetary policy, ask:</p>
+<ol type="1">
+<li><strong>Why</strong> intervene? To stabilise prices and output</li>
+<li><strong>What</strong> is the aim? 2% inflation, “at all times”</li>
+<li><strong>How?</strong> Bank Rate, and words about future rates; delegated to an independent central bank</li>
+<li><strong>Trade-offs:</strong> inflation against output; guidance against flexibility; independence against accountability; and <strong>who gains and who loses</strong> from each decision</li>
+</ol>
+</div>
+<aside class="notes">
+<p>Return to the opening story and run it through the four questions.</p>
+<p>TIMING: 0.5 min. Running total 47 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="what-have-we-not-talked-about" class="slide level2 compact">
+<h2>What have we not talked about?</h2>
+<div class="two-col">
+<div class="col">
+<!-- bankrate-zlb:start -->
+<svg viewbox="0 0 600 420" style="width:100%;height:auto;display:block" role="img" aria-label="Bank Rate since 2000. It fell from 5% to 0.5% in early 2009 and stayed at 0.75% or below until December 2021, then rose to 5.25% in 2023.">
+<g font-family="Inter, Arial, sans-serif"> <rect x="233.0" y="20" width="254.5" height="360" fill="#c0392b" fill-opacity="0.08"></rect> <line x1="50" x2="584" y1="380.0" y2="380.0" stroke="#9aa3b2" stroke-width="2"></line> <text x="42" y="385.0" text-anchor="end" font-size="15" fill="#5b6475">0%</text> <line x1="50" x2="584" y1="328.6" y2="328.6" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="42" y="333.6" text-anchor="end" font-size="15" fill="#5b6475">1%</text> <line x1="50" x2="584" y1="277.1" y2="277.1" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="42" y="282.1" text-anchor="end" font-size="15" fill="#5b6475">2%</text> <line x1="50" x2="584" y1="225.7" y2="225.7" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="42" y="230.7" text-anchor="end" font-size="15" fill="#5b6475">3%</text> <line x1="50" x2="584" y1="174.3" y2="174.3" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="42" y="179.3" text-anchor="end" font-size="15" fill="#5b6475">4%</text> <line x1="50" x2="584" y1="122.9" y2="122.9" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="42" y="127.9" text-anchor="end" font-size="15" fill="#5b6475">5%</text> <line x1="50" x2="584" y1="71.4" y2="71.4" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="42" y="76.4" text-anchor="end" font-size="15" fill="#5b6475">6%</text> <line x1="50" x2="584" y1="20.0" y2="20.0" stroke="#e3e7ee" stroke-width="1.2"></line> <text x="42" y="25.0" text-anchor="end" font-size="15" fill="#5b6475">7%</text> <text x="50.0" y="404" text-anchor="middle" font-size="15" fill="#5b6475">2000</text> <text x="149.8" y="404" text-anchor="middle" font-size="15" fill="#5b6475">2005</text> <text x="249.6" y="404" text-anchor="middle" font-size="15" fill="#5b6475">2010</text> <text x="349.4" y="404" text-anchor="middle" font-size="15" fill="#5b6475">2015</text> <text x="449.3" y="404" text-anchor="middle" font-size="15" fill="#5b6475">2020</text> <text x="549.1" y="404" text-anchor="middle" font-size="15" fill="#5b6475">2025</text> <path class="draw draw-now" pathlength="1" d="M50.0,84.3 H51.7 V71.4 H53.3 V71.4 H55.0 V71.4 H56.7 V71.4 H58.3 V71.4 H60.0 V71.4 H61.6 V71.4 H63.3 V71.4 H65.0 V71.4 H66.6 V71.4 H68.3 V71.4 H70.0 V71.4 H71.6 V84.3 H73.3 V84.3 H75.0 V97.1 H76.6 V110.0 H78.3 V110.0 H79.9 V110.0 H81.6 V122.9 H83.3 V135.7 H84.9 V148.6 H86.6 V174.3 H88.3 V174.3 H89.9 V174.3 H91.6 V174.3 H93.3 V174.3 H94.9 V174.3 H96.6 V174.3 H98.2 V174.3 H99.9 V174.3 H101.6 V174.3 H103.2 V174.3 H104.9 V174.3 H106.6 V174.3 H108.2 V174.3 H109.9 V174.3 H111.6 V187.1 H113.2 V187.1 H114.9 V187.1 H116.5 V187.1 H118.2 V187.1 H119.9 V200.0 H121.5 V200.0 H123.2 V200.0 H124.9 V200.0 H126.5 V187.1 H128.2 V187.1 H129.9 V187.1 H131.5 V174.3 H133.2 V174.3 H134.8 V174.3 H136.5 V161.4 H138.2 V148.6 H139.8 V148.6 H141.5 V135.7 H143.2 V135.7 H144.8 V135.7 H146.5 V135.7 H148.1 V135.7 H149.8 V135.7 H151.5 V135.7 H153.1 V135.7 H154.8 V135.7 H156.5 V135.7 H158.1 V135.7 H159.8 V135.7 H161.5 V148.6 H163.1 V148.6 H164.8 V148.6 H166.4 V148.6 H168.1 V148.6 H169.8 V148.6 H171.4 V148.6 H173.1 V148.6 H174.8 V148.6 H176.4 V148.6 H178.1 V148.6 H179.8 V148.6 H181.4 V135.7 H183.1 V135.7 H184.7 V135.7 H186.4 V122.9 H188.1 V122.9 H189.7 V110.0 H191.4 V110.0 H193.1 V110.0 H194.7 V110.0 H196.4 V97.1 H198.1 V97.1 H199.7 V84.3 H201.4 V84.3 H203.0 V84.3 H204.7 V84.3 H206.4 V84.3 H208.0 V97.1 H209.7 V97.1 H211.4 V110.0 H213.0 V110.0 H214.7 V122.9 H216.4 V122.9 H218.0 V122.9 H219.7 V122.9 H221.3 V122.9 H223.0 V122.9 H224.7 V148.6 H226.3 V225.7 H228.0 V277.1 H229.7 V302.9 H231.3 V328.6 H233.0 V354.3 H234.7 V354.3 H236.3 V354.3 H238.0 V354.3 H239.6 V354.3 H241.3 V354.3 H243.0 V354.3 H244.6 V354.3 H246.3 V354.3 H248.0 V354.3 H249.6 V354.3 H251.3 V354.3 H253.0 V354.3 H254.6 V354.3 H256.3 V354.3 H257.9 V354.3 H259.6 V354.3 H261.3 V354.3 H262.9 V354.3 H264.6 V354.3 H266.3 V354.3 H267.9 V354.3 H269.6 V354.3 H271.3 V354.3 H272.9 V354.3 H274.6 V354.3 H276.2 V354.3 H277.9 V354.3 H279.6 V354.3 H281.2 V354.3 H282.9 V354.3 H284.6 V354.3 H286.2 V354.3 H287.9 V354.3 H289.6 V354.3 H291.2 V354.3 H292.9 V354.3 H294.5 V354.3 H296.2 V354.3 H297.9 V354.3 H299.5 V354.3 H301.2 V354.3 H302.9 V354.3 H304.5 V354.3 H306.2 V354.3 H307.9 V354.3 H309.5 V354.3 H311.2 V354.3 H312.8 V354.3 H314.5 V354.3 H316.2 V354.3 H317.8 V354.3 H319.5 V354.3 H321.2 V354.3 H322.8 V354.3 H324.5 V354.3 H326.1 V354.3 H327.8 V354.3 H329.5 V354.3 H331.1 V354.3 H332.8 V354.3 H334.5 V354.3 H336.1 V354.3 H337.8 V354.3 H339.5 V354.3 H341.1 V354.3 H342.8 V354.3 H344.4 V354.3 H346.1 V354.3 H347.8 V354.3 H349.4 V354.3 H351.1 V354.3 H352.8 V354.3 H354.4 V354.3 H356.1 V354.3 H357.8 V354.3 H359.4 V354.3 H361.1 V354.3 H362.7 V354.3 H364.4 V354.3 H366.1 V354.3 H367.7 V354.3 H369.4 V354.3 H371.1 V354.3 H372.7 V354.3 H374.4 V354.3 H376.1 V354.3 H377.7 V354.3 H379.4 V354.3 H381.0 V367.1 H382.7 V367.1 H384.4 V367.1 H386.0 V367.1 H387.7 V367.1 H389.4 V367.1 H391.0 V367.1 H392.7 V367.1 H394.4 V367.1 H396.0 V367.1 H397.7 V367.1 H399.3 V367.1 H401.0 V367.1 H402.7 V367.1 H404.3 V367.1 H406.0 V354.3 H407.7 V354.3 H409.3 V354.3 H411.0 V354.3 H412.7 V354.3 H414.3 V354.3 H416.0 V354.3 H417.6 V354.3 H419.3 V354.3 H421.0 V341.4 H422.6 V341.4 H424.3 V341.4 H426.0 V341.4 H427.6 V341.4 H429.3 V341.4 H431.0 V341.4 H432.6 V341.4 H434.3 V341.4 H435.9 V341.4 H437.6 V341.4 H439.3 V341.4 H440.9 V341.4 H442.6 V341.4 H444.3 V341.4 H445.9 V341.4 H447.6 V341.4 H449.3 V341.4 H450.9 V341.4 H452.6 V374.9 H454.2 V374.9 H455.9 V374.9 H457.6 V374.9 H459.2 V374.9 H460.9 V374.9 H462.6 V374.9 H464.2 V374.9 H465.9 V374.9 H467.6 V374.9 H469.2 V374.9 H470.9 V374.9 H472.5 V374.9 H474.2 V374.9 H475.9 V374.9 H477.5 V374.9 H479.2 V374.9 H480.9 V374.9 H482.5 V374.9 H484.2 V374.9 H485.9 V374.9 H487.5 V367.1 H489.2 V367.1 H490.8 V354.3 H492.5 V341.4 H494.2 V341.4 H495.8 V328.6 H497.5 V315.7 H499.2 V315.7 H500.8 V290.0 H502.5 V264.3 H504.1 V264.3 H505.8 V225.7 H507.5 V200.0 H509.1 V200.0 H510.8 V174.3 H512.5 V161.4 H514.1 V161.4 H515.8 V148.6 H517.5 V122.9 H519.1 V122.9 H520.8 V110.0 H522.4 V110.0 H524.1 V110.0 H525.8 V110.0 H527.4 V110.0 H529.1 V110.0 H530.8 V110.0 H532.4 V110.0 H534.1 V110.0 H535.8 V110.0 H537.4 V110.0 H539.1 V110.0 H540.7 V122.9 H542.4 V122.9 H544.1 V122.9 H545.7 V135.7 H547.4 V135.7 H549.1 V135.7 H550.7 V148.6 H552.4 V148.6 H554.1 V148.6 H555.7 V161.4 H557.4 V161.4 H559.0 V161.4 H560.7 V174.3 H562.4 V174.3 H564.0 V174.3 H565.7 V174.3 H567.4 V187.1 H569.0 V187.1 H570.7 V187.1 H572.4 V187.1 H574.0 V187.1 H575.7 V187.1 H577.3 V187.1 H579.0 V187.1 H580.7 V187.1 H582.3 V187.1 H584.0 V187.1" fill="none" stroke="#2c6e9b" stroke-width="3.5" stroke-linejoin="round"></path> <g class="fade-late"><text x="360" y="143" text-anchor="middle" font-size="18" font-weight="700" fill="#c0392b">Near zero for almost 13 years</text><text x="360" y="165" text-anchor="middle" font-size="15" fill="#c0392b">March 2009 to December 2021</text><text x="360" y="316" text-anchor="middle" font-size="15" fill="#1a1a2e">0.5% → 0.25% → 0.1%</text></g> <text x="584" y="32" text-anchor="end" font-size="15" font-weight="600" fill="#2c6e9b">Bank Rate, to October 2026</text> </g>
+</svg>
+<!-- bankrate-zlb:end -->
+<div class="source">
+<p>Bank of England, Bank Rate (monthly).</p>
+</div>
+</div>
+<div class="col">
+<ul>
+<li>Bank Rate cannot go much below zero: the <strong>zero lower bound</strong>. Was the toolbox empty?</li>
+<li><strong>Quantitative easing (from 2009):</strong> the Bank created money to buy government bonds, pushing long rates down</li>
+<li><strong>Quantitative tightening (from 2022):</strong> it lets the bonds mature, and sells some back</li>
+</ul>
+<div class="key-box">
+<p>QE and QT come back in <strong>Week 4: financial stability</strong>.</p>
+</div>
+<div class="warn-box">
+<p><strong>Who carries the risk?</strong> The Treasury covers the Bank’s losses: monetary and fiscal policy meet.</p>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Last year’s closing slide, now with Bank Rate since 2000: the line draws itself on entry, and the shaded years (March 2009 to December 2021) are the period at or near the zero lower bound. Bank Rate was 0.5% from March 2009, 0.25% from August 2016, back to 0.5% and 0.75% in 2017–18, then 0.1% from March 2020, before rising from December 2021. QE is the other way of moving long rates: buying the bonds directly rather than moving expectations. The Asset Purchase Facility’s stock peaked at £895bn; active sales are paused until April 2027, then about £20bn a year (OBR, October 2026). Budget 2026 (Annex A) describes selling bonds back through the Debt Management Office rather than to the market. Check against the February 2027 Monetary Policy Report.</p>
+<p>TIMING: 2 min. Running total 49 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="reading-and-next" class="slide level2 compact">
+<h2>Reading, and next</h2>
+<p><strong>Core:</strong> Bénassy-Quéré et al.&nbsp;(2018), <em>Economic Policy: Theory and Practice</em>, ch.&nbsp;5, sections 5.1 and 5.3 (library ebook)</p>
+<p><strong>Recommended</strong></p>
+<ul>
+<li>Bailey (April 2026), “Central bank independence: in need of further thinking”, Bank of England speech</li>
+<li>Warsh (28 August 2026), “In Our Time”, Jackson Hole speech, Federal Reserve</li>
+<li>Bernanke (2024), <em>Forecasting for monetary policy making and communication at the Bank of England: a review</em></li>
+<li>Binder and Kamdar (2022), “Expected and realized inflation in historical perspective”, <em>Journal of Economic Perspectives</em></li>
+</ul>
+<div class="small">
+<p>Full references and links are on Canvas.</p>
+</div>
+<div class="key-box">
+<p><strong>This week’s seminar:</strong> AD–AS, Bordo’s eras, inflation bias, and the Treasury Committee’s questions. <strong>Next week:</strong> fiscal policy.</p>
+</div>
+<aside class="notes">
+<p>Check the exact title and date of Bailey’s April 2026 speech on the Bank’s site before publishing the reading list.</p>
+<p>TIMING: 1 min. Running total 50 min of 50.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="week02-lecture_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="week02-lecture_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="week02-lecture_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="week02-lecture_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="week02-lecture_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="week02-lecture_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="week02-lecture_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="week02-lecture_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="week02-lecture_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="week02-lecture_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":false,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 8.0e-2,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

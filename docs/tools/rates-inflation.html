@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bank Rate and inflation</title>
+<style>
+  :root { --ink:#1a1a2e; --muted:#5b6475; --blue:#2c6e9b; --orange:#d9822b; --red:#c0392b; --green:#2d6a4f; --line:#d9dee7; --card:#f4f6fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:10px 16px; font-family:"Inter","Helvetica Neue",Arial,sans-serif; color:var(--ink); background:#fff; font-size:15px; }
+  .head { display:flex; justify-content:space-between; align-items:center; gap:16px; max-width:1100px; margin:0 auto 6px; }
+  .ptitle { font-size:22px; font-weight:600; line-height:1.2; }
+  .seg { display:flex; gap:4px; flex:0 0 auto; }
+  .seg button { font:inherit; font-size:14px; padding:6px 10px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; }
+  .seg button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .wrap { max-width:1100px; margin:0 auto; }
+  svg { display:block; width:100%; height:auto; }
+  .axis text { font-size:12px; fill:var(--muted); }
+  .read { display:grid; grid-template-columns: repeat(4, 1fr); gap:8px; margin-top:8px; }
+  @media (max-width:760px){ .read{grid-template-columns:repeat(2,1fr);} .head{flex-direction:column; align-items:flex-start;} }
+  .read div { background:var(--card); border-radius:8px; padding:7px 9px; }
+  .read b { display:block; font-size:18px; }
+  .read span { font-size:11.5px; color:var(--muted); }
+  .note { font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.45; }
+  .tip { position:absolute; pointer-events:none; background:#1a1a2e; color:#fff; font-size:12px; padding:5px 8px; border-radius:5px; display:none; white-space:nowrap; }
+  /* plot-only mode for the lecturer's slides: ?present */
+  body.present { padding:4px 10px; }
+  body.present .read, body.present .note { display:none; }
+  body.present svg { height:calc(100vh - 78px); }
+  body.present .src { display:block; }
+  .src { display:none; font-size:12.5px; color:var(--muted); margin-top:4px; }
+</style>
+</head>
+<body>
+<div class="head"><div class="ptitle" id="title"></div>
+  <div class="seg"><button id="v97" class="on">Since 1997</button><button id="v20">Since 2020</button><button id="vReal">Real rate</button></div></div>
+<div class="wrap" style="position:relative">
+  <svg id="plot" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bank Rate and CPI inflation"></svg>
+  <div class="tip" id="tip"></div>
+  <p class="src" id="src">Sources: Bank of England (Bank Rate, end of month); ONS (CPI, 12-month rate, series D7G7). January 1997 to October 2026.</p>
+  <div class="read">
+    <div><b id="r1"></b><span>Bank Rate now (from 5 November 2026)</span></div>
+    <div><b id="r2"></b><span>CPI inflation, October 2026</span></div>
+    <div><b id="r3"></b><span id="r3l"></span></div>
+    <div><b id="r4"></b><span id="r4l"></span></div>
+  </div>
+  <p class="note" id="note"></p>
+  <p class="note">Sources: Bank of England Bank Rate history (end-of-month rate); ONS CPI annual rate (D7G7). Data to October 2026; Bank Rate rose to 4.00% on 5 November 2026. The shaded band is the 1 to 3% range outside which the Governor must write an open letter to the Chancellor. The real rate here is Bank Rate minus current CPI inflation, a rough measure: what matters for decisions is expected inflation.</p>
+</div>
+<script>
+(function(){
+  // ---- DATA: CHECK EACH YEAR. Monthly from January 1997. ----
+  const BANK = [5.94, 5.94, 5.94, 5.94, 6.25, 6.5, 6.75, 7.0, 7.0, 7.0, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.25, 7.5, 7.5, 7.5, 7.5, 7.25, 6.75, 6.25, 6.0, 5.5, 5.5, 5.25, 5.25, 5.0, 5.0, 5.0, 5.25, 5.25, 5.5, 5.5, 5.75, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 6.0, 5.75, 5.75, 5.5, 5.25, 5.25, 5.25, 5.0, 4.75, 4.5, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 3.75, 3.75, 3.75, 3.75, 3.75, 3.5, 3.5, 3.5, 3.5, 3.75, 3.75, 3.75, 4.0, 4.0, 4.0, 4.25, 4.5, 4.5, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.75, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.5, 4.75, 4.75, 4.75, 5.0, 5.0, 5.25, 5.25, 5.25, 5.25, 5.5, 5.5, 5.75, 5.75, 5.75, 5.75, 5.75, 5.5, 5.5, 5.25, 5.25, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 4.5, 3.0, 2.0, 1.5, 1.0, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.25, 0.25, 0.5, 0.75, 0.75, 1.0, 1.25, 1.25, 1.75, 2.25, 2.25, 3.0, 3.5, 3.5, 4.0, 4.25, 4.25, 4.5, 5.0, 5.0, 5.25, 5.25, 5.25, 5.25, 5.25, 5.25, 5.25, 5.25, 5.25, 5.25, 5.25, 5.25, 5.0, 5.0, 5.0, 4.75, 4.75, 4.75, 4.5, 4.5, 4.5, 4.25, 4.25, 4.25, 4.0, 4.0, 4.0, 4.0, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75, 3.75];
+  const CPI = [2.1, 1.9, 1.7, 1.6, 1.6, 1.7, 2.0, 2.0, 1.8, 1.9, 1.9, 1.7, 1.5, 1.6, 1.7, 1.8, 2.0, 1.7, 1.4, 1.3, 1.4, 1.4, 1.4, 1.6, 1.6, 1.4, 1.7, 1.5, 1.3, 1.3, 1.3, 1.2, 1.2, 1.1, 1.2, 1.1, 0.8, 0.9, 0.6, 0.6, 0.5, 0.8, 0.9, 0.6, 1.0, 1.0, 1.1, 0.8, 0.9, 0.8, 0.9, 1.2, 1.7, 1.7, 1.4, 1.8, 1.3, 1.2, 0.8, 1.1, 1.6, 1.5, 1.5, 1.4, 0.8, 0.6, 1.1, 1.0, 1.0, 1.4, 1.5, 1.7, 1.3, 1.6, 1.5, 1.4, 1.3, 1.1, 1.3, 1.4, 1.4, 1.4, 1.3, 1.3, 1.4, 1.3, 1.1, 1.1, 1.5, 1.6, 1.4, 1.3, 1.1, 1.2, 1.5, 1.7, 1.6, 1.7, 1.9, 1.9, 1.9, 2.0, 2.3, 2.4, 2.5, 2.3, 2.1, 1.9, 1.9, 2.0, 1.8, 2.0, 2.2, 2.5, 2.4, 2.5, 2.4, 2.4, 2.7, 3.0, 2.7, 2.8, 3.1, 2.8, 2.5, 2.4, 1.9, 1.8, 1.8, 2.1, 2.1, 2.1, 2.2, 2.5, 2.5, 3.0, 3.3, 3.8, 4.4, 4.7, 5.2, 4.5, 4.1, 3.1, 3.0, 3.2, 2.9, 2.3, 2.2, 1.8, 1.8, 1.6, 1.1, 1.5, 1.9, 2.9, 3.5, 3.0, 3.4, 3.7, 3.4, 3.2, 3.1, 3.1, 3.1, 3.2, 3.3, 3.7, 4.0, 4.4, 4.0, 4.5, 4.5, 4.2, 4.4, 4.5, 5.2, 5.0, 4.8, 4.2, 3.6, 3.4, 3.5, 3.0, 2.8, 2.4, 2.6, 2.5, 2.2, 2.7, 2.7, 2.7, 2.7, 2.8, 2.8, 2.4, 2.7, 2.9, 2.8, 2.7, 2.7, 2.2, 2.1, 2.0, 1.9, 1.7, 1.6, 1.8, 1.5, 1.9, 1.6, 1.5, 1.2, 1.3, 1.0, 0.5, 0.3, 0.0, 0.0, -0.1, 0.1, 0.0, 0.1, 0.0, -0.1, -0.1, 0.1, 0.2, 0.3, 0.3, 0.5, 0.3, 0.3, 0.5, 0.6, 0.6, 1.0, 0.9, 1.2, 1.6, 1.8, 2.3, 2.3, 2.7, 2.9, 2.6, 2.6, 2.9, 3.0, 3.0, 3.1, 3.0, 3.0, 2.7, 2.5, 2.4, 2.4, 2.4, 2.5, 2.7, 2.4, 2.4, 2.3, 2.1, 1.8, 1.9, 1.9, 2.1, 2.0, 2.0, 2.1, 1.7, 1.7, 1.5, 1.5, 1.3, 1.8, 1.7, 1.5, 0.8, 0.5, 0.6, 1.0, 0.2, 0.5, 0.7, 0.3, 0.6, 0.7, 0.4, 0.7, 1.5, 2.1, 2.5, 2.0, 3.2, 3.1, 4.2, 5.1, 5.4, 5.5, 6.2, 7.0, 9.0, 9.1, 9.4, 10.1, 9.9, 10.1, 11.1, 10.7, 10.5, 10.1, 10.4, 10.1, 8.7, 8.7, 7.9, 6.8, 6.7, 6.7, 4.6, 3.9, 4.0, 4.0, 3.4, 3.2, 2.3, 2.0, 2.0, 2.2, 2.2, 1.7, 2.3, 2.6, 2.5, 3.0, 2.8, 2.6, 3.5, 3.4, 3.6, 3.8, 3.8, 3.8, 3.6, 3.2, 3.4, 3.0, 3.0, 3.3, 2.8, 2.8, 2.6, 2.9, 3.1, 3.5, 3.6];
+
+  const START = { y:1997, m:1 };
+  const NOW_RATE = 4.00, NOW_CPI = 3.6;
+  const N = CPI.length;
+  const PRESENT = /[?&]present/.test(location.search);
+  if (PRESENT) document.body.classList.add('present');
+  const $ = id => document.getElementById(id);
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const label = i => MONTHS[(START.m - 1 + i) % 12] + ' ' + (START.y + Math.floor((START.m - 1 + i) / 12));
+  const yearOf = i => START.y + (START.m - 1 + i) / 12;
+  let view = location.hash === '#real' ? 'real' : (location.hash === '#2020' ? '20' : '97');
+  const EVENTS = [
+    { i: 4, t: 'Bank independent (May 1997)' },
+    { i: 141, t: 'Financial crisis (2008)' },
+    { i: 309, t: 'Inflation peaks at 11.1% (Oct 2022)' }
+  ];
+  function draw(){
+    const from = view === '20' ? (2020 - 1997) * 12 : 0;
+    const real = view === 'real';
+    $('title').textContent = real ? 'The real interest rate: Bank Rate minus inflation, UK 1997 to 2026'
+      : (view === '20' ? 'Bank Rate and CPI inflation since 2020' : 'Bank Rate and CPI inflation since independence, UK 1997 to 2026');
+    ['v97','v20','vReal'].forEach(id => $(id).classList.toggle('on', (id === 'v97' && view === '97') || (id === 'v20' && view === '20') || (id === 'vReal' && real)));
+    const W = 1000, H = 420, L = 52, R = 18, T = 18, B = 40;
+    const x0 = yearOf(from), x1 = yearOf(N - 1);
+    const X = i => L + (yearOf(i) - x0) / (x1 - x0) * (W - L - R);
+    const ymin = real ? -10 : -2, ymax = real ? 8 : 12;
+    const Y = v => H - B - (v - ymin) / (ymax - ymin) * (H - B - T);
+    let s = '<g class="axis">';
+    for (let v = ymin; v <= ymax; v += (real ? 2 : 2)) s += '<line x1="'+L+'" y1="'+Y(v)+'" x2="'+(W-R)+'" y2="'+Y(v)+'" stroke="'+(v===0?'#9aa3b2':'#eef0f4')+'"/><text x="'+(L-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'%</text>';
+    const step = view === '20' ? 1 : 3;
+    for (let yr = Math.ceil(x0); yr <= x1; yr += step) { const i = (yr - 1997) * 12; if (i < from) continue; s += '<text x="'+X(i)+'" y="'+(H-B+16)+'" text-anchor="middle">'+yr+'</text>'; }
+    s += '</g>';
+    const pts = (arr, f) => arr.map((v, i) => i >= from ? (f(i)) : null).filter(p => p);
+    const path = (arr, col, w, stepped) => { let d = ''; let first = true; for (let i = from; i < N; i++){ const x = X(i), y = Y(arr[i]); if (first){ d += 'M'+x.toFixed(1)+' '+y.toFixed(1); first = false; } else { if (stepped) d += 'L'+x.toFixed(1)+' '+Y(arr[i-1]).toFixed(1); d += 'L'+x.toFixed(1)+' '+y.toFixed(1); } } return '<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="'+w+'"/>'; };
+    if (!real){
+      s += '<rect x="'+L+'" y="'+Y(3)+'" width="'+(W-L-R)+'" height="'+(Y(1)-Y(3))+'" fill="#2d6a4f" opacity="0.08"/>';
+      s += '<line x1="'+L+'" y1="'+Y(2)+'" x2="'+(W-R)+'" y2="'+Y(2)+'" stroke="#2d6a4f" stroke-dasharray="6 4"/><text x="'+(W-R-4)+'" y="'+(Y(2)-6)+'" text-anchor="end" font-size="12" fill="#2d6a4f">2% target</text>';
+      s += path(CPI, '#d9822b', 2.4, false);
+      s += path(BANK, '#2c6e9b', 3, true);
+      s += '<g font-size="13"><line x1="'+(L+12)+'" y1="'+(T+8)+'" x2="'+(L+36)+'" y2="'+(T+8)+'" stroke="#2c6e9b" stroke-width="3"/><text x="'+(L+42)+'" y="'+(T+12)+'" fill="#1a1a2e">Bank Rate</text>';
+      s += '<line x1="'+(L+132)+'" y1="'+(T+8)+'" x2="'+(L+156)+'" y2="'+(T+8)+'" stroke="#d9822b" stroke-width="2.4"/><text x="'+(L+162)+'" y="'+(T+12)+'" fill="#1a1a2e">CPI inflation</text></g>';
+    } else {
+      const rr = BANK.map((b, i) => b - CPI[i]);
+      let pos = '', neg = '';
+      for (let i = from; i < N; i++){ const x = X(i), w = (W-L-R)/(N-from)+0.5, v = rr[i];
+        const r = '<rect x="'+x.toFixed(1)+'" y="'+Math.min(Y(v),Y(0)).toFixed(1)+'" width="'+w.toFixed(2)+'" height="'+Math.abs(Y(v)-Y(0)).toFixed(1)+'"/>';
+        if (v >= 0) pos += r; else neg += r; }
+      s += '<g fill="#2c6e9b" opacity="0.75">'+pos+'</g><g fill="#c0392b" opacity="0.75">'+neg+'</g>';
+      s += '<text x="'+X(Math.max(from, 150))+'" y="'+(Y(6)+4)+'" font-size="14" fill="#2c6e9b">Above zero: savers earn more than inflation</text>';
+      s += '<text x="'+X(from)+'" y="'+(Y(-8)+4)+'" dx="12" font-size="14" fill="#c0392b">Below zero: inflation erodes savings and debts</text>';
+    }
+    if (!real) EVENTS.forEach(e => { if (e.i < from) return; const x = X(e.i); s += '<line x1="'+x+'" y1="'+(T+22)+'" x2="'+x+'" y2="'+(H-B)+'" stroke="#9aa3b2" stroke-dasharray="2 4"/><text x="'+(x+4)+'" y="'+(T+34)+'" font-size="12" fill="#5b6475">'+e.t+'</text>'; });
+    s += '<rect id="hover" x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-B-T)+'" fill="transparent"/>';
+    $('plot').innerHTML = s;
+    // hover readout (student version)
+    const svg = $('plot'), tip = $('tip');
+    svg.onmousemove = ev => { const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+      if (p.x < L || p.x > W - R) { tip.style.display = 'none'; return; }
+      const yr = x0 + (p.x - L) / (W - L - R) * (x1 - x0); const i = Math.max(from, Math.min(N - 1, Math.round((yr - 1997) * 12)));
+      tip.textContent = label(i) + ': Bank Rate ' + BANK[i].toFixed(2) + '%, CPI ' + CPI[i].toFixed(1) + '%, real ' + (BANK[i] - CPI[i]).toFixed(1) + '%';
+      const box = svg.getBoundingClientRect(); tip.style.left = (ev.clientX - box.left + 12) + 'px'; tip.style.top = (ev.clientY - box.top - 28) + 'px'; tip.style.display = 'block'; };
+    svg.onmouseleave = () => tip.style.display = 'none';
+    // readouts
+    $('r1').textContent = NOW_RATE.toFixed(2) + '%'; $('r2').textContent = NOW_CPI.toFixed(1) + '%';
+    const months = arr => arr.slice(from).length;
+    const above = CPI.slice(from).filter(v => v > 3 || v < 1).length;
+    $('r3').textContent = Math.round(100 * above / months(CPI)) + '%'; $('r3l').textContent = 'of months with inflation outside 1 to 3% (open-letter range)';
+    const rr = BANK.map((b, i) => b - CPI[i]).slice(from); const negm = rr.filter(v => v < 0).length;
+    $('r4').textContent = Math.round(100 * negm / rr.length) + '%'; $('r4l').textContent = 'of months with a negative real rate (savers losing)';
+    $('note').textContent = real
+      ? 'When the real rate is negative, money in the bank loses value and the real burden of debts falls: borrowers gain at savers’ expense. Who held which side in 2021 to 2023?'
+      : 'Find the three marked episodes. How long did the Bank take to respond to inflation in 2021 to 2022, and why might it have waited?';
+  }
+  $('v97').onclick = () => { view = '97'; draw(); };
+  $('v20').onclick = () => { view = '20'; draw(); };
+  $('vReal').onclick = () => { view = 'real'; draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>
