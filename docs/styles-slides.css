@@ -164,6 +164,16 @@
 .reveal .ad-shift.visible .lab2 { opacity: 1; }
 .reveal .ad-shift.visible .lab1 { opacity: 0; transition: opacity 0.3s; }
 
+/* Week 5: Stolper-Samuelson pies grow and re-slice on a "custom" fragment */
+.reveal .pie-grow .scaler { transition: transform 1.8s cubic-bezier(.45,0,.2,1); }
+.reveal .pie-grow.visible .scaler { transform: scale(var(--k)); }
+.reveal .pie-grow .lab { stroke-dasharray: var(--d0); transition: stroke-dasharray 1.8s cubic-bezier(.45,0,.2,1); }
+.reveal .pie-grow.visible .lab { stroke-dasharray: var(--d1); }
+.reveal .pie-grow .l0 { opacity: 1; transition: opacity 0.4s 0.3s; }
+.reveal .pie-grow.visible .l0 { opacity: 0; transition: opacity 0.3s; }
+.reveal .pie-grow .l1 { opacity: 0; transition: opacity 0.2s; }
+.reveal .pie-grow.visible .l1 { opacity: 1; transition: opacity 0.5s 1.6s; }
+
 /* Week 1: image-led slides in the style of the 2025/26 deck.
    .split-l / .split-r: the photo is the slide background (background-size="auto 100%"), so it runs to the
    screen edge on one side; the title and a few words sit on the other half.
