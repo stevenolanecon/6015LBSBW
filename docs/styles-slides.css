@@ -174,6 +174,29 @@
 .reveal .pie-grow .l1 { opacity: 0; transition: opacity 0.2s; }
 .reveal .pie-grow.visible .l1 { opacity: 1; transition: opacity 0.5s 1.6s; }
 
+/* Week 8: cards that flip on a "custom" fragment (front: photo or headline; back: the detail) */
+.flips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5em; margin-top: 0.3em; }
+.reveal .flip { perspective: 1600px; margin: 0; }
+.reveal .flip .inner { position: relative; height: 520px; transition: transform 0.9s cubic-bezier(.45,0,.2,1); transform-style: preserve-3d; }
+.reveal .trip .flip .inner { height: 545px; }
+.reveal .flip.visible .inner { transform: rotateY(180deg); }
+.reveal .flip .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 6px; overflow: hidden; }
+.reveal .flip .back { transform: rotateY(180deg); background: #eaf2f7; color: #1a1a2e; padding: 0.9em 1em; font-size: 0.7em; line-height: 1.38; display: flex; flex-direction: column; justify-content: center; text-align: left; border-top: 6px solid #0e2841; }
+.reveal .flip .back b { color: #0e2841; }
+.reveal .flip .back .q { font-size: 1.12em; font-style: italic; }
+.reveal .flip .back .who { margin-top: 0.8em; font-size: 0.9em; color: #5b6475; }
+.reveal .flip .back .r { display: block; font-size: 2.3em; font-weight: 700; color: #c0392b; line-height: 1; margin-bottom: 0.1em; }
+.reveal .flip .back .rl { display: block; font-size: 0.85em; color: #5b6475; margin-bottom: 0.8em; }
+.reveal .flip .back p { margin: 0 0 0.6em 0 !important; }
+.reveal .flips .front { color: #fff; padding: 0.9em 1em; display: flex; flex-direction: column; justify-content: flex-end; text-align: left; }
+.reveal .flips .flip:nth-child(1) .front { background: #5b7f9c; }
+.reveal .flips .flip:nth-child(2) .front { background: #3f6687; }
+.reveal .flips .flip:nth-child(3) .front { background: #2d5577; }
+.reveal .flips .flip:nth-child(4) .front { background: #0e2841; }
+.reveal .flips .front .n { font-size: 1.6em; font-weight: 700; line-height: 1.1; display: block; }
+.reveal .flips .front .c { font-size: 0.8em; color: #dce6ef; margin-top: 0.5em; display: block; line-height: 1.3; }
+.reveal .flips .front .k { font-size: 0.7em; letter-spacing: 0.02em; color: #dce6ef; margin-bottom: auto; }
+
 /* Week 1: image-led slides in the style of the 2025/26 deck.
    .split-l / .split-r: the photo is the slide background (background-size="auto 100%"), so it runs to the
    screen edge on one side; the title and a few words sit on the other half.
