@@ -4,7 +4,7 @@
 # 2. Renders this site's home and topics pages into docs/.
 # 3. Copies the student decks, tools and seminar pages into docs/.
 # 4. Commits and pushes (unless --no-push).
-# Only the student build is published: no lecturer appendix, assessment drafts or planning notes.
+# Only the student build is published: no lecturer appendix, speaker notes, assessment drafts or planning notes.
 set -eu
 cd "$(dirname "$0")"
 SRC=../2627
@@ -16,6 +16,7 @@ fi
 quarto render
 rsync -a --exclude ".DS_Store" $SRC/docs/students/ docs/
 touch docs/.nojekyll
+python3 strip_notes.py docs
 python3 noindex.py docs
 
 if [[ " $* " != *" --no-push "* ]]; then
